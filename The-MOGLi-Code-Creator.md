@@ -1,6 +1,4 @@
 ***
-# The MOGLi Code Creator
-***
 Just another code generator? – NO! – It’s **THE Lightweight autogeneration tool**!
 
 It’s written in Java but made to generate more than only Java code.
