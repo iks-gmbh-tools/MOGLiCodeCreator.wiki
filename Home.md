@@ -31,7 +31,7 @@ License: **All Rights Reserved**
 
 ### Content
 
-1.      [Why is MOGLiCC lightweight?](https://github.com/iks-github/MOGLiCodeCreator/wiki/Home)
+1.      Why is MOGLiCC lightweight?
 
 2.      Why is MOGLiCC open?
 
