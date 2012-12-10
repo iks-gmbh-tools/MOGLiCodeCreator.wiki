@@ -37,13 +37,7 @@ License: **All Rights Reserved**
 
 3.      How does MOGLiCC work?
 
-4.      How to apply MOGLiCC?
-
 5.      Example case: The MOGLiCC JavaBean Group
-
-6.      How is MOGLiCC designed?
-
-7.      How is MOGLiCC implemented?
 
 8.      What are the benefits of autogenerating source code?
 
