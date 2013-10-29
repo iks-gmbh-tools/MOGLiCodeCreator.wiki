@@ -1,7 +1,7 @@
-**First**, the programm size which is only a few megabytes,
+**First**, because the programm size which is only a few megabytes.
 
-**Second**, the small number of prerequisites to run it, which is one: a Java 1.6 Runtime,
+**Second**, because the prerequisite to run it is only a Java 1.6 Runtime,
 
-**Third**, the tooling needed to work with it, which is a simple text editor, and
+**Third**, because the tooling needed to work with it is only a simple text editor.
 
-**Fourth**, (this is the main reason) the small knowledge you need to learn to work with it.
+**Fourth**, because the knowledge you need to learn to work with it is small.
