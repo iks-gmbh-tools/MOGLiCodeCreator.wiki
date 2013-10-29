@@ -7,11 +7,6 @@ It’s written in Java but made to generate more than only Java code.
 
 It is a small standalone Tool for a quick start into model based development!
 
-You find the lastest release build under application/releasedBuilds.
-
-You find an instruction to setup a development environment [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F).
-
-
 ***
 
 **MOGLi** stands for the following attributes: 
@@ -26,24 +21,13 @@ You find an instruction to setup a development environment [here] (https://githu
 
 ***
 
-Current version: **1.0.0**
+Current version: **1.4.0**
 
 License: **All Rights Reserved**
  
 ***
 
-### Content
+You find the lastest release build under application/releasedBuilds.
 
-1.      Why is MOGLiCC lightweight?
-
-2.      Why is MOGLiCC open?
-
-3.      How does MOGLiCC work?
-
-5.      Example case: The MOGLiCC JavaBean Group
-
-8.      What are the benefits of autogenerating source code?
-
-9.      Road Map
-
+You find an instruction to setup a development environment [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F).
  
