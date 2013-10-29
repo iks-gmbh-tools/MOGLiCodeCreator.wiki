@@ -12,13 +12,13 @@ Read your benefits of generating code [here] (https://github.com/iks-github/MOGL
 
 **MOGLi** stands for the following attributes: 
 
-**M** odel based
+**M** odel based ([Why?] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-does-MOGLiCC-work%3F))
 
-**O** pen for extension
+**O** pen for extension ([Why?] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Why-is-MOGLiCC-open%3F))
 
-**G** enerator based
+**G** enerator based ([Why?] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-does-MOGLiCC-work%3F))
 
-**Li** ghtweight
+**Li** ghtweight ([Why?] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Why-is-MOGLiCC-lightweight%3F))
 
 ***
 
