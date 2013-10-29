@@ -3,9 +3,11 @@
 ***
 Just another code generator? – NO! – It’s **THE Lightweight autogeneration tool**!
 
+It is a small standalone Tool for a quick start into model based development!
+
 It’s written in Java but made to generate more than only Java code.
 
-It is a small standalone Tool for a quick start into model based development!
+Read your benefits of generating code [here] (What are the benefits of autogenerating source code%3F).
 
 ***
 
