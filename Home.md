@@ -27,6 +27,8 @@ License: **All Rights Reserved**
  
 ***
 
+You find detailed information about MOGLiCC in [application/MOGLiCC.pdf] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/application/MOGLiCC.pdf)
+
 You find the lastest release build under application/releasedBuilds.
 
 You find an instruction to setup a development environment [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F).
