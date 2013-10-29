@@ -1,4 +1,3 @@
-***
 # The MOGLi Code Creator
 ***
 Just another code generator? – NO! – It’s **THE Lightweight autogeneration tool**!
@@ -35,3 +34,4 @@ You find the lastest release build under application/releasedBuilds.
 
 You find an instruction to setup a development environment [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F).
  
+***
