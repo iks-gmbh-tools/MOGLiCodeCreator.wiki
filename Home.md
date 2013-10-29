@@ -8,6 +8,7 @@ It’s written in Java but made to generate more than only Java code.
 It is a small standalone Tool for a quick start into model based development!
 
 You find the lastest release build under application/releasedBuilds.
+
 You find an instruction to setup a development environment [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/3.-How-to-setup-an-Eclipse-workspace?).
 
 
