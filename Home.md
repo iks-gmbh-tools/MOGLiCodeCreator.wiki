@@ -7,7 +7,7 @@ It is a small standalone Tool for a quick start into model based development!
 
 It’s written in Java but made to generate more than only Java code.
 
-Read your benefits of generating code [here] (What are the benefits of autogenerating source code%3F).
+Read your benefits of generating code [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F).
 
 ***
 
