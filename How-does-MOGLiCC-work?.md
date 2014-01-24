@@ -1,4 +1,4 @@
-Think of MOGLiCC as a reactor for two separate source code ingredients: a model and a generator. The MOGLiCC plugin called StandardModelProvider allows you to define a model in a simple text file. Another MOGLiCC plugin called VelocityClassBasedGenerator allows you to define a template file. Now MOGLiCC works like this: model + template = code. Therefore, MOGLi is based on two equally important parts: model and generator.
+Think of MOGLiCC as a reactor for two separate source code ingredients: a model and a generator. The MOGLiCC plugin called StandardModelProvider allows you to define a model in a simple text file. Another MOGLiCC plugin called VelocityClassBasedFilemaker allows you to define a template file. Now MOGLiCC works like this: model + template = code. Therefore, MOGLi is based on two equally important parts: model and generator.
 
 There are three application forms of MOGLiCC that are worth to destinguish:
 
