@@ -1,12 +1,14 @@
 ### A) Preconditions
 
-1. Define the system property MAVEN_HOME (MOGLiCC tests will use this property to find your maven installation)
+1. If not yet done, install a Java JDK on your system - 1.6 or higher.
 
-2. Define the system property MAVEN_REPO (MOGLiCC tests will use this property to find neccessary maven artefacts)
+2. Define the system property MAVEN_HOME (MOGLiCC tests will use this property to find your maven installation)
 
-3. Download maven plugin ['cpsuite' version 1.2.6](http://johanneslink.net/projects/cpsuite.jsp) and add it to your local maven repository or your artifactory installation.
+3. Define the system property MAVEN_REPO (MOGLiCC tests will use this property to find neccessary maven artefacts)
 
-4. Get the MOGLiCC resources (either be cloning the repository or downloading the repository zip).
+4. Download maven plugin ['cpsuite' version 1.2.6](http://johanneslink.net/projects/cpsuite.jsp) and add it to your local maven repository or your artifactory installation.
+
+5. Get the MOGLiCC resources (either be cloning the repository or downloading the repository zip).
 
 
 ### B) IDE Configuration
