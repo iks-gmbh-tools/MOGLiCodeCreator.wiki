@@ -8,7 +8,7 @@
 
 4. Define the system property MAVEN_REPO (MOGLiCC tests will use this property to find neccessary maven artefacts)
 
-5. Download maven plugin ['cpsuite' version 1.2.6](http://johanneslink.net/projects/cpsuite.jsp) and add it to your local maven repository or your artifactory or nexus installation.
+5. Download maven plugin ['cpsuite' version 1.2.6](http://johanneslink.net/projects/cpsuite.jsp) and add it to your local maven repository or your Artifactory or Nexus installation.
 
 6. Get the MOGLiCC resources (either be cloning the repository or downloading the repository zip).
 
