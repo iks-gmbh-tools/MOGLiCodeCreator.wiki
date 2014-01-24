@@ -8,7 +8,7 @@ It is easy to learn, to apply and to integrate in your IDE.
 
 It supports Reverse Engineering: re-generate your artefacts as your wish.
 
-It is written in Java but made to generate more than only Java code.
+It is written in Java but made to generate all kind of text documents.
 
 It is quick in execution.
 
