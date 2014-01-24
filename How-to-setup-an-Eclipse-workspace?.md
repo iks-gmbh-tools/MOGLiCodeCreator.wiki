@@ -13,13 +13,13 @@
 
 1. Configure your maven installation in your IDE (Eclipse: Preferences-Maven-Installations)
 
-2. Configure a Java 1.6 JDK as basic setting in your IDE (Eclipse: Preferences-Java-Installed JREs).
+2. Configure your Java JDK as a basic setting in your IDE (Eclipse: Preferences-Java-Installed JREs). 
 
 3. Configure "UTF-8" as basic charset in your IDE (Eclipse: Preferences-General-Workspace).
 
 ### C) Workspace
 
-1. Import the MOGLiCC resources as Maven Projects (for that Eclipse needs the m2e plugin).
+1. Import the MOGLiCC resources as Maven Projects (for that Eclipse needs the m2e plugin). If your Java version defined in B2 is different to 1.6, adapt the setting of the maven-compiler-plugin in the pom.xml of the source project 'parent' correspondingly.
 
 2. In file "application\src\main\resources\release\startMOGLiCodeCreator.bat" adapt variable 'JAVABIN' to the path of the JDK defined in step B2, e.g. "C:\Program Files (x86)\Java\jre6\bin".
 
@@ -27,7 +27,7 @@
 
 4. Run "application/src/test/java/com/iksgmbh/moglicc/testexecutor/UnitTestExecutor.java" as JUnit Test. All Unit-Tests of the workspace should be executed successfully.
 
-5. In your IDE create a launch configuration to execute 'maven clean install' and run it.
+5. In your IDE create a launch configuration for project 'parent' to execute 'maven clean install' on it. Run it.
 
 6. Execute "Run as JUnit Test" on project 'inttest'. All Integration-Tests should be executed successfully.
 
