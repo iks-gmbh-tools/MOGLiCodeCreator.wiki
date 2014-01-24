@@ -4,13 +4,13 @@ Just another code generator? – NO! – It’s **THE Lightweight autogeneration
 
 It is a small standalone Tool for a quick start into model based development!
 
-It is easy to integrate this tool in your IDE.
-
-It is easy to learn and to apply.
+It is easy to learn, to apply and to integrate in your IDE.
 
 It supports Reverse Engineering: re-generate your artefacts as your wish.
 
 It is written in Java but made to generate more than only Java code.
+
+It is quick in execution.
 
 Read your benefits of generating code [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F).
 
