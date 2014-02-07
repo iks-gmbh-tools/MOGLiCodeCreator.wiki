@@ -34,10 +34,10 @@ License: **All Rights Reserved**
  
 ***
 
-You find detailed information about MOGLiCC in [application/MOGLiCC.pdf] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/application/MOGLiCC.pdf)
+** Further information **
 
-You find the lastest release build under [application/releasedBuilds] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds).
+User find more information in [application/MOGLiCC.pdf] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/application/MOGLiCC.pdf). The lastest release build is found under [application/releasedBuilds] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds).
 
-You find an instruction to setup a development environment [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F).
+Developers find an instruction to setup a development environment [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F). Architectural dokumentation is found [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/arc24docu).
  
 ***
