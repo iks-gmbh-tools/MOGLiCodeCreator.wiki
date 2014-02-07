@@ -34,7 +34,7 @@ License: **All Rights Reserved**
  
 ***
 
-** Further information **
+**Further information**
 
 User find more information in [application/MOGLiCC.pdf] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/application/MOGLiCC.pdf). The lastest release build is found under [application/releasedBuilds] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds).
 
