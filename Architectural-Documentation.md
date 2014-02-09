@@ -1,3 +1,5 @@
+---
+
 This overview provides information about the most important decisions made while engineering the MOGLiCC application. This overview uses the structure of the arc 42 architecture template, http://www.arc42.de. 
 
 Content
@@ -25,5 +27,7 @@ Content
 11. [[Risks]]
 
 12. [[Glossary]]
+
+---
 
 [Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
