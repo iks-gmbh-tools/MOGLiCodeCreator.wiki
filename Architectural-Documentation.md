@@ -4,26 +4,26 @@ Content
 
 1. [Introduction]
 
-2. Basic Conditions
+2. [Basic Conditions]
 
-3. Boundary of Application Context
+3. [Boundary of Application Context]
 
-4. Method of Resolution
+4. [Method of Resolution]
 
-5. Components View 
+5. [Components View]
 
-6. Runtime View
+6. [Runtime View]
 
-7. Distribution View
+7. [Distribution View]
 
-8. Concepts
+8. [Concepts]
 
-9. Architectural Decisions
+9. [Architectural Decisions]
 
-10. Scenarios of Quality
+10. [Scenarios of Quality]
 
-11. Risks
+11. [Risks]
 
-12. Glossary
+12. [Glossary]
 
-[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
