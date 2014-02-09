@@ -1,7 +1,8 @@
 This overview provides information about the most important decisions made while engineering the MOGLiCC application. This overview uses the structure of the arc 42 architecture template, http://www.arc42.de. 
 
 Content
-1. [Introduction}
+1. [Introduction]
+
 2. Basic Conditions
 3. Boundary of Application Context
 4. Method of Resolution
