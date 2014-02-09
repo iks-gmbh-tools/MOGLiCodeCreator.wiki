@@ -1,5 +1,5 @@
-# The MOGLi Code Creator
 ***
+
 Just another code generator? – NO! – It’s **THE Lightweight autogeneration tool**!
 
 It's a small standalone Tool for a quick start into model based development!
