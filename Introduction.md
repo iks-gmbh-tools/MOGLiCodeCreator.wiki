@@ -19,3 +19,7 @@ O pen for extension
 G enerator based
 
 Li ghtweight
+
+---
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
