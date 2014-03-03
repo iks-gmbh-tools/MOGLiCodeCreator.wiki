@@ -1,0 +1,1 @@
+This is how MOGLiCC works:![](I:\MOGLiCC_HelloWorldExamples\Folie1.gif)
