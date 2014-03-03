@@ -2,15 +2,15 @@
 ***
 Just another code generator? – NO! – It’s **THE Lightweight autogeneration tool**!
 
-It's a small standalone Tool for a quick start into model based development!
+**It's** a small standalone Tool for a quick start into model based development!
 
-It's easy to learn, to apply and to integrate in your IDE.
+**It's** easy to learn, to apply and to integrate in your IDE.
 
-It's quick in execution.
+**It's** quick in execution.
 
-It supports Reverse Engineering: re-generate your artefacts as your wish.
+**It's** failsafe because it supports Reverse Engineering: re-generate your artefacts as your wish.
 
-It's written in Java but made to generate all kinds of text documents.
+**It's** written in Java but made to generate all kinds of text documents.
 
 Have a look on an [example] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello World Simple Example).
 
