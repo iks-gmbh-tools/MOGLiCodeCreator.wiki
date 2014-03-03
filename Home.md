@@ -14,7 +14,7 @@ Just another code generator? – NO! – It’s **THE Lightweight autogeneration
 
 Have a look on an [example] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello World Simple Example).
 
-Try it yourself and follow [first steps] (https://github.com/iks-github/MOGLiCodeCreator/wiki/First Steps).
+Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGLiCodeCreator/wiki/First Steps).
 
 Read about your [benefits of generating code] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F).
 
