@@ -5,3 +5,5 @@
 **Third**, because the tooling needed to work with it is only a simple text editor.
 
 **Fourth**, because the knowledge you need to work with it is small.
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
