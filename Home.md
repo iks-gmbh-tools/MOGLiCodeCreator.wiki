@@ -6,13 +6,15 @@ It's a small standalone Tool for a quick start into model based development!
 
 It's easy to learn, to apply and to integrate in your IDE.
 
+It's quick in execution.
+
 It supports Reverse Engineering: re-generate your artefacts as your wish.
 
 It's written in Java but made to generate all kinds of text documents.
 
-It's quick in execution.
+Have a look on an [example] (https://github.com/iks-github/MOGLiCodeCreator/wiki/HelloWorldSimpleExample).
 
-Read your benefits of generating code [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F).
+Read about your [benefits of generating code] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F).
 
 ***
 
