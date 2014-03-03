@@ -1,1 +1,3 @@
-This is how MOGLiCC works:![](I:\MOGLiCC_HelloWorldExamples\Folie1.gif)
+This is how MOGLiCC works:
+
+![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/HelloWorldExamples/gif/Example1.GIF)
