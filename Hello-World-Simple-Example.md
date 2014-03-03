@@ -1,4 +1,4 @@
-This is how MOGLiCC works:
+This is how MOGLiCC basically works:
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/HelloWorldExamples/gif/Example1.GIF)
 
