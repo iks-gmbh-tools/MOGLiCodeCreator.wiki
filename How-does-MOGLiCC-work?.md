@@ -7,3 +7,5 @@ a)      Simple application: use the default templates of the MOGLiCC JavaBean Gr
 b)      Advanced application: create your own templates to create completely new artefacts.
 
 c)      Expert application: write your own MOGLi plugins, plug them into the MOGLi Code Creator and let them do their jobs.
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
