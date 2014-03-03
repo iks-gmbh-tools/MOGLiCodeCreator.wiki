@@ -12,7 +12,7 @@ It supports Reverse Engineering: re-generate your artefacts as your wish.
 
 It's written in Java but made to generate all kinds of text documents.
 
-Have a look on an [example] (https://github.com/iks-github/MOGLiCodeCreator/wiki/HelloWorldSimpleExample).
+Have a look on an [example] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello World Simple Example).
 
 Read about your [benefits of generating code] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F).
 
