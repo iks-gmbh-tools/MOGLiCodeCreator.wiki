@@ -2,6 +2,8 @@ This is how MOGLiCC basically works:
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/HelloWorldExamples/gif/Example1.GIF)
 
+Press _[Shift]+_ to zoom in and _[Shift]-_ to zoom out.
+
 ***
 
 To see more of the features of MOGLiCC consider one of the following more advanced examples:
