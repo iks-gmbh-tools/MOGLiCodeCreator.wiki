@@ -13,3 +13,7 @@ For these concerns two plugin types exist: Provider and Generator Plugins. Follo
 2. The generators FileMaker, LineInserter and TreeBuilder for concern 2
 
 3. VelocityEngineProvider for concern 3.
+
+---
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
