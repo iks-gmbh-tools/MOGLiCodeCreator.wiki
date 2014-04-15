@@ -9,3 +9,7 @@
 5. The application must support Reverse Engineering (repeated code generations on the same model and template basis result in identical results).
 
 6. Java (version 1.6 or higher) is to be used for implementation and maven3 for building the releases.
+
+---
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
