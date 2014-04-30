@@ -4,7 +4,7 @@
 
 2. To realize a most simple tool, other tools and frameworks are avoided.
 
-3. To realize a flexible tool open for extension, the dependency handling described in [Das fachlich offene Dependency management](http://www.iks-gmbh.com/files/pdf/SD_Oberrath_JS_06_12_web_NEU2.pdf) und [Wohin mit enUtilities](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf) is applied.
+3. To realize a flexible tool open for extension, the dependency handling described in [Das fachlich offene Dependency management](http://www.iks-gmbh.com/files/pdf/SD_Oberrath_JS_06_12_web_NEU2.pdf) und [Wohin mit den Utilities](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf) is applied.
 
 4. For an intuitive usage the application processes only plain text files (with UTF-8 default encoding). Content structure of the text files are supposed to be of most simple and understandable nature.
 
