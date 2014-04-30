@@ -6,9 +6,9 @@ Content
 
 1. [[Introduction and Goals]]
 
-2. [[Basic Conditions]]
+2. [[Constraints]]
 
-3. [[Boundary of Application Context]]
+3. [[Context]]
 
 4. [[Method of Resolution]]
 
