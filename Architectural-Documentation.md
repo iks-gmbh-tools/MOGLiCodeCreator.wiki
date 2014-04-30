@@ -10,19 +10,19 @@ Content
 
 3. [[Context]]
 
-4. [[Method of Resolution]]
+4. [[Solution, Ideas and Strategy]]
 
-5. [[Components View]]
+5. [[Building Block View]]
 
 6. [[Runtime View]]
 
-7. [[Distribution View]]
+7. [[Deployment View]]
 
 8. [[Concepts]]
 
-9. [[Architectural Decisions]]
+9. [[Design Decisions]]
 
-10. [[Scenarios of Quality]]
+10. [[Quality Scenarios]]
 
 11. [[Risks]]
 
