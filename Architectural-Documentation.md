@@ -4,7 +4,7 @@ This overview provides information about the most important decisions made while
 
 Content
 
-1. [[Introduction]]
+1. [[Introduction and Goals]]
 
 2. [[Basic Conditions]]
 
