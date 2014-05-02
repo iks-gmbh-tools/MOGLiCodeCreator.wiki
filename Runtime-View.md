@@ -3,7 +3,7 @@
 When a user starts MOGLiCC, the following methods are executed in the follwing order:
 
 
-![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/RuntimeView.png)
+![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/RuntimeView.PNG)
 
 ---
 
