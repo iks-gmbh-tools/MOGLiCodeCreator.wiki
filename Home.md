@@ -36,9 +36,9 @@ Current version: **1.4.0**
 
 License: **All Rights Reserved**
 
-Supported OS: Windows, Ubuntu, Mac OS
+Supported OSs: Windows, Ubuntu, Mac OS
 
-Supported JVMS: 1.6, 1.7, 1.8
+Supported JVMs: 1.6, 1.7, 1.8
  
 ***
 
