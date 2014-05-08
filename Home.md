@@ -2,6 +2,8 @@
 ***
 Just another code generator? – NO! – It’s **THE Lightweight autogeneration tool**!
 
+**It's** provides inserting into existing files, making complete new files and building trees of files within the file system.
+
 **It's** a small standalone Tool for a quick start into model based development!
 
 **It's** easy to learn, to apply and to integrate in your IDE.
