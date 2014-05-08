@@ -4,11 +4,13 @@
 
 2. If not yet done, install Maven on your system - version 3.0.x or higher.
 
-3. If not yet done, define the system property MAVEN_HOME (MOGLiCC tests will use this property to find your maven installation)
+3. If not yet done, install your IDE on your system. Eclipse 4.2 (Juno) is a good choice.
 
-4. Define the system property MAVEN_REPO (MOGLiCC tests will use this property to find neccessary maven artefacts)
+4. If not yet done, define the system property MAVEN_HOME (MOGLiCC tests will use this property to find your maven installation)
 
-5. Get the MOGLiCC resources (either be cloning the repository or downloading and unzipping the repository zip).
+5. Define the system property MAVEN_REPO (MOGLiCC tests will use this property to find neccessary maven artefacts)
+
+6. Get the MOGLiCC resources (either be cloning the repository or downloading and unzipping the repository zip).
 
 
 ### B) IDE Configuration
