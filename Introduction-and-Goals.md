@@ -31,6 +31,7 @@ architect:                Reik Oberrath iks GmbH
 developer:                Reik Oberrath iks GmbH
 Travis CI configurator:   Sascha Fischer iks GmbH
 user:                     Björn Borowsky iks GmbH
+
 ---
 
 [Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
