@@ -14,18 +14,23 @@ It's quick in execution.
 ---
 ### Quality Goals
 
-MOGLi stands for the following attributes:
+M odel based: Extraction of domain specific data (model data) from "glue code".
 
-M odel based
+O pen for extension: Easy to extent with more functionality.
 
-O pen for extension
+G enerator based: Separation of glue code (template data) from domain specific data.
 
-G enerator based
-
-Li ghtweight
+Li ghtweight: Easy to integrate in workaday life, easy to learn and to apply.
 
 ---
 ### Stakeholders
+
+sponsor:                  management board of [iks GmbH](http://www.iks-gmbh.com/)
+requirement engineer:     Reik Oberrath iks GmbH
+architect:                Reik Oberrath iks GmbH
+developer:                Reik Oberrath iks GmbH
+Travis CI configurator:   Sascha Fischer iks GmbH
+user:                     Björn Borowsky iks GmbH
 ---
 
 [Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
