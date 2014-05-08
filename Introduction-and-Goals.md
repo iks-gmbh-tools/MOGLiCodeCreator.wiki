@@ -31,7 +31,7 @@ Li ghtweight: Easy to integrate in workaday life, easy to learn and to apply.
 
 **architect:**                Reik Oberrath iks GmbH
 
-**developer: **               Reik Oberrath iks GmbH
+**developer:**                Reik Oberrath iks GmbH
 
 **Travis CI configurator:**   Sascha Fischer iks GmbH
 
