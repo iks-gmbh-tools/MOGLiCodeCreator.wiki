@@ -13,6 +13,11 @@ It's written in Java but made to generate all kinds of text documents.
 
 It's quick in execution.
 
+It's failsafe because it supports Reverse Engineering: re-generate your artefacts as your wish.
+
+It's written in Java but made to generate all kinds of text documents.
+
+
 ---
 ### Quality Goals
 
