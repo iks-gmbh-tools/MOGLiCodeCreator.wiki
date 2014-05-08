@@ -35,7 +35,7 @@ Li ghtweight: Easy to integrate in workaday life, easy to learn and to apply.
 
 **Travis CI configurator:**   Sascha Fischer iks GmbH
 
-**user:**                     Björn Borowsky iks GmbH
+**user:**                     Björn Borowsky iks GmbH, Reik Oberrath
 
 ---
 
