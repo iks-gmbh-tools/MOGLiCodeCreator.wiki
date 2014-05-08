@@ -33,7 +33,7 @@
 
 5. In your IDE create a launch configuration for project 'parent' to execute 'maven clean install' on it. Run it. Maven build should be successful.
 
-6. Check application/src/main/resources/build.properties. Adapt Maven properties to your local system.
+6. Check application/src/main/resources/build.properties. Alternatively to step A4 aand A5, adapt Maven properties to your local system.
 
 7. Execute "Run as JUnit Test" on project 'inttest'. All Integration-Tests should be executed successfully.
 
