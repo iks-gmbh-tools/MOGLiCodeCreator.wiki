@@ -25,17 +25,17 @@ Li ghtweight: Easy to integrate in workaday life, easy to learn and to apply.
 ---
 ### Stakeholders
 
-sponsor:                  management board of [iks GmbH](http://www.iks-gmbh.com/)
+**sponsor:**                  management board of [iks GmbH](http://www.iks-gmbh.com/)
 
-requirement engineer:     Reik Oberrath iks GmbH
+**requirement engineer:**     Reik Oberrath iks GmbH
 
-architect:                Reik Oberrath iks GmbH
+**architect:**                Reik Oberrath iks GmbH
 
-developer:                Reik Oberrath iks GmbH
+**developer: **               Reik Oberrath iks GmbH
 
-Travis CI configurator:   Sascha Fischer iks GmbH
+**Travis CI configurator:**   Sascha Fischer iks GmbH
 
-user:                     Björn Borowsky iks GmbH
+**user:**                     Björn Borowsky iks GmbH
 
 ---
 
