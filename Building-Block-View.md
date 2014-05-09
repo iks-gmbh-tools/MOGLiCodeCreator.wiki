@@ -17,11 +17,17 @@ Technically, all of these components are independent (their jars do not referenc
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/BuildingBlockViewLevel2.PNG)
 
 **MogliCodeGenerator:** Starts the MOGLiCC application.
+
 **MetaDataLoader:** Searches in the subdirectory 'lib/plugins' for jars, that represents MOGLiCC plugins and reads its meta data (most important the plugin starter class that is named in the Mogli.properties within the jar file of the plugin).
+
 **PluginLoader:** Instantiates the plugin data class of all plugins via reflection.
+
 **PluginExecuter:** Triggers each plugin in a defined order to do its job.
+
 **DependencyResolver:** Proofs that plugin A that is needed by plugin B is basically known (by its MetaData) and secondly loaded before plugin B.
+
 **MOGLiInfrastructure:** Provides runtime information for a plugin to do its job, e.g. a plugin can retrieve an instance of another plugin needed for its job.
+
 ---
 
 [Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
