@@ -3,7 +3,7 @@
 
 MOGLi Code Creator is a small standalone Tool for a quick start into model based development.
 
-It's provides inserting into existing files, making complete new files and building trees of files within the file system.
+It allows inserting into existing files, making complete new files and building trees of files within the file system.
 
 It's easy to learn, to apply and to integrate in your IDE.
 
