@@ -2,7 +2,7 @@
 ***
 Just another code generator? – NO! – It’s **THE Lightweight autogeneration tool**!
 
-**It's** provides inserting into existing files, making complete new files and building trees of files within the file system.
+**It's** enables you to insert into existing files, to make complete new files and to build trees of files within the file system.
 
 **It's** a small standalone Tool for a quick start into model based development!
 
