@@ -12,4 +12,4 @@
 
 ***
 
-[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
