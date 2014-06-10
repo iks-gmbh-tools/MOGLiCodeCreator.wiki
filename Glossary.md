@@ -4,7 +4,7 @@
 
 **Model:** A set of business data stored in the model file to be merged with a template to become source code.
 
-**Model-based:** A attribute of a generator plugin which indicates that its templates are applied only once on the whole model creating in (or inserting into) only a single artefact.
+**Model-based:** A attribute of a generator plugin which indicates that its templates are applied only once on the whole model creating (or inserting into) only a single artefact.
 
 **Template:** A source code pattern containing space holders that are replaced by business data during code generation.
 
