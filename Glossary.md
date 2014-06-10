@@ -10,4 +10,6 @@
 
 **Provider:** A plugin type for helper modules that provides information used by generator plugins.
 
+***
 
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
