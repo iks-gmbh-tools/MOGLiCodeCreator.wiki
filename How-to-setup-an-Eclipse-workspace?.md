@@ -41,3 +41,6 @@
 
 Having all resource compiled and tested successfully on unit, integration and system level, your MOGLiCC development environment is ready for work.
 
+***
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
