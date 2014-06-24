@@ -5,11 +5,19 @@
 |3|An experienced Java programmer interested in applying MOGLiCC in order to validate JavaBeans (e.g. for mandatory fields and field length), is able to do this for a simple data model within one hour without any previous knowledge about MOGLiCC.|B|
 |4|An experienced Java programmer interested in applying MOGLiCC in order to create builder classes for domain objects, is able to do this for a simple data model within one hour without any previous knowledge about MOGLiCC (A builder class is a tool specific for a certain JavaBean with which instances with test data can easily be created for test purpose - see http://en.wikipedia.org/wiki/Builder_pattern).|B|
 |5|An experienced Java programmer interested in applying MOGLiCC in order to create large amounts of test objects for a domain model with test data read from an Excel file, is able to do this for a simple data model within two hours without any previous knowledge about MOGLiCC.|B|
-|6|An experienced Java programmer interested in applying MOGLiCC in order to generate a mapper class for mapping data from a given source object to a give target object, is able to do so for a simple mapping within two hours with basic knowledge of the Velocity Template Language VTL (see <velocity.apache.org/engine/releases/velocity-1.5/user-guide.html>).|C|
+|6|An experienced Java programmer interested in applying MOGLiCC in order to generate a mapper class for mapping data from a given source object to a give target object, is able to do so for a simple mapping within two hours with basic knowledge of the Velocity Template Language VTL (see [velocity.apache.org/engine/releases/velocity-1.5/user-guide.html](velocity.apache.org/engine/releases/velocity-1.5/user-guide.html)).|C|
 |7|An experienced Java programmer interested in applying MOGLiCC in order to generate a configuration file of a well-defined format,  is able to so for a little configuration within two hours with basic knowledge of the Velocity Template Language VTL (see velocity.apache.org/engine/releases/velocity-1.5/user-guide.html).|C|
 |8|An experienced Java programmer interested in applying MOGLiCC in order to generate a project folder consisting of a typical set of files, is able to so for a  simple folder structure within two hours.|C|
 |9|An experienced Java programmer interested to create a new MOGLiCC plugin for a new special purpose, is able to generate a new project folder for the new plug-in (containing properties file and starter class with all necessary method stubs) within two hours.|D|
 
+---
+
+|MOGLiCC application type|Description|
+|----|-----------|
+|A|MOGLiCC must only be executed|
+|B|The data model for the standard model provider that uses the templates of the MOGLiCC JavaBean Group must be modified.|
+|C|A new data model for the standard model provider and a template for a generator plugin that uses this new data model must be written.|
+|D|A data model for the standard model provider that uses the MOGLiPlugin templates must be modified.|
 
 
 
