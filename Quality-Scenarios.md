@@ -1,6 +1,6 @@
 |No.|Description|MOGLiCC application type|
 |----|-----------|-----|
-|1|A programmer interested in testing MOGLiCC and seeing a demonstration of its functionalities, is able within minutes to download the MOGLiCC zip file of the current version, to unzip it, to execute the start script in order to analyse generated output. This is valid for Windows, Ubuntu and MacOS operating systems.|A|
+|1|A programmer interested in testing MOGLiCC and seeing a demonstration of its functionalities, is able within minutes to download the MOGLiCC zip file of the current version, to unzip it, to execute the start script in order to analyse generated output. Execution is possible on Windows, Ubuntu and MacOS operating systems and lasts a few seconds maximum.|A|
 |2|An experienced Java programmer interested in applying MOGLiCC in order to generate JavaBeans for a domain model, is able to do this for a simple model within one hour without any previous knowledge about MOGLiCC.|B|
 |3|An experienced Java programmer interested in applying MOGLiCC in order to validate JavaBeans (e.g. for mandatory fields and field length), is able to do this for a simple data model within one hour without any previous knowledge about MOGLiCC.|B|
 |4|An experienced Java programmer interested in applying MOGLiCC in order to create builder classes for domain objects, is able to do this for a simple data model within one hour without any previous knowledge about MOGLiCC (A builder class is a tool specific for a certain JavaBean with which instances with test data can easily be created for test purpose - see http://en.wikipedia.org/wiki/Builder_pattern).|B|
@@ -9,6 +9,9 @@
 |7|An experienced Java programmer interested in applying MOGLiCC in order to generate a configuration file of a well-defined format,  is able to so for a little configuration within two hours with basic knowledge of the Velocity Template Language VTL (see velocity.apache.org/engine/releases/velocity-1.5/user-guide.html).|C|
 |8|An experienced Java programmer interested in applying MOGLiCC in order to generate a project folder consisting of a typical set of files, is able to so for a  simple folder structure within two hours.|C|
 |9|An experienced Java programmer interested to create a new MOGLiCC plugin for a new special purpose, is able to generate a new project folder for the new plug-in (containing properties file and starter class with all necessary method stubs) within two hours.|D|
+|10|A MOGLiCC user sets the template property 'createNew' to false, modifies the previously generated target file manually and executes MOGLiCC again. The manually done changes in the target file are still available.|All|
+|11|A MOGLiCC user sets the template property 'createNew' to true, modifies the model file and executes MOGLiCC several times. The target file does not change when the execution is repeated.|All|
+
 
 ---
 
