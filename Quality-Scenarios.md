@@ -19,5 +19,6 @@
 |C|A new data model for the standard model provider and a template for a generator plugin that uses this new data model must be written.|
 |D|A data model for the standard model provider that uses the MOGLiPlugin templates must be modified.|
 
+---
 
-
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
