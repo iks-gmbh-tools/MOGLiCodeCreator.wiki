@@ -7,8 +7,6 @@ It allows inserting into existing files, making complete new files and building 
 
 It's easy to learn, to apply and to integrate in your IDE.
 
-It supports Reverse Engineering: re-generate your artefacts as your wish.
-
 It's written in Java but made to generate all kinds of text documents.
 
 It's quick in execution.
