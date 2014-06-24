@@ -14,7 +14,7 @@
 
 |MOGLiCC application type|Description|
 |----|-----------|
-|A|MOGLiCC must only be executed|
+|A|MOGLiCC must be executed only.|
 |B|The data model for the standard model provider that uses the templates of the MOGLiCC JavaBean Group must be modified.|
 |C|A new data model for the standard model provider and a template for a generator plugin that uses this new data model must be written.|
 |D|A data model for the standard model provider that uses the MOGLiPlugin templates must be modified.|
