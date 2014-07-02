@@ -1,25 +1,25 @@
-Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in order to optimise extensibility. Based on this necessarity , a module a design is chosen which is shaped by the following subsequent decisions: 
+Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in order to optimise extensibility. Based on this necessarity , a modular design is chosen which is shaped by the following subsequent decisions: 
 
 ## 1. Dependency Management
-**Problem:** The more requirements I implemented, the more components came the existence and that the more dependencies between components arise reciting increasingly often into dependency cycles.
+**Problem:** The more requirements are implemented, the more components come to existence and the more dependencies between components arise. This causes increasingly often dependency cycles.
 
 **Constraint:** The modular design must not be weakened by monolithic structures to avoid dependency cycles.
 
 **Assumption:** Over time, more and more extensions to the basic functionality of MOGLiCC will be added.
 
-**Considered Alternatives:** If and when dependency cycles occur, and individual solution of this problem will be realised.
+**Considered Alternatives:** If and when dependency cycles occur, an individual solution of this problem will be realised.
 
-**Decision:** A clear architecture to avoid dependency cycles by design is realised by the "open domain approach" described in [].
+**Decision:** A clear architecture to avoid dependency cycles by design is realised by the "open domain approach" described in [Das fachlich offene Dependency- Management](http://www.iks-gmbh.com/files/pdf/SD_Oberrath_JS_06_12_web_NEU2.pdf).
 
 ## 2. Reusing Implementation
 **Problem:** Implementation that is shared between different MOGLiCC components may or may not also be used in other projects.this depends on whether this implementation uses or does not use MOGLiCC specific interfaces or objects. Can those two kinds of implementations be separated?
 
-**Decision:** To allow MOGLiCC-non-specific implementations to be reused in other projects, the component com.iks_gmbh.global exists which can easily be introduced into other projects. For MOGLiCC-specific implementations shared between different MOGLiCC components, the component com.iks_gmbh.moglicc.common exists. More details about this decision can be found in [].
+**Decision:** To allow MOGLiCC-non-specific implementations to be reused in other projects, the component com.iks_gmbh.global exists which can easily be introduced into other projects. For MOGLiCC-specific implementations shared between different MOGLiCC components, the component com.iks_gmbh.moglicc.common exists. More details about this decision can be found in [[Dependency- Management von technischen Standardkomponenten ](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf)].
 
 ## 3. Configuration effort for new domain components
 **Problem:** For an easy extensibility it is important, that components for new business logic (domain components) can be easily be configured.
 
-**Decision:** Maven is used is build tool.there is a parent project containing the necessary basic configuration from which all components can inherit. Furthermore, there exist a second parent project especially for the domain components. More details about this decision can be found in [].
+**Decision:** Maven is used is build tool.there is a parent project containing the necessary basic configuration from which all components can inherit. Furthermore, there exist a second parent project especially for the domain components. More details about this decision can be found in [[Dependency- Management von technischen Standardkomponenten ](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf)].
 
 ## 4. Pluggable domain components
 **Problem:** Are the dependencies between the MOGLiCC components resolved during compile time or during runtime? 
