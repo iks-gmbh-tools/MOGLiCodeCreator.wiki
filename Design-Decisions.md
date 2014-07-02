@@ -25,7 +25,7 @@ Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in o
 
 **Assumption:** Over time, more and more domain components will be added to MOGLiCC.
 
-**Decision:** Maven is used is build tool.there is a parent project containing the necessary basic configuration from which all components can inherit. Furthermore, there exist a second parent project especially for the domain components. More details about this decision can be found in [[Dependency- Management von technischen Standardkomponenten ](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf)].
+**Decision:** Maven is used is build tool.there is a parent project containing the necessary basic configuration from which all components can inherit. Furthermore, there exist a second parent project especially for the domain components. More details about this decision can be found in [Dependency- Management von technischen Standardkomponenten](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf).
 
 ## 4. Pluggable domain components
 **Problem:** Are the dependencies between the MOGLiCC components resolved during compile time or during runtime? 
@@ -34,4 +34,4 @@ Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in o
 
 **Considered Alternatives:** If the dependencies are resolved during compile time, pluggable domain components are not possible to implement.Thus, dependencies during compile time strongly restrict the open-closed-principle.
 
-**Decision:** Dependencies between domain components will not be resolved before runtime. That means that for compilation the domain components remain totally independent. During runtime, a plugin container searches and instantiates available plugins via Java reflection. However, the dependencies between technical core components are resolved during compile time and, therefore, are not pluggable.  More details about this decision can be found in [].
+**Decision:** Dependencies between domain components will not be resolved before runtime. That means that for compilation the domain components remain totally independent. During runtime, a plugin container searches and instantiates available plugins via Java reflection. However, the dependencies between technical core components are resolved during compile time and, therefore, are not pluggable.  More details about this decision can be found in [Das fachlich offene Dependency- Management](http://www.iks-gmbh.com/files/pdf/SD_Oberrath_JS_06_12_web_NEU2.pdf).
