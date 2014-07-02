@@ -18,7 +18,7 @@ Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in o
 
 **Considered Alternatives:** If and when some implementation of basic functionality is needed in other projects, it will be extracted and possible problems solved then.
 
-**Decision:** Reusing MOGLiCC-non-specific implementations in other projects is enabled by design. The component *com.iks_gmbh.global* exists which can easily be introduced into other projects. For MOGLiCC-specific implementations shared between different MOGLiCC components, the component *com.iks_gmbh.moglicc.common* exists. More details about this decision can be found in [Dependency- Management von technischen Standardkomponenten ](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf).
+**Decision:** Reusing MOGLiCC-non-specific implementations in other projects is enabled by design. The component *com.iks_gmbh.global* exists which can easily be introduced into other projects. For MOGLiCC-specific implementations shared between different MOGLiCC components, the components *com.iks_gmbh.moglicc.common* for commonly used product implementation and *com.iks_gmbh.moglicc.test* for commonly used test resources exist. More details about this decision can be found in [Dependency- Management von technischen Standardkomponenten ](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf).
 
 ## 3. Configuration effort for new domain components
 **Problem:** For an easy extensibility it is important, that components for new business logic (domain components) can easily be configured.
@@ -34,4 +34,7 @@ Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in o
 
 **Considered Alternatives:** If the dependencies are resolved during compile time, pluggable domain components are not possible to implement.Thus, dependencies during compile time strongly restrict the open-closed-principle.
 
-**Decision:** Dependencies between domain components will not be resolved before runtime. That means that for compilation the domain components remain totally independent. During runtime, a plugin container searches and instantiates available plugins via Java reflection. However, the dependencies between technical core components are resolved during compile time and, therefore, are not pluggable.  More details about this decision can be found in [Das fachlich offene Dependency- Management](http://www.iks-gmbh.com/files/pdf/SD_Oberrath_JS_06_12_web_NEU2.pdf).
+**Decision:** Dependencies between domain components will not be resolved before runtime. That means that for compilation the domain components remain totally independent. During runtime, a plugin container searches and instantiates available plugins via Java reflection. However, the dependencies between technical core components are resolved during compile time and, therefore, are not pluggable.  More details about this decision can be found in [].
+
+## 5. Release Build
+**Problem:** Are the the MOGLiCC built and released? 
