@@ -1,0 +1,29 @@
+Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in order to optimise extensibility. Based on this necessarity , a module a design is chosen which is shaped by the following subsequent decisions: 
+
+## 1. Dependency Management
+**Problem:** The more requirements I implemented, the more components came the existence and that the more dependencies between components arise reciting increasingly often into dependency cycles.
+
+**Constraint:** The modular design must not be weakened by monolithic structures to avoid dependency cycles.
+
+**Assumption:** Over time, more and more extensions to the basic functionality of MOGLiCC will be added.
+
+**Considered Alternatives:** If and when dependency cycles occur, and individual solution of this problem will be realised.
+
+**Decision:** A clear architecture to avoid dependency cycles by design is realised by the "open domain approach" described in [].
+
+## 2. Reusing Implementation
+**Problem:** Implementation that is shared between different MOGLiCC components may or may not also be used in other projects.this depends on whether this implementation uses or does not use MOGLiCC specific interfaces or objects. Can those two kinds of implementations be separated?
+
+**Decision:** To allow MOGLiCC-non-specific implementations to be reused in other projects, the component com.iks_gmbh.global exists which can easily be introduced into other projects. For MOGLiCC-specific implementations shared between different MOGLiCC components, the component com.iks_gmbh.moglicc.common exists. More details about this decision can be found in [].
+
+## 3. Configuration effort for new domain components
+**Problem:** For an easy extensibility it is important, that components for new business logic (domain components) can be easily be configured.
+
+**Decision:** Maven is used is build tool.there is a parent project containing the necessary basic configuration from which all components can inherit. Furthermore, there exist a second parent project especially for the domain components. More details about this decision can be found in [].
+
+## 4. Pluggable domain components
+**Problem:** Are the dependencies between the MOGLiCC components resolved during compile time or during runtime? 
+
+**Considered Alternatives:** If the dependencies are resolved during compile time, pluggable domain components are not possible to implement.Thus, dependencies during compile time strongly restrict the open-closed-principle.
+
+**Decision:** Dependencies between domain components will not be resolved before runtime. That means that for compilation the domain components remain totally independent. During runtime, a plugin container searches and instantiates available plugins via Java reflection. However, the dependencies between technical core components are resolved during compile time and, therefore, are not pluggable.  More details about this decision can be found in [].
