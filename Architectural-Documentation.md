@@ -2,7 +2,7 @@
 
 This overview provides information about the most important information about MOGLiCC that concerns application as a whole. This overview uses the structure of the arc 42 architecture template, http://www.arc42.de. 
 
-Content
+**Content**
 
 1. [[Introduction and Goals]]
 
