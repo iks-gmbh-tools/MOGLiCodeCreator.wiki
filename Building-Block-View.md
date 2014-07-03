@@ -1,3 +1,4 @@
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
 ---
 
 The MOGLiCC application consists of the following subsystems:
@@ -30,4 +31,4 @@ Technically, all of these components are independent (their jars do not referenc
 
 ---
 
-[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
