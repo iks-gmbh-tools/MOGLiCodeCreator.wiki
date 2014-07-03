@@ -1,4 +1,5 @@
 [Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+
 ---
 
 The MOGLiCC application consists of the following subsystems:
