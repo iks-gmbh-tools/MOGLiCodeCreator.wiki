@@ -41,4 +41,20 @@ Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in o
 **Decision:** Dependencies between domain components will not be resolved before runtime. That means that for compilation the domain components remain totally independent. During runtime, a plugin container searches and instantiates available plugins via Java reflection. However, the dependencies between technical core components are resolved during compile time and, therefore, are not pluggable.  More details about this decision can be found in [].
 
 ## 5. Release Build
-**Problem:** Are the the MOGLiCC built and released? 
+**Problem:** How is the MOGLiCC application built and released? 
+
+**Considered Alternatives:** Only maven is considered as build tool. It is totally suitable to manage the complexity of the MOGLiCC and much knowhow about this tool was available.
+
+**Decision:** Maven 3.0 is used as tool to automatically build and Unit-test the MOGLiCC sources. The bundling of sources to a deployable unit (release candidate) is implemented within the MOGLiCC sources.
+
+---
+
+## 5. Dependency Hierarchy of MOGLiCC components
+
+** The five decisions mentioned above result into the following Depenency Management:
+
+![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/DependencyHierarchy.png)
+
+---
+
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
