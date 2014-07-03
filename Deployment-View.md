@@ -7,4 +7,4 @@ MOGLiCC is a very simple application only needing a Java VM and its lib director
 
 ---
 
-[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
