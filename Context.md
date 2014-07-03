@@ -1,4 +1,3 @@
-
 ---
 
 MOGLiCC is a very simple system only interacting with the user and the file system:
@@ -8,4 +7,4 @@ MOGLiCC is a very simple system only interacting with the user and the file syst
 
 ---
 
-[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
