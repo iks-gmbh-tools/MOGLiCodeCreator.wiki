@@ -1,3 +1,5 @@
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+
 ---
 
 MOGLiCC is a Java programm started by calling its main method. It's core represents a simple plugin container. When started, the container basically searches for available plugins, initializes all plugins and finally executes the plugins in a defined order. The business logic (code generation) is separated into three different concerns: 
@@ -18,4 +20,4 @@ For these concerns two plugin types exist: Provider and Generator Plugins. Follo
 
 ---
 
-[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
