@@ -1,3 +1,7 @@
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+
+---
+
 Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in order to optimise extensibility. Based on this necessarity , a modular design is chosen which is shaped by the following subsequent decisions: 
 
 ## 1. Dependency Management
