@@ -1,6 +1,6 @@
 ---
 
-This overview provides information about the most important decisions made while engineering the MOGLiCC application. This overview uses the structure of the arc 42 architecture template, http://www.arc42.de. 
+This overview provides information about the most important information about MOGLiCC that concerns application as a whole. This overview uses the structure of the arc 42 architecture template, http://www.arc42.de. 
 
 Content
 
