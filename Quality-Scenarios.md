@@ -1,3 +1,7 @@
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+
+---
+
 |No.|Description|MOGLiCC application type|Quality goals|
 |----|-----------|-----|---|
 |1|A programmer interested in testing MOGLiCC and seeing a demonstration of its functionalities, is able within minutes to download the MOGLiCC zip file of the current version, to unzip it, to execute the start script in order to analyse generated output. Execution is possible on Windows, Ubuntu and MacOS operating systems and lasts on an average developer machine less than 5 seconds maximum.|A|Goal 3, 4|
