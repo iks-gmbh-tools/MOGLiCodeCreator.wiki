@@ -1,3 +1,7 @@
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+
+---
+
 **Class-based:** A attribute of the generator plugin which indicates that its templates are applied separately on each class within the model creating a separate artefact for each class.
 
 **Generator:** A plugin type for modules that are able to create source code from its templates and the model data.
@@ -10,6 +14,6 @@
 
 **Provider:** A plugin type for helper modules that provides information used by generator plugins.
 
-***
+---
 
 [Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
