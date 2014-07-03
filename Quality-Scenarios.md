@@ -2,7 +2,7 @@
 
 ---
 
-**Table 1** is a list of Good-Case scenarios. MOGLiCC can be applied in several ways to which the tables 1 refers as application type. See table 2 for explanation. The quality goals refer to [].
+**Table 1** is a list of Good-Case scenarios. MOGLiCC can be applied in several ways to which the table 1 refers as application type. See table 3 for details. The quality goals in table 1 refer to [].
 
 |No.|Description|MOGLiCC application type|Quality goals|
 |----|-----------|-----|---|
@@ -17,6 +17,10 @@
 |9|An experienced Java programmer interested to create a new MOGLiCC plugin for a new special purpose, is able to generate a new project folder for the new plug-in (containing properties file and starter class with all necessary method stubs) within two hours.|D|Goal 1|
 |10|A MOGLiCC user sets the template property 'createNew' to false, modifies the previously generated target file manually and executes MOGLiCC again. The manually done changes in the target file are still available.|All| |
 |11|A MOGLiCC user sets the template property 'createNew' to true, modifies the model file and executes MOGLiCC several times. The target file does not change when the execution is repeated.|All| |
+
+---
+
+**Table 2** is a list of Bad-Case scenarios. 
 
 
 ---
