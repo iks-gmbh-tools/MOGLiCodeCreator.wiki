@@ -49,9 +49,9 @@ Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in o
 
 ---
 
-## 5. Dependency Hierarchy of MOGLiCC components
+## Dependency Hierarchy
 
-** The five decisions mentioned above result into the following Depenency Management:
+**The five decisions mentioned above result into the following Depenency Management:**
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/DependencyHierarchy.png)
 
