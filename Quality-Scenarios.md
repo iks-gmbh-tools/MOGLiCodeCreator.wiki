@@ -1,19 +1,20 @@
 [Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
 
----
+# Application types
 
-MOGLiCC can be applied in several ways to which tables 2 and 4 refer as application type. 
+MOGLiCC can be applied in several ways to which tables 2 and 3 refer as application type. 
 
-**Table 1**: Application types that can be distnguished using MOGLiCC.
+**Table 1**: MOGLiCC application types 
 
 |Application type|Description|
 |----|-----------|
 |A|MOGLiCC must be executed only.|
-|B|The data model for the standard model provider that uses the templates of the MOGLiCC JavaBean Group must be modified.|
-|C|A new data model for the standard model provider and a template for a generator plugin that uses this new data model must be written.|
+|B|The existing data model for the standard model provider that belongs to the templates of the MOGLiCC JavaBean Group must be modified.|
+|C|A new data model for the standard model provider and one or more template(s) for a generator plugin that uses this new data model must be created.|
 |D|A data model for the standard model provider that uses the MOGLiPlugin templates must be modified.|
 
----
+
+# Good-Case scenarios
 
 Typical szenarios demonstrate how MOGLiCC can be apllied. Quality goals refer to [].
 
@@ -33,7 +34,8 @@ Typical szenarios demonstrate how MOGLiCC can be apllied. Quality goals refer to
 |10|A MOGLiCC user sets the template property 'createNew' to false, modifies the previously generated target file manually and executes MOGLiCC again. The manually done changes in the target file are still available.|All| |
 |11|A MOGLiCC user sets the template property 'createNew' to true, modifies the model file and executes MOGLiCC several times. The target file does not change when the execution is repeated.|All| |
 
----
+
+# Bad-Case scenarios
 
 Typical szenarios for failing applications demonstrate how problems can be handled. Quality goals refer to [].
 
