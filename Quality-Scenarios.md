@@ -16,7 +16,7 @@ MOGLiCC can be applied in several ways to which tables 2 and 3 refer as applicat
 
 # Good-Case scenarios
 
-Typical szenarios demonstrate how MOGLiCC can be apllied. Quality goals refer to [chapter 1] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Introduction-and-Goals).
+Typical szenarios demonstrate how MOGLiCC can be apllied. Quality goals refer to chapter 1 [Introduction and Goals] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Introduction-and-Goals).
 
 **Table 2**: Good-Case scenarios
 
