@@ -10,8 +10,6 @@ MOGLi Code Creator is a small standalone Tool for a quick start into model based
 
 **It's** easy to learn, to apply and to integrate in your IDE.
 
-**It's** written in Java but made to generate all kinds of text documents.
-
 **It's** quick in execution.
 
 **It's** failsafe because it supports Reverse Engineering: re-generate your artefacts as your wish.
@@ -43,7 +41,7 @@ MOGLi Code Creator is a small standalone Tool for a quick start into model based
 
 **Travis CI configurator:**   Sascha Fischer iks GmbH
 
-**user:**                     Björn Borowsky iks GmbH, Reik Oberrath
+**user:**                     Björn Borowsky iks GmbH, Reik Oberrath iks GmbH
 
 ---
 
