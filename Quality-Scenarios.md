@@ -37,7 +37,7 @@ Typical szenarios demonstrate how MOGLiCC can be apllied. Quality goals refer to
 
 # Bad-Case scenarios
 
-Typical szenarios for failing applications demonstrate how problems can be handled. Quality goals refer to [].
+Typical szenarios for erroneously executing MOGLiCC demonstrate how problems the MOGLiCC user can handle execution problems. Quality goals refer to [].
 
 **Table 3:** Bad-Case scenarios
 
@@ -45,6 +45,9 @@ Typical szenarios for failing applications demonstrate how problems can be handl
 |----|-----------|-----|---|
 |1.|A MOGLiCC user modifies the model file in a way that the ModelProvider fails to parse it (e.g. due to misspelling keywords such as 'model', 'class', 'attribute'). The execution of MOGLiCC results in an error protocol file to be found in the application root directory where the MOGLiCC start script is located. This protocol file alloes to identify the problem.|B|4|
 |2.|A MOGLiCC user modifies a template file in a way that the corresponding Generator fails to parse it (e.g. due to breaking the if-then-else syntax of the VTL). The execution of MOGLiCC results in an error protocol file to be found in the application root directory where the MOGLiCC start script is located. This protocol file alloes to identify the problem.|C|4|
+|3.|A MOGLiCC user specifies a MetaInfo object in the model file which breaks a MetaInfo validation rule. Such rules can be defined for a generatot whose templates are using this MetaInfo. The execution of MOGLiCC results in an error protocol file to be found in the application root directory where the MOGLiCC start script is located. This protocol file alloes to identify the problem.|B,C|4|
+|6.|A MOGLiCC user modifies the model file or a template in way that causes an unexpected error and the error protocol file does not help to fix the problem. The log files located in the log subdirectory of the current MOGLiCC workspace contains technical information what MOGLiCC has done during the last execution. The main log file is called '_MOGLiCC.log'.|B,C|4|
+|5.|A MOGLiCC user modifies the model file or a template in way that does not cause an MOGLiCC error but results into an unexpected result. The report files located in the report subdirectory of the current MOGLiCC workspace contains daomain information what MOGLiCC has done during the last execution.|B,C|4|
 
 
 ---
