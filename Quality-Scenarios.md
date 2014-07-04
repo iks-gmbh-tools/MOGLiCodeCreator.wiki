@@ -2,9 +2,24 @@
 
 ---
 
-**Table 1** is a list of Good-Case scenarios. MOGLiCC can be applied in several ways to which the table 1 refers as application type. See table 3 for details. The quality goals in table 1 refer to [].
+MOGLiCC can be applied in several ways to which tables 2 and 4 refer as application type. 
 
-|No.|Description|MOGLiCC application type|Quality goals|
+**Table 1**: Application types that can be distnguished using MOGLiCC.
+
+|Application type|Description|
+|----|-----------|
+|A|MOGLiCC must be executed only.|
+|B|The data model for the standard model provider that uses the templates of the MOGLiCC JavaBean Group must be modified.|
+|C|A new data model for the standard model provider and a template for a generator plugin that uses this new data model must be written.|
+|D|A data model for the standard model provider that uses the MOGLiPlugin templates must be modified.|
+
+---
+
+Typical szenarios demonstrate how MOGLiCC can be apllied. Quality goals refer to [].
+
+**Table 2**: Good-Case scenarios
+
+|No.|Description|Application type|Quality goals|
 |----|-----------|-----|---|
 |1|A programmer interested in testing MOGLiCC and seeing a demonstration of its functionalities, is able within minutes to download the MOGLiCC zip file of the current version, to unzip it, to execute the start script in order to analyse generated output. Execution is possible on Windows, Ubuntu and MacOS operating systems and lasts on an average developer machine less than 5 seconds maximum.|A|Goal 3, 4|
 |2|An experienced Java programmer interested in applying MOGLiCC in order to generate JavaBeans for a domain model, is able to do this for a simple model within one hour without any previous knowledge about MOGLiCC.|B|Goal 2|
@@ -20,19 +35,13 @@
 
 ---
 
-**Table 2** is a list of Bad-Case scenarios. 
+Typical szenarios for failing applications demonstrate how problems can be handled. Quality goals refer to [].
 
+**Table 3:** Bad-Case scenarios
 
----
-
-**Table 3** lists application types that can be distnguished using MOGLiCC.
-
-|MOGLiCC application type|Description|
-|----|-----------|
-|A|MOGLiCC must be executed only.|
-|B|The data model for the standard model provider that uses the templates of the MOGLiCC JavaBean Group must be modified.|
-|C|A new data model for the standard model provider and a template for a generator plugin that uses this new data model must be written.|
-|D|A data model for the standard model provider that uses the MOGLiPlugin templates must be modified.|
+|No.|Description|Application type|Quality goals|
+|----|-----------|-----|---|
+|1|A programmer interested in testing MOGLiCC and seeing a demonstration of its functionalities, is able within minutes to download the MOGLiCC zip file of the current version, to unzip it, to execute the start script in order to analyse generated output. Execution is possible on Windows, Ubuntu and MacOS operating systems and lasts on an average developer machine less than 5 seconds maximum.|A|Goal 3, 4|
 
 ---
 
