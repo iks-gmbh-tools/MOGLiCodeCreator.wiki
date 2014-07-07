@@ -9,7 +9,7 @@ A MOGLiCC plugin is a jar-file with following attributes:
 - to this class, a java file within the jar file exists
 - this class implements a MOGLiCC interface
 
-![Plugin Hierarchy](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/PluginHierarchy.png)
+![Plugin Hierarchy](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/InterfaceHierarchy.png)
 
 
 ---
