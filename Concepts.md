@@ -1,3 +1,7 @@
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
+
+---
+
 A number of decisions concerning the design are described here:
 
 1. [[The Plugin Concept]]
@@ -12,5 +16,6 @@ A number of decisions concerning the design are described here:
 
 6. [[Quality Assurance and Tests]]
 
+---
 
-
+[Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
