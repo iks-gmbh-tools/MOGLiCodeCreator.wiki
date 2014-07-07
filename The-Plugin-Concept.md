@@ -11,7 +11,17 @@ A MOGLiCC plugin is a jar-file with following attributes:
 
 ![Plugin Hierarchy](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/PluginHierarchy.png)
 
-The MOGLiCC Plugin Hierarchy
+![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/PluginInterfaces.png)
+
+The MOGLiPlugin is the most basic plugin type providing methods such as getId(), getPluginType() and getDependencies(). The plugin container handles all plugins the following way:
+
+- when found, a PluginMetaData object (e.g. containing the name of the starter class) is created for the plugin
+- the plugin is loaded by instanciating the starter class via reflection and casting it on the type MOGLiPlugin 
+- it is checked whether all defined dependencies are resolved and an execution order is calculated
+- if necessary, extractable data (help and default input data) are read from the plugin's jar file and written into corresponding subdirectories of the application root directory
+- a MOGLiCC infrastructure object is creaded and set to the plugin which is needed for execution (e.g. to get an instance from another plugin on which a dependency exist)
+- the plugin is executed
+- 
 
 
 ---
