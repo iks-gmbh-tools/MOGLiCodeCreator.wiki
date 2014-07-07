@@ -7,9 +7,10 @@ A MOGLiCC plugin is a jar-file with following attributes:
 - this properties file contains the key "starterclass"
 - the value of this key conatains a fully qualified classname
 - to this class, a java file within the jar file exists
-- this class implements a MOGLiCC interface
+- this class implements one of the following MOGLiCC interface
 
 ![Plugin Hierarchy](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/InterfaceHierarchy.png)
+The MOGLiCC Plugin Hierarchy
 
 
 ---
