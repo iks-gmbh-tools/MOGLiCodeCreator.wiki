@@ -27,6 +27,8 @@ The intergration tests are separated into the inttest project for reasons explai
 ### 3. Automated System Tests
 The third step of the MOGLiCC quality assurance are all tests defined by the suite called SystemTestExecutor located in [application/.../testexecutor] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/src/test/java/com/iksgmbh/moglicc/testexecutor). The system tests are executed as JUnit tests. Before the test execution starts, a release candidate is built. Before each system test the released zip  file is unzipped into a system test directory and the result used to execute the MOGLiCC application.
 
+The system tests are configurable by the [test.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/application/src/main/resources/test.properties) file. It contains the setting **cleanupWhenFinished** which usually is set to false. This does not clean the release dir and allows to analyse it. The test.properties files also contains the setting **buildReleaseBeforeTesting** which is usually set to true. This makes the build test building the current version of release candidate (see [Build and Release] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Build-and-Release)).
+
 ### 4. Manual System Tests
 Only after the release candidate is tested manually and regarded as ready, the release becomes available in github.
 
