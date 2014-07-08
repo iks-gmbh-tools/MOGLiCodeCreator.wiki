@@ -5,7 +5,7 @@ When the MOGLiCC start script is started, the subdirectory "lib/plugins" in the 
 A MOGLiCC plugin is a jar-file with following attributes:
 - it contains a "Mogli.properties" file in the root dir
 - this properties file contains the key "starterclass"
-- the value of this key conatains a fully qualified classname
+- the value of this key contains a fully qualified classname
 - to this class, a java file within the jar file exists
 - this class implements one of the following MOGLiCC interface
 
@@ -17,12 +17,12 @@ The methods of the three most important plugin types are as follows:
 
 The MOGLiPlugin is the most basic plugin type. The plugin container handles all plugins the following way:
 
-- when found, a PluginMetaData object (e.g. containing the name of the starter class) is created for the plugin
+- when found, a PluginMetaData object (containing e.g. the name of the starter class) is created for the plugin
 - the plugin is loaded by instanciating the starter class via reflection and casting it on the type MOGLiPlugin 
 - it is checked whether all dependencies returned by the getDependencies are resolved and an execution order is calculated
-- if necessary, extractable help data are read from the plugin's jar file and written into the help subdirectoryby calling the unpackPluginHelpFiles() method
-- if necessary, extractable default input data are read from the plugin's jar file and written into the input subdirectoryby calling the unpackDefaultInputData() method
-- a MOGLiCC infrastructure object is creaded and set to the plugin which is needed for execution (e.g. to get an instance from another plugin on which a dependency exist)
+- if necessary, help files are read from the plugin's jar file and written into the help subdirectory by calling the unpackPluginHelpFiles() method
+- if necessary, default input files are read from the plugin's jar file and written into the input subdirectory by calling the unpackDefaultInputData() method
+- a MOGLiCC infrastructure object is created and set to the plugin. This object is needed for execution (e.g. to get an instance from another plugin on which the executed plugin depends)
 - the plugin is executed by calling the doYourJob() method
 
 
