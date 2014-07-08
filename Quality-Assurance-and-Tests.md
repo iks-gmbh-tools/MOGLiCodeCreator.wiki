@@ -12,26 +12,24 @@ The quality of the MOGLiCC application is assured by the following kinds of test
 ### 1. Automated Unit Tests
 MOGLiCC is developed by applying the TDD paradigma. By that way, the code coverage for the different components varies between 70 and  90 percent (using [EclEmma] (http://www.eclemma.org/)). The unit tests are automatically added to a general unit test suite by applying the cpsuite tool. To make this working, the cpsuite sources are redeployed within the MOGLiCC workspace. This is necessary, because [cpsuite] (http://johanneslink.net/projects/cpsuite.jsp) is not available from any public maven repositories. Once in the local maven repository, the cpsuite sources are no more needed.
 
-The general unit test suite is called UnitTestExecutor.java and located under [application/.../testexecutor] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/src/test/java/com/iksgmbh/moglicc/testexecutor). This suite automatically collects all junit tests found in the classpath.
+The general unit test suite is called UnitTestExecutor and is located in [application/.../testexecutor] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/src/test/java/com/iksgmbh/moglicc/testexecutor). This suite automatically collects all junit tests found in the classpath.
 
 This collection of junit tests represents the first step of the MOGLiCC quality assurance.
 
 
 ### 2. Automated Integration Tests
-The second step of the MOGLiCC quality assurance is the sum of all junit tests in the inttest project. The success of these tests depends on components that have been successfully unit tested and built. For this prerequiste, `mvn clean install` must be called successfully. The integration step allows to test and, if necessary, to debug the MOGLiCC sources when two or more components interact.
+The second step of the MOGLiCC quality assurance is the sum of all junit tests in the inttest project. The success of these tests depends on components that have been successfully unit tested and built. For this prerequiste, `mvn clean install` must be called successfully on the MOGLiCC parent project. The integration tests allow to test and, if necessary, to debug the MOGLiCC sources when two or more components interact.
 
 The intergration tests are separated into the inttest project for reasons explained in...
 
 ### 3. Automated System Tests
-The third step of the MOGLiCC quality assurance are all tests defined by the SystemTest suite in the file...
-The system tests are executed as JUnit tests. Before the test execution starts, a release candidate is built.
-Before each system test the released zip  file is unzipped into a system test directory and the result used to execute the MOGLiCC application.
+The third step of the MOGLiCC quality assurance are all tests defined by the suite called SystemTestExecutor located in [application/.../testexecutor] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/src/test/java/com/iksgmbh/moglicc/testexecutor). The system tests are executed as JUnit tests. Before the test execution starts, a release candidate is built. Before each system test the released zip  file is unzipped into a system test directory and the result used to execute the MOGLiCC application.
 
 ### 4. Manual System Tests
 Only after the release candidate is tested manually and regarded as ready, the release becomes available in github.
 
 ### Deployment Pipeline
-There are  release scripts to run the automated steps 1-3 in one turn. However, the intermediate results are currently not yet analysed automatically and need to be reviewed manually.
+There are  release scripts to run the automated steps 1-3 in one turn. However, the intermediate results are currently not yet analysed automatically and need to be reviewed manually. The scripts are located in [application/mavenScripts] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/mavenScripts).
 
 ---
 
