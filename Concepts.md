@@ -6,7 +6,7 @@ A number of decisions concerning the design are described here:
 
 1. [[The Plugin Concept]]
 
-2. [[Plugin Default Data]]
+2. [[Extractable Plugin Data]]
 
 3. [[Logging and Minuting]]
 
