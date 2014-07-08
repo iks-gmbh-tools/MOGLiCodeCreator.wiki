@@ -18,7 +18,7 @@ This collection of junit tests represents the first step of the MOGLiCC quality 
 
 
 ### 2. Automated Integration Tests
-The second step of the MOGLiCC quality assurance is the sum of all junit tests in the inttest project. The success of these tests depends on components that are successfully unit tested and built. For this prerequiste, <mvn clean install> must be called successfully. The integration step allows to test and, if necessary, to debug the MOGLiCC sources when two or more components interact.
+The second step of the MOGLiCC quality assurance is the sum of all junit tests in the inttest project. The success of these tests depends on components that have been successfully unit tested and built. For this prerequiste, `mvn clean install` must be called successfully. The integration step allows to test and, if necessary, to debug the MOGLiCC sources when two or more components interact.
 
 The intergration tests are separated into the inttest project for reasons explained in...
 
