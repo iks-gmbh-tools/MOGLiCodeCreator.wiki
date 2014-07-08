@@ -1,3 +1,7 @@
+[Back to the overview of Concepts] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Concepts)
+
+---
+
 The basic plugin idea is described in chapter [Solution] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Solution%2C-Ideas-and-Strategy). Some further insight is provided in the [Building Block View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View) and the [Runtime View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Runtime-View). 
 
 When the MOGLiCC start script is started, the subdirectory "lib/plugins" in the application root dir (where the start script is located) is scanned for MOGLiCC plugins.
