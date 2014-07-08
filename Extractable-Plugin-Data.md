@@ -1,0 +1,1 @@
+There are two types of extractable plugin data: help files and default input data (see [] ()).
