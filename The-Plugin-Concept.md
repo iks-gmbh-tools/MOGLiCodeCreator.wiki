@@ -4,6 +4,8 @@
 
 The basic plugin idea is described in chapter [Solution] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Solution%2C-Ideas-and-Strategy). Some further insight is provided in the [Building Block View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View) and the [Runtime View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Runtime-View). 
 
+### Structure of a MOGLiCC plugin
+
 When the MOGLiCC start script is started, the subdirectory "lib/plugins" in the application root dir (where the start script is located) is scanned for MOGLiCC plugins.
 
 A MOGLiCC plugin is a jar-file with following attributes:
@@ -19,7 +21,11 @@ The methods of the three most important plugin types are as follows:
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/PluginInterfaces.png)
 
-The MOGLiPlugin is the most basic plugin type. The plugin container handles all plugins the following way:
+The MOGLiPlugin is the most basic plugin type. 
+
+### Instantiation of a MOGLiCC plugin
+
+The plugin container handles all plugins the following way:
 
 - when found, a PluginMetaData object (containing e.g. the name of the starter class) is created for the plugin
 - the plugin is loaded by instanciating the starter class via reflection and casting it on the type MOGLiPlugin 
