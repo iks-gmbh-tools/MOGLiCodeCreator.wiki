@@ -13,7 +13,7 @@ A MOGLiCC plugin is a jar-file with following attributes:
 - this properties file contains the key "starterclass"
 - the value of this key contains a fully qualified classname
 - to this class, a java file within the jar file exists
-- this class implements one of the following MOGLiCC interface
+- this class implements one of the following [MOGLiPlugin] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/interfaces/src/main/java/com/iksgmbh/moglicc/plugin/MOGLiPlugin.java) interface
 
 ![Plugin Hierarchy](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/PluginHierarchy.png)
 
@@ -21,7 +21,7 @@ The methods of the three most important plugin types are as follows:
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/PluginInterfaces.png)
 
-The MOGLiPlugin is the most basic plugin type. 
+The [MOGLiPlugin] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/interfaces/src/main/java/com/iksgmbh/moglicc/plugin/MOGLiPlugin.java) is the most basic plugin type. 
 
 ### Instantiation of a MOGLiCC plugin
 
