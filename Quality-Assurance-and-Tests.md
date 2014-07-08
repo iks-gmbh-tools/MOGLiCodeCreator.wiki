@@ -11,7 +11,9 @@ The quality of the MOGLiCC application is assured by the following kinds of test
 
 ### 1. Automated Unit Tests
 MOGLiCC is developed by applying the TDD paradigma. By that way, the code coverage for the different components varies between 70 and  90 percent (using [EclEmma] (http://www.eclemma.org/)). The unit tests are automatically added to a general unit test suite by applying the cpsuite tool. To make this working, the cpsuite sources are redeployed within the MOGLiCC workspace. This is necessary, because [cpsuite] (http://johanneslink.net/projects/cpsuite.jsp) is not available from any public maven repositories. Once in the local maven repository, the cpsuite sources are no more needed.
-The general unit test suite is called UnitTestExecutor.java and located under [application/.../testexecutor] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/src/test/java/com/iksgmbh/moglicc/testexecutor). This suite automatically collects all junit tests found to the application classpath. Therefore, all ...
+
+The general unit test suite is called UnitTestExecutor.java and located under [application/.../testexecutor] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/src/test/java/com/iksgmbh/moglicc/testexecutor). This suite automatically collects all junit tests found to the application classpath.
+
 This collection of junit tests represents the first step of the MOGLiCC quality assurance.
 
 
