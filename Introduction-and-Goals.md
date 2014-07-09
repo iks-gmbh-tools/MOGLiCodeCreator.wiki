@@ -28,8 +28,10 @@ MOGLi Code Creator is a small standalone Tool for a quick start into model based
 |4|Usability|It is easy to manage a large amount of different generation tasks|
 |5|Performance|Execution is done within seconds|
 |6|Portability|MOGLiCC can easily be moved to and run on different operating systems (Windows, Ubuntu, MacOS)|
-|7|Functionality|MOGLiCC can be used to generate insert into existing files, generate new files and folders of new files|
-|8|Functionality|MOGLiCC supports Reverse Engineering: re-generating sources with unchanged model and templates does not modify the generation result|
+|7|Functionality|MOGLiCC can insert code into existing files|
+|8|Functionality|MOGLiCC can generate completely new files|
+|9|Functionality|MOGLiCC can generate whole folders of new files|
+|10|Functionality|MOGLiCC supports Reverse Engineering: re-generating sources with unchanged model and templates does not modify the generation result|
 
 
 ---
