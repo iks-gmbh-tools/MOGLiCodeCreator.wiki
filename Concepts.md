@@ -8,7 +8,7 @@ A number of decisions concerning the design are described here:
 
 2. [[Extractable Plugin Data]]
 
-3. [[Logging and Minuting]]
+3. [[Logging and Reporting]]
 
 4. [[MetaInfo Validation]]
 
