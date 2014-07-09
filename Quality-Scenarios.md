@@ -38,11 +38,11 @@ Typical szenarios demonstrate how MOGLiCC can be apllied. Quality goals refer to
 
 ## Bad-Case Scenarios
 
-Typical szenarios for erroneously executing MOGLiCC demonstrate how problems the MOGLiCC user can handle execution problems. Quality goals refer to [].
+Typical szenarios for erroneously executing MOGLiCC demonstrate how problems the MOGLiCC user can handle execution problems.
 
 **Table 3:** Bad-Case scenarios
 
-|No.|Description|Application type|Quality goals|
+|No.|Description|Application type|[Quality goals] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Introduction-and-Goals).|
 |----|-----------|-----|---|
 |1.|A MOGLiCC user modifies the model file in a way that the ModelProvider fails to parse it (e.g. due to misspelling keywords such as 'model', 'class', 'attribute'). The execution of MOGLiCC results in an error protocol file to be found in the application root directory where the MOGLiCC start script is located. This protocol file alloes to identify the problem.|B,D|10|
 |2.|A MOGLiCC user modifies a template file in a way that the corresponding Generator fails to parse it (e.g. due to breaking the if-then-else syntax of the VTL). The execution of MOGLiCC results in an error protocol file to be found in the application root directory where the MOGLiCC start script is located. This protocol file alloes to identify the problem.|C|10|
