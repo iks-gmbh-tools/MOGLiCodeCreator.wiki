@@ -20,7 +20,7 @@ MOGLi Code Creator is a small standalone Tool for a quick start into model based
 
 ### Quality Goals
 
-|No.|Non-functional quality attribute|Goal|
+|No.|Quality Attribute|Goal|
 |---|------------------|------|
 |1|Extensibility|It is easy to extend the functionality of MOGLiCC|
 |2|Maintainability|It is easy fix a problem by the error information provided in an error case|
