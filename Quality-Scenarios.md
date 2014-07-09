@@ -1,6 +1,6 @@
 [Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
 
-## Application Types
+### Application Types
 
 MOGLiCC can be applied in several ways to which tables 2 and 3 refer as application type. 
 
@@ -14,11 +14,11 @@ MOGLiCC can be applied in several ways to which tables 2 and 3 refer as applicat
 |D|A data model for the standard model provider that uses the MOGLiPlugin templates must be modified.|
 
 
-## Good-Case Scenarios
+### Good-Case Scenarios
 
 Typical szenarios demonstrate how MOGLiCC can be apllied. Quality goals refer to chapter 1 [Introduction and Goals] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Introduction-and-Goals).
 
-**Table 2**: Good-Case scenarios
+**Table 2**: Good-Case Scenarios
 
 |No.|Description|Application type|Quality goal(s)|
 |----|-----------|-----|---|
@@ -36,13 +36,13 @@ Typical szenarios demonstrate how MOGLiCC can be apllied. Quality goals refer to
 |12.|A MOGLiCC user sets the template property 'createNew' to true, modifies the model file and executes MOGLiCC several times. The target file does not change when the execution is repeated.|B,C,D|9|
 
 
-## Bad-Case Scenarios
+### Bad-Case Scenarios
 
 Typical szenarios for erroneously executing MOGLiCC demonstrate how problems the MOGLiCC user can handle execution problems.
 
-**Table 3:** Bad-Case scenarios
+**Table 3:** Bad-Case Scenarios
 
-|No.|Description|Application type|[Quality goals] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Introduction-and-Goals).|
+|No.|Description|Application type|[Quality goal(s)] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Introduction-and-Goals)|
 |----|-----------|-----|---|
 |1.|A MOGLiCC user modifies the model file in a way that the ModelProvider fails to parse it (e.g. due to misspelling keywords such as 'model', 'class', 'attribute'). The execution of MOGLiCC results in an error protocol file to be found in the application root directory where the MOGLiCC start script is located. This protocol file alloes to identify the problem.|B,D|10|
 |2.|A MOGLiCC user modifies a template file in a way that the corresponding Generator fails to parse it (e.g. due to breaking the if-then-else syntax of the VTL). The execution of MOGLiCC results in an error protocol file to be found in the application root directory where the MOGLiCC start script is located. This protocol file alloes to identify the problem.|C|10|
