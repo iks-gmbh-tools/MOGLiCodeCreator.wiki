@@ -22,11 +22,11 @@ MOGLi Code Creator is a small standalone Tool for a quick start into model based
 
 |No.|Quality Attribute|Goal|
 |---|------------------|------|
-|1|Extensibility|It is easy to extend the functionality of MOGLiCC|
+|1|Portability|MOGLiCC can easily be moved to and run on different operating systems (Windows, Ubuntu, MacOS)|
 |2|Usability|It is easy to learn how MOGLiCC is applied|
 |3|Usability|It is easy to manage a large amount of different generation tasks|
 |4|Performance|Execution is done within seconds|
-|5|Portability|MOGLiCC can easily be moved to and run on different operating systems (Windows, Ubuntu, MacOS)|
+|5|Extensibility|It is easy to extend the functionality of MOGLiCC|
 |6|Functionality|MOGLiCC can generate completely new files|
 |7|Functionality|MOGLiCC can insert code into existing files|
 |8|Functionality|MOGLiCC can generate whole folders of new files|
