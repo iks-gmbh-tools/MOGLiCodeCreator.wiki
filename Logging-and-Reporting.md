@@ -6,7 +6,7 @@ MOGLiCC differentiates between logging for technical information and reporting f
 
 ### Logging
 
-Technical information such as exceptions are written to log files. Each plugin writes into its own log file which is accessible via the MOGLiCCInfrastructure (see [Building Block View - Level 2] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View)) provided by the core (the plugin container). The log file The most important log file, however, belongs to the core and is named '_MOGLiCC.log'. All log files are located in the log subdirectory of the current workspace.
+Technical information such as exceptions are written to log files. Each plugin writes into its own log file which is accessible via the MOGLiInfrastructure (see [Building Block View - Level 2] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View)) provided by the core (the plugin container). The log file The most important log file, however, belongs to the core and is named '_MOGLiCC.log'. All log files are located in the log subdirectory of the current workspace.
 
 ### Reporting
 
