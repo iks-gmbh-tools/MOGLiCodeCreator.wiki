@@ -2,7 +2,7 @@ MOGLiCC differentiates between logging for technical information and reporting f
 
 ### Logging
 
-Technical information such as exceptions are written to log files. Each plugin has its own log file.The most important log file, however, belongs to the core (the plugin container) and is named '_MOGLiCC.log'. All log files are located in the log subdirectory of the current workspace.
+Technical information such as exceptions are written to log files. Each plugin writes into its own log file which is accessible via the MOGLiCC infrastructure provided by the core (the plugin container). The log file The most important log file, however, belongs to the core and is named '_MOGLiCC.log'. All log files are located in the log subdirectory of the current workspace.
 
 ### Reporting
 
