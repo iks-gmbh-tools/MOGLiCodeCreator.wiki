@@ -1,14 +1,12 @@
 [Back to the overview of Concepts] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Concepts)
-[Back to the overview of Concepts] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Concepts)
 
----
 ---
 
 MOGLiCC differentiates between logging for technical information and reporting for domain specific information as devised in [Clean Coding Cosmos] (http://www.iks-gmbh.com/assets/downloads/iks-CleanCodingCosmos-Teil-1-4-OBJEKTspektrum3.pdf).
 
 ### Logging
 
-Technical information such as exceptions are written to log files. Each plugin writes into its own log file which is accessible via the MOGLiCC infrastructure provided by the core (the plugin container). The log file The most important log file, however, belongs to the core and is named '_MOGLiCC.log'. All log files are located in the log subdirectory of the current workspace.
+Technical information such as exceptions are written to log files. Each plugin writes into its own log file which is accessible via the MOGLiCCInfrastructure (see [Building Block View - Level 2] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View)) provided by the core (the plugin container). The log file The most important log file, however, belongs to the core and is named '_MOGLiCC.log'. All log files are located in the log subdirectory of the current workspace.
 
 ### Reporting
 
