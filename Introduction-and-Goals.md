@@ -33,6 +33,8 @@ MOGLi Code Creator is a small standalone Tool for a quick start into model based
 |9|Functionality|MOGLiCC supports Reverse Engineering: re-generating sources with unchanged model and templates does not modify the generation result|
 |10|Maintainability|It is easy fix a problem by the error information provided in an error case|
 
+The quality goals are base of the [Quality Scenarios] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Quality-Scenarios).
+
 
 ---
 
