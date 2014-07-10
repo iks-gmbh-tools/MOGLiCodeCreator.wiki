@@ -14,7 +14,7 @@ Each plugin writes a protocol with domain specific information about what it has
 
 In addition, a short report exists for a quick overview about the most important information from all of the plugins about the last execution. It sums up the overall generation result. Finally, an error report file is created, if an error state has been detected. The error report helps to quickly find and fix the problem occurred.
 
-The detailed generator report and provider report as well as the short report is stored in the report subdirectory of the current workspace. The error report - only created in an error case - is written in the MOGLiCC application root directory.
+The detailed generator report and provider report as well as the short report is stored in the report subdirectory of the current workspace. The error report - only created in an error case - is written in the MOGLiCC application root directory where the MOGLiCC start scripts are located.
 
 ---
 
