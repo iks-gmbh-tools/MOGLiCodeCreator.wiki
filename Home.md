@@ -48,7 +48,7 @@ Supported JVMs: 1.6, 1.7, 1.8
 
 [Your benefits of generating code] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F)
 
-[Lastest Release] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds)
+[Existing Releases] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds)
 
 [Instructions to setup a development environment] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F)
 
