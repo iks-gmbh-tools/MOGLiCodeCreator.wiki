@@ -18,8 +18,6 @@ Have a look on an [example] (https://github.com/iks-github/MOGLiCodeCreator/wiki
 
 Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGLiCodeCreator/wiki/First Steps).
 
-Read about your [benefits of generating code] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F).
-
 ***
 
 **MOGLi** stands for the following attributes: 
@@ -46,12 +44,14 @@ Supported JVMs: 1.6, 1.7, 1.8
 
 **Further information**
 
-Users find more information in [application/MOGLiCC.pdf] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/application/MOGLiCC.pdf).
+[User Guide] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/application/MOGLiCC.pdf).
 
-The lastest release build is found under [application/releasedBuilds] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds).
+[Your benefits of generating code] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F).
 
-Developers find instructions to setup a development environment [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F). 
+[Lastest Release] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds).
 
-Architectural documentation is found [here] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation).
+[Instructions to setup a development environment] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F). 
+
+[Architectural documentation (arc42)] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation).
  
 ***
