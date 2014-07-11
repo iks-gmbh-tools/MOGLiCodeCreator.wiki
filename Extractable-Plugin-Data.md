@@ -8,6 +8,8 @@ To implement these features the corresponding methods of the MOGLiCC interface [
 
 It is good MOGLiCC practise that the resources to unpack are located in the project directory under 'src/main/resources/defaultInputData' and 'src/main/resources/helpData'. Note, that path and name of any file extracted by any MOGLiCC component must unique. Otherwise wrong files are likely to be extracted. Files such as 'generator.properties' that are not unique by its name must differ in their directory, e.g. 'src/main/resources/defaultInputData/VelocityModelBasedLineInserter/generator.properties'.
 
+For plugins that read data from an input file, it is good practise to set default input data in order to demonstrate how the plugin is supposed to be fed.
+
 ---
 
 [Back to the overview of Concepts] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Concepts)
