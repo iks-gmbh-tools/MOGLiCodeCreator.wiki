@@ -2,15 +2,11 @@
 
 ---
 
-For plugins that read data from an input file, it is best practise to set default input data in order to demonstrate how the plugin is supposed to be fed.
-
-________________
-
 All the plugins share the same input and output mechanism.
 
 ### Input
 
-All data read from the plugins, e.g. templates, property files, model files...) is located in the input directory of the current [workspace] (). For each plugin that need input, a subdirectory exists named as the corresponding plugin. This subdirectory is known and accessible to the plugin during runtime.
+All data read from the plugins, e.g. templates, property files, model files...) are located in the input directory of the current [workspace] (). For each plugin that need input, a subdirectory exists named as the corresponding plugin. This subdirectory is known and accessible to the plugin during runtime.
 
 Each generator plugin scans its input subdirectory and interprets each folder found there as an input artefact. To avoid this, the folder can be configured to be ignored in the plugin's property file (see ...). For each input artefact a main template must exist. 
 
