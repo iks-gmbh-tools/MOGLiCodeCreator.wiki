@@ -18,6 +18,8 @@ For these concerns two plugin types exist: Provider and Generator Plugins. Follo
 
 3. VelocityEngineProvider for concern 3.
 
+For explanations of individual terms, see the [Glossary] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Glossary).
+
 ---
 
 [Back to arc42 overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
