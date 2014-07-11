@@ -16,6 +16,7 @@ When a user starts MOGLiCC, the following methods are executed in the following 
 
 **VelocityEngineProvider:** Creates and configurates the velocity engine, feeds it the model and the templates and returns the generation result.
 
+See also the [Building Block View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View).
 
 ---
 
