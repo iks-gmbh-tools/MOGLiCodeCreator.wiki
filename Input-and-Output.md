@@ -18,7 +18,7 @@ Templates contain "target code", "metacode" and placeholders. **Target code** is
 
 All code created by the generator plugins is written into the output directory of the current workspace (see application.properties in [Property Files] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Property-Files)). For each generator plugin a subdirectory exists named as the corresponding generator. If a target is explicitely defined in the properties of the input artefact (see above),  the generated code is additionally written there (e.g. the workspace of your project where the generation result is needed).
 
-Logs and reports are not written to the output directory. Instead, separate directories exist for this purpose (see [Logging and Reporting] ()).
+Logs and reports are not written to the output directory. Instead, separate directories exist for this purpose (see [Logging and Reporting] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Logging-and-Reporting)).
 
 
 ---
