@@ -8,6 +8,8 @@ There are several properties file in MOGLiCC to configure the code generation:
 
 **[workspace.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/core/src/main/resources/properties/workspace.properties):** Used to configure the activation state of the plugins
 
+-
+
 In addition, most plugins can have a plugin specific property files:
 
 **[generator.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/filemaker.classbased.velocity/src/main/resources/defaultInputData/VelocityClassBasedFileMaker/generator.properties):** Used to exclude subdirectories of the input folder from the list of input artefacts (see [Input and output] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Input-and-Output)). 
