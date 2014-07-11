@@ -8,6 +8,8 @@ In order to validate the data model before the code is actually created, generat
 
 In case of validation rule is broken, the generator will not create any code and an error report file is created see [Reporting] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Logging-and-Reporting).
 
+In any case, the StandardModelProvider creates the file 'ModelStatistics.txt' with information about the model, about the plugins using the model and about the MetaInfos. 
+
 ---
 
 [Back to the overview of Concepts] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Concepts)
