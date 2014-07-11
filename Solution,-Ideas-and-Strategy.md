@@ -2,13 +2,17 @@
 
 ---
 
-MOGLiCC is a Java programm started by calling its main method. It's core represents a simple plugin container. When started, the container basically searches for available plugins, initializes all plugins and finally executes the plugins in a defined order. The business logic (code generation) is separated into three different concerns: 
+MOGLiCC is a Java programm started by calling its main method via a start script. The application core represents a simple plugin container. When started, the container basically searches for available plugins, initializes all plugins and finally executes the plugins in a defined order. The business logic (code generation) is separated into three different concerns: 
 
 1. reading the model data
 
 2. reading the templates
 
 3. creating and calling the velocity engine for the defined templates and the model
+
+4. writting the result into the file system
+
+-
 
 For these concerns two plugin types exist: Provider and Generator Plugins. Following plugins exists:
 
