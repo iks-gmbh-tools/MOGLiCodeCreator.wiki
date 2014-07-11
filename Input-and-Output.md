@@ -20,8 +20,7 @@ All code created by the generator plugins is written into the output directory o
 
 Logs and reports are not written to the output directory. Instead, separate directories exist for this purpose (see [Logging and Reporting] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Logging-and-Reporting)).
 
-Finally, a file 'ModelStatistics.txt' is created by the StandardModelProvider. Correspondingly this file is located in the output subdirectory of this plugin. For more information see 
-
+Finally, a file 'ModelStatistics.txt' is created by the StandardModelProvider. Correspondingly this file is located in the output subdirectory of this plugin. For more information see [MetaInfo Validation] (https://github.com/iks-github/MOGLiCodeCreator/wiki/MetaInfo-Validation).
 
 ---
 
