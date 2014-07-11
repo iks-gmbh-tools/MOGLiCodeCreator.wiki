@@ -25,9 +25,11 @@ Following plugins exists:
 
 -
 
-There exist the following domain specific dependencies between the plugins
+There exist the following domain specific dependencies between the plugins:
 
+![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/PluginDomainDependencies.png)
 
+-
 
 For explanations of individual terms, see the [Glossary] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Glossary).
 
