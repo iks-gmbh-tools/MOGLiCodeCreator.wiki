@@ -1,0 +1,18 @@
+[Back to the overview of Concepts] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Concepts)
+
+---
+
+There are several properties file in MOGLiCC to configure the code generation:
+
+**[application.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/core/src/main/resources/properties/application.properties):** Used to configure the workspace
+
+**[workspace.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/core/src/main/resources/properties/workspace.properties):**Used to configure the activation state of the plugins
+
+**[generator.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/filemaker.classbased.velocity/src/main/resources/defaultInputData/VelocityClassBasedFileMaker/generator.properties):**Used to configure plugin specific settings. For generator plugins, the properties file is used to exclude subdirectories of the input folder from the list of input artefacts (see [Input and output] (). 
+
+**[_model.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/provider.model.standard/src/main/resources/defaultInputData/_model.properties):** Used to configure plugin specific settings. For the StandardModelProvider, it defines the file from which the data model is read.
+
+---
+
+[Back to the overview of Concepts] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Concepts)
+
