@@ -8,13 +8,17 @@ A number of decisions concerning the design are described here:
 
 2. [[Extractable Plugin Data]]
 
-3. [[Logging and Reporting]]
+3. [[Property Files]]
 
-4. [[MetaInfo Validation]]
+4. [[Input and Output]]
 
-5. [[Build and Release]]
+5. [[Logging and Reporting]]
 
-6. [[Quality Assurance and Tests]]
+6. [[MetaInfo Validation]]
+
+7. [[Build and Release]]
+
+8. [[Quality Assurance and Tests]]
 
 ---
 
