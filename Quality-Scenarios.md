@@ -8,10 +8,10 @@ MOGLiCC can be applied in several ways to which tables 2 and 3 refer as applicat
 
 |Application type|Description|
 |----|-----------|
-|A|MOGLiCC must be executed only.|
-|B|The existing data model for the standard model provider that belongs to the templates of the MOGLiCC JavaBean Group must be modified.|
-|C|A new data model for the standard model provider and one or more template(s) for a generator plugin that uses this new data model must be created.|
-|D|A data model for the standard model provider that uses the MOGLiPlugin templates must be modified.|
+|A|MOGLiCC is executed only.|
+|B|An existing data model read by the StandardModelProvider is modified and MOGLiCC executed.|
+|C|A new data model and new templates for a generator plugin that uses this new data model is created and MOGLiCC executed.|
+|D|A new MOGLiCC plugin project is created using MOGLiCC.|
 
 
 ### Good-Case Scenarios
