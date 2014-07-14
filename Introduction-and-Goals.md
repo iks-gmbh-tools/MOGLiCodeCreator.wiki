@@ -40,17 +40,17 @@ The quality goals are base of the [Quality Scenarios] (https://github.com/iks-gi
 
 ### Stakeholders
 
-**sponsor:**                  management board of [iks GmbH](http://www.iks-gmbh.com/)
+**sponsor:**                  management board of [IKS GmbH](http://www.iks-gmbh.com/)
 
-**requirement engineer:**     Reik Oberrath iks GmbH
+**requirement engineer:**     Reik Oberrath IKS GmbH
 
-**architect:**                Reik Oberrath iks GmbH
+**architect:**                Reik Oberrath IKS GmbH
 
-**developer:**                Reik Oberrath iks GmbH
+**developer:**                Reik Oberrath IKS GmbH
 
-**Travis CI configurator:**   Sascha Fischer iks GmbH
+**Travis CI configurator:**   Sascha Fischer IKS GmbH
 
-**user:**                     Björn Borowsky iks GmbH, Reik Oberrath iks GmbH
+**user:**                     Björn Borowsky IKS GmbH, Reik Oberrath IKS GmbH
 
 ---
 
