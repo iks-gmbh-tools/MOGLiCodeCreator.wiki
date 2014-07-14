@@ -2,7 +2,7 @@
 
 ---
 
-The MOGLiCC application consists of the following loosely coupled subsystems (the MOGLiCC-plugins):
+The MOGLiCC application consists of the following loosely coupled subsystems:
 
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/BuildingBlockViewLevel1.png)
@@ -16,6 +16,8 @@ Technically, all of these components are independent (their jars do not referenc
 See also the [Runtime View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Runtime-View).
 
 ---
+
+The MOGLiCC core (the plugin container) consists of the following classes:
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/BuildingBlockViewLevel2.PNG)
 
