@@ -2,7 +2,7 @@
 
 ---
 
-The MOGLiCC application consists of loosely coupled subsystems. The most important ones are those:
+The MOGLiCC application consists of loosely coupled subsystems (see [Solutions Ideas and Strategy] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Solution%2C-Ideas-and-Strategy)). The most important ones are those:
 
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/BuildingBlockViewLevel1.png)
