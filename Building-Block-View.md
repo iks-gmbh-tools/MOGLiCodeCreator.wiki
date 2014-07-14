@@ -2,8 +2,7 @@
 
 ---
 
-The MOGLiCC application consists of the following subsystems:
-loosely coupled subsystems (the MOGLiCC-plugins):
+The MOGLiCC application consists of the following loosely coupled subsystems (the MOGLiCC-plugins):
 
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/BuildingBlockViewLevel1.png)
