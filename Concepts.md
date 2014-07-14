@@ -12,13 +12,15 @@ A number of decisions concerning the design are described here:
 
 4. [[Input and Output]]
 
-5. [[Logging and Reporting]]
+5. [[Extending the StandardModelProvider]]
 
-6. [[MetaInfo Validation]]
+6. [[Logging and Reporting]]
 
-7. [[Build and Release]]
+7. [[MetaInfo Validation]]
 
-8. [[Quality Assurance and Tests]]
+8. [[Build and Release]]
+
+9. [[Quality Assurance and Tests]]
 
 ---
 
