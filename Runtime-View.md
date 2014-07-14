@@ -12,11 +12,11 @@ When a user starts MOGLiCC, the following methods are executed in the following 
 
 **ModelProvider:** Reads model from its input directory. Generators that know the plugin ID of the ModelProvider can access this model.
 
-**Generator:** Each generator reads the model provided by the ModelProvider and reads its templates. With both, the VelocityGenerators calls the VelocityEngine to start and retrieves the generated code. Finally, the generation output files are written.
+**Generator:** Each generator reads its templates anr retrieves the model from the ModelProvider. With both, the VelocityGenerators calls the VelocityEngine to start and retrieve the generated code. Finally, it writes the generation output into files.
 
 **VelocityEngineProvider:** Creates and configurates the velocity engine, feeds it the model and the templates and returns the generation result.
 
-See also the [Building Block View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View).
+See also the [Building Block View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View) and .
 
 ---
 
