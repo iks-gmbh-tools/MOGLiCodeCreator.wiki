@@ -22,7 +22,9 @@ For these concerns specific plugins exists:
 
 3. VelocityEngineProvider for concern 3.
 
-The plugins are separated into two types: provider and generator plugins.
+The plugins are separated into two types: **generator plugin** that produce actually the created code and **provider plugins** that used by the generators to do theit jobs.
+
+Basically, MOGLiCC works like this: model (concern 1) + templates (concern 2) = code (concern 3). For concern 3, [Velocity] (http://velocity.apache.org) is used. The VelocityEngineProvider initalizes a velocity engine, feed it with data, starts it and returns the result. The MOGLiCC user, however, has nothing to do with concern 3 - it is done by MOGLiCC automatically. 
 
 -
 
