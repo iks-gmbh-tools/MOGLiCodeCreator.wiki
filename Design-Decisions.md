@@ -2,7 +2,7 @@
 
 ---
 
-Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in order to optimise extensibility. Based on this necessarity , a modular design is chosen which is shaped by the following subsequent decisions: 
+Main goal of MOGLiCC's architecture is to follow the open-closed-principle, in order to optimise extensibility. Based on this necessarity , a modular design is chosen which is shaped by the following subsequent decisions: 
 
 ### 1. Dependency Management
 **Problem:** The more requirements are implemented, the more components come to existence and the more dependencies between components arise. This causes increasingly often dependency cycles.
@@ -29,7 +29,7 @@ Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in o
 
 **Assumption:** Over time, more and more domain components will be added to MOGLiCC.
 
-**Decision:** Maven is used is build tool.there is a parent project containing the necessary basic configuration from which all components can inherit. Furthermore, there exist a second parent project especially for the domain components. More details about this decision can be found in [Dependency- Management von technischen Standardkomponenten](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf).
+**Decision:** Maven is used as build tool. A parent project exists containing the necessary basic configuration from which all components inherit the genreal dependencies. Furthermore, there is a second parent project especially for the domain components. More details about this decision can be found in [Dependency- Management von technischen Standardkomponenten](http://www.iks-gmbh.com/files/pdf/JavaSPEKTRUM_iks_Wohin%20mit%20den%20Utilities_web.pdf).
 
 ### 4. Pluggable domain components
 **Problem:** Are the dependencies between the MOGLiCC components resolved during compile time or during runtime? 
@@ -45,7 +45,7 @@ Main goal of MOGLiCC's architecture is to follow the open-closed-principal, in o
 
 **Considered Alternatives:** Only maven is considered as build tool. It is totally suitable to manage the complexity of the MOGLiCC and much knowhow about this tool was available.
 
-**Decision:** Maven 3.0 is used as tool to automatically build and Unit-test the MOGLiCC sources. The bundling of sources to a deployable unit (release candidate) is implemented within the MOGLiCC sources.
+**Decision:** Maven 3.0 is used as tool to automatically build and JUnit-test the MOGLiCC sources. The bundling of the MOGLiCC sources to a deployable unit (release candidate) is implemented within the MOGLiCC sources.
 
 ---
 
