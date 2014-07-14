@@ -44,7 +44,7 @@ Supported JVMs: 1.6, 1.7, 1.8
 
 **Further information**
 
-[User Guide] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/application/MOGLiCC.pdf)
+[[User Guide]]
 
 [Your benefits of generating code] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What%20are%20the%20benefits%20of%20autogenerating%20source%20code%3F)
 
