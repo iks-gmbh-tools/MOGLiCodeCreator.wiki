@@ -14,14 +14,15 @@ MOGLiCC is a Java programm started by calling its main method via a start script
 
 -
 
-For these concerns two plugin types exist: Provider and Generator Plugins. 
-Following plugins exists:
+For these concerns specific plugins exists:
 
 1. StandardModelProvider and ExcelStandardModelProvider for concern 1
 
 2. The generators FileMaker, LineInserter and TreeBuilder for concern 2 and 4
 
 3. VelocityEngineProvider for concern 3.
+
+The plugins are separated into two types: provider and generator plugins.
 
 -
 
