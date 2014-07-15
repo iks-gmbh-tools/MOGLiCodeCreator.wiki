@@ -14,8 +14,6 @@ The most important directories are “input” and “output”. For each plugin
 ### Using different workspaces
 The “application.properties” file allows you to move the default workspace directory – the application root directory – to an arbitrary file system folder. In this way, you can manage code generation for different projects. For more information how to configure a workspace directory read the default application properties file.
 
-For each workspace, a log directory exists containing the log output of the last application run. With every application start the old logfiles are deleted. The main log file is named “_MOGLi.log” and contains log output of the core module (See 6. How is MOGLiCC designed?). For any problem analysis, the end of this file is the first place to look. Each plugin has its own log file with additional plugin specific information.
-
 ### Further topics:
 
 A) [[How to define a model?]]
