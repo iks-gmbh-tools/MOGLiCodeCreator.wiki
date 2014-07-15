@@ -25,3 +25,9 @@ ClassDescriptor **getClassDescriptor**(String classname);
 _Return:_ class descriptors with the corresponding name
 
 -
+
+In addition, the model implements the [[MetaInfoSupport]] interface.
+
+---
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Using-Placeholders-for-model-data)
