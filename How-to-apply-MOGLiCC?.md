@@ -18,15 +18,15 @@ C) [[How to validate MetaInfo elements?]]
  
 There are four differences between these two generators. 
 
-First, only the inserter can insert into existing files, whereas the generator can only create new files. 
+First, only the inserter can insert into existing files and create new ones, whereas the file maker can only create new files. 
 
-Second, the artefact property “TargetDir” is mandatory for the inserter but not so for the generator. 
+Second, the artefact property “TargetDir” is mandatory for the inserter (otherwise iT would be unkown where to insert), but not so for the file maker. 
 
-Third, “class based” means, that for each class defined in the model an artefact output file, e.g. a JavaBean, is created. “Model based” means that an insertion is made for the whole model in only one existing file (or only one artefact output file is created). 
+Third, for the file maker must exist exactly one main template, for the inserter more than main templates are possible, but they must reference the same target file, allowing to insert into different sections within the same target file.
 
-Fourth, for the generator there must exist only one main template, for the inserter more than main templates are possible, but they must reference the same target file, allowing to insert into different sections within the same target file.
+Fourth, “class based” means, that for each class defined in the model an output artefact (a file, e.g. a JavaBean) is created. “Model based” means that an insertion is made in only one file (or only one output artefact is created) for the whole model. 
 
-The concept of class based and model based plugins may appear difficult. The template of an artefact of a class based generator is merged with the whole model that results into one output artefact. This is useful e.g. for generating a single application wide configuration file that contains for each class in the model some lines with configuration instructions (hibernate configuration for instance). In short: Template + Model definition = one target file. Instead, the template of an artefact of generator is not merged with the whole model but with each class within the model. For 10 classes in the model this results in 10 output artefacts for the artefact’s template. This is useful e.g. for generating java beans for a group of classes. In short: Template + Class Definitions = many target files.
+The concept of class based and model based plugins may appear difficult. The template of an input artefact of a model based generator is merged with the whole model that results into one output artefact. This is useful e.g. for generating a configuration file that contains for each class in the model some lines with configuration instructions (e.g. a hibernate configuration). In short: Template + Model definition = one target file. Instead, the template of an input artefact of a class based generator is not merged with the whole model but with each class within the model. For 10 classes in the model this results in 10 output artefacts for each input artefact. This is useful e.g. for generating java beans for a group of classes. In short: Template + Class Definitions = many target files.
 
 
 
