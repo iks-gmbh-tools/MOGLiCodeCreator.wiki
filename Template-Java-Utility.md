@@ -1,7 +1,4 @@
-
-### TemplateJavaUtility v 1.0.0
-
-Method List
+**Method List v 1.0.0**
 
 -
 
@@ -19,7 +16,7 @@ public static boolean **isImmutableClass(java.lang.String clazz)
 
 public static java.lang.String **getSimpleClassName**(java.lang.String clazz)
 
-Returns:
+_Returns:_
 
 simple name of class, e.g. org.joda.time.DateTime -> DateTime
 
@@ -35,7 +32,7 @@ public static java.util.HashSet<java.lang.String> **searchForImportClasses**(com
 
 public java.lang.String **importStatement**(java.lang.String clazz)
 
-Returns:
+_Returns:_
 
 Import statement for clazz. For types like "Boolean" no import statement is generated and an empty String returned. For types like "Date", the package "java.util" is added automatically.
 
@@ -75,7 +72,7 @@ public static boolean **isJavaMetaTypeCollection**(java.lang.String javaType)
 
 public static boolean **hasInterface**(java.lang.Class<?> clazz, java.lang.String interfaceToSearch)
 
-Returns:
+_Returns:_
 
 returns true if clazz is of type interfaceToSearch 
 
