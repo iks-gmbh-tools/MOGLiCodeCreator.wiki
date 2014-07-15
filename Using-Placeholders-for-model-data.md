@@ -1,6 +1,6 @@
 The StandardModelProvider implements the MOGLiCC MetaModel that consists of the following three abstraction levels: 
 
-|k|Abstraction Level|Implementation|Reference in template|
+||Abstraction Level|Implementation|Reference in template|
 |---|---------------|--------------|-----------------------|
 |1.|Model|[[Model.java]]|$model|
 |2.|Class|[[ClassDescriptor.java]]|$classDescriptor|
