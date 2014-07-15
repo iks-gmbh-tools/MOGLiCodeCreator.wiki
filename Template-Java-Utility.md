@@ -2,7 +2,9 @@
 
 ---
 
-**Method List v 1.0.0**
+### Method List 
+
+last updated v 1.0.0
 
 -
 
