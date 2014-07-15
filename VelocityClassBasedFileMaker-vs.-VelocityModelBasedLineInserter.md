@@ -9,4 +9,6 @@ Third, for the file maker must exist exactly one main template, for the inserter
 
 Fourth, “class based” means, that for each class defined in the model an output artefact (a file, e.g. a JavaBean) is created. “Model based” means that an insertion is made in only one file (or only one output artefact is created) for the whole model. 
 
-[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/User-Guide)
+---
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-to-apply-MOGLiCC%3F)
