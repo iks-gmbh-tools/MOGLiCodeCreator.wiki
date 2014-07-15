@@ -1,3 +1,7 @@
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-to-apply-MOGLiCC%3F)
+
+---
+
 It is common for all generators, that each input artefact is named by the subdirectory containing its input data and that each input artefact needs artefact properties. However, the input artefacts of a specific generator have to be defined in its specific form:
 
 ||**Artefact consists of**|**Artefact properties defined in**|
