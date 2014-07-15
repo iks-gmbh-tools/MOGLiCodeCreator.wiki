@@ -6,8 +6,6 @@
 
 4. [[How to use the MOGLiCC JavaBean Group?]]
 
-5. [[How is MOGLiCC designed?]]
-
-6. [[How is MOGLiCC implemented?]]
+5. [[How is MOGLiCC implemented?]]
 
 
