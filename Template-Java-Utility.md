@@ -1,3 +1,7 @@
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Using-MOGLiCC-template-utilities)
+
+---
+
 **Method List v 1.0.0**
 
 -
@@ -76,5 +80,6 @@ _Returns:_
 
 returns true if clazz is of type interfaceToSearch 
 
--
+---
 
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Using-MOGLiCC-template-utilities)
