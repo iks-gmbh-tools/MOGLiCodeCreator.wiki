@@ -14,7 +14,7 @@ _Returns:_ package to which class belongs
 
 java.lang.String **getFullyQualifiedName**()
 
-_Returns:_ fully qualified of class read from model file
+_Returns:_ fully qualified of class read from model file (package + simple name)
 
 -
 
@@ -22,7 +22,7 @@ java.util.List<AttributeDescriptor> **getAttributeDescriptorList**()
 
 _Returns:_ list of attribute descriptors that contain class definition details read from model file
 
-_
+-
 
 In addition, the class descriptor implements the [[MetaInfoSupport]] interface.
 
