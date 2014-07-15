@@ -18,7 +18,7 @@ _Returns:_ fully qualified of class read from model file (package + simple name)
 
 -
 
-java.util.List< AttributeDescriptor >  **getAttributeDescriptorList**()
+java.util.List < AttributeDescriptor >  **getAttributeDescriptorList**()
 
 _Returns:_ list of attribute descriptors that contain class definition details read from model file
 
