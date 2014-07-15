@@ -2,7 +2,7 @@
 
 ---
 
-The class descriptor in the meta model of the StandardModelProvider offers the following calls
+The class descriptor in the meta model of the StandardModelProvider offers the following calls:
 
 -
 
