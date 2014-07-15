@@ -8,6 +8,8 @@ b)      Advanced application: create your own templates to create completely new
 
 c)      Expert application: write your own MOGLi plugins, plug them into the MOGLi Code Creator and let them do their jobs.
 
+---
+
 [Back to User Guide] (https://github.com/iks-github/MOGLiCodeCreator/wiki/User-Guide)
 
 [Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
