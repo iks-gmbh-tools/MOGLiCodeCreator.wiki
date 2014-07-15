@@ -1,4 +1,4 @@
-The StandardModelProvider implements a MetaModel that consists of the following three abstraction levels: 
+The StandardModelProvider implements a meta model that consists of the following three abstraction levels: 
 
 ||Abstraction Level|Implementation|Reference in template|
 |---|---------------|--------------|-----------------------|
