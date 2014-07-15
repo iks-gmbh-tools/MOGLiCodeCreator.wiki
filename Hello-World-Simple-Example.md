@@ -16,4 +16,6 @@ Example 4: [Hello World advanced example creating a complete tree of directories
 
 ***
 
+[Back to the User Guide] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-to-apply-MOGLiCC%3F)
+
 [Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
