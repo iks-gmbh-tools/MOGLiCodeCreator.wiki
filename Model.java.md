@@ -13,7 +13,7 @@ _Return:_ number of classes
 
 -
 
-List < ClassDescriptor> **getClassDescriptorList**()
+List < ClassDescriptor > **getClassDescriptorList**()
 
 _Return:_ list of all class descriptors
 
