@@ -9,10 +9,10 @@ The MOGLi Code Creator is released as a zip-file. The last version is found [her
 Having set the environment variable JAVA_HOME pointing on a 1.6 JRE, the Code Creator will do its job when calling the start batch. When called the first time, some directories are created and a number of default files are extracted from the jar source files. 
 
 ### Input and Output
-The most important directories are “input” and “output”. For each plugin that needs input data, the input directory contains a subdirectories named after the plugin the data belongs to. The same is true for the output dir, but in addition old output files are deleted on every application start. The input directory together with the corresponding output directory can be organized in different workspaces.
+For each plugin that needs input data, the input directory contains a subdirectories named after the corresponding plugin. Each generator scans its input subdirectory for input artefacts. An input artefact consists at least of one template file. The same subdirectories exists in the output dir, whose content is deleted on every application start. The input and output directories can be organized in different workspaces.
 
 ### Using different workspaces
-The “application.properties” file allows you to move the default workspace directory – the application root directory – to an arbitrary file system folder. In this way, you can manage code generation for different projects. For more information how to configure a workspace directory read the default application properties file.
+As default the application root directory is used as workspace directory. However, the “application.properties” file allows to move the workspace directory to an arbitrary file system folder. In this way, you can manage code generation for different projects. For more information how to configure a workspace directory read the [default application properties file] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/core/src/main/resources/properties/application.properties).
 
 ### Further topics:
 
