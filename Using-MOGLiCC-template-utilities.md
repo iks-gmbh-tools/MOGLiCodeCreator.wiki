@@ -3,3 +3,7 @@ The VelocityEngineProvider offers two Utility classes whose methods are accessib
 1. [[Template Java Utility]]
 
 2. [[Utility]]
+
+---
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-to-define-an-input-artefact%3F)
