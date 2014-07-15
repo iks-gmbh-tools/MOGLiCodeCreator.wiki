@@ -33,7 +33,7 @@ The plugin container handles all plugins the following way:
 - if necessary, help files are read from the plugin's jar file and written into the help subdirectory by calling the unpackPluginHelpFiles() method
 - if necessary, default input files are read from the plugin's jar file and written into the input subdirectory by calling the unpackDefaultInputData() method
 - a MOGLiCC infrastructure object is created and set to the plugin. This object is needed for execution (e.g. to get an instance from another plugin on which the executed plugin depends)
-- the plugin is executed by calling the doYourJob() method
+- the plugin is executed by calling its doYourJob() method
 
 
 ---
