@@ -2,7 +2,7 @@ The VelocityEngineProvider offers two Utility classes whose methods are accessib
 
 1. [[Template Java Utility]]
 
-2. [[Utility]]
+2. [[Template String Utility]]
 
 ---
 
