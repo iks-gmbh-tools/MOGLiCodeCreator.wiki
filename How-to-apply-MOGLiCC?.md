@@ -18,7 +18,7 @@ As default the application root directory is used as workspace directory. Howeve
 
 A) [[How to define a model?]]
 
-B) [[How to define a template?]]
+B) [[How to define an input artefact?]]
 
 C) [[How to validate MetaInfo elements?]]
 
