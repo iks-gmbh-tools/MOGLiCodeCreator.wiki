@@ -8,3 +8,5 @@ Second, the artefact property “TargetDir” is mandatory for the inserter (oth
 Third, for the file maker must exist exactly one main template, for the inserter more than main templates are possible, but they must reference the same target file, allowing to insert into different sections within the same target file.
 
 Fourth, “class based” means, that for each class defined in the model an output artefact (a file, e.g. a JavaBean) is created. “Model based” means that an insertion is made in only one file (or only one output artefact is created) for the whole model. 
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/User-Guide)
