@@ -2,7 +2,7 @@ The class descriptor in the meta model of the StandardModelProvider offers the f
 
 java.lang.String **getSimpleName**()
 
-_Return_: simple name of class read from model file
+_Return_: simple name of class 
 
 -
 
