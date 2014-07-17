@@ -6,7 +6,7 @@ There are several properties file in MOGLiCC to configure the code generation:
 
 **[application.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/core/src/main/resources/properties/application.properties):** Used to define the workspace used. Using different workspaces can help to organize and manage your model and template files. Templates and models that belong to different concerns may be separated into different workspaces.
 
-**[workspace.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/core/src/main/resources/properties/workspace.properties):** Used to define the activation state of the plugins. Per default, all plugins are active. If you wish to generally work without a specific plugin, you only need to deactivate it here.
+**[workspace.properties] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/core/src/main/resources/properties/workspace.properties):** Used to define the activation states of the plugins. Per default, all plugins are active. If you wish to generally work without a specific plugin, you only need to deactivate it here.
 
 -
 
