@@ -2,7 +2,7 @@
 
 ---
 
-The basic plugin idea is described in chapter [Solution] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Solution%2C-Ideas-and-Strategy). Some further insight is provided in the [Building Block View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View) and the [Runtime View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Runtime-View). 
+The basic plugin idea is described in chapter [Solution, Ideas and Strategy] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Solution%2C-Ideas-and-Strategy). Some further insight is provided in the [Building Block View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Building-Block-View) and the [Runtime View] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Runtime-View). 
 
 ### Structure of a MOGLiCC plugin
 
@@ -34,7 +34,6 @@ The plugin container handles all plugins the following way:
 - if necessary, default input files are read from the plugin's jar file and written into the input subdirectory by calling the unpackDefaultInputData() method
 - a MOGLiCC infrastructure object is created and set to the plugin. This object is needed for execution (e.g. to get an instance from another plugin on which the executed plugin depends)
 - the plugin is executed by calling its doYourJob() method
-
 
 ---
 
