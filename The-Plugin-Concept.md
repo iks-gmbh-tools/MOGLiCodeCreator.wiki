@@ -28,12 +28,12 @@ The [MOGLiPlugin] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/in
 The plugin container handles all plugins the following way:
 
 - when found, a PluginMetaData object (containing e.g. the name of the starter class) is created for the plugin
-- the plugin is loaded by instanciating the starter class via reflection and casting it on the type MOGLiPlugin 
-- it is checked whether all dependencies returned by the getDependencies are resolved and an execution order is calculated
-- if necessary, help files are read from the plugin's jar file and written into the help subdirectory by calling the unpackPluginHelpFiles() method
-- if necessary, default input files are read from the plugin's jar file and written into the input subdirectory by calling the unpackDefaultInputData() method
+- the plugin is loaded by instantiating the starter class via reflection and casting it on the type MOGLiPlugin 
+- it is checked whether all dependencies returned by the `getDependencies()` method are resolved and an execution order is calculated
+- if necessary, help files are read from the plugin's jar file and written into the help subdirectory by calling the `unpackPluginHelpFiles()` method
+- if necessary, default input files are read from the plugin's jar file and written into the input subdirectory by calling the `unpackDefaultInputData()` method
 - a MOGLiCC infrastructure object is created and set to the plugin. This object is needed for execution (e.g. to get an instance from another plugin on which the executed plugin depends)
-- the plugin is executed by calling its doYourJob() method
+- the plugin is executed by calling its `doYourJob()` method
 
 ---
 
