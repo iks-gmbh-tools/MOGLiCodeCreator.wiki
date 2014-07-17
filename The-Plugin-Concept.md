@@ -21,7 +21,7 @@ The methods of the three most important plugin types are as follows:
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/PluginInterfaces.png)
 
-The [MOGLiPlugin] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/interfaces/src/main/java/com/iksgmbh/moglicc/plugin/MOGLiPlugin.java) is the most basic plugin type. The method <getID()> returns the name of the plugin which must unique in the plugin container.
+The [MOGLiPlugin] (https://github.com/iks-github/MOGLiCodeCreator/blob/master/interfaces/src/main/java/com/iksgmbh/moglicc/plugin/MOGLiPlugin.java) is the most basic plugin type. The `getID()` method returns the name of the plugin which must unique in the plugin container.
 
 ### Instantiation of a MOGLiCC plugin
 
