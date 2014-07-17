@@ -32,7 +32,8 @@ There exist the following domain specific dependencies between the plugins:
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/arcPictures/PluginDomainDependencies.png)
 
-However, these components do not have technical dependencies. They are plugins and do not know each other during compile time. This follows the Open-Closed-Principle. For more information see [Deci
+However, these components do not have technical dependencies. They are plugins and do not know each other during compile time. This follows the Open-Closed-Principle. For more information see [Design Decisions] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Design-Decisions).
+
 -
 
 For explanations of individual terms, see the [Glossary] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Glossary).
