@@ -38,7 +38,7 @@ Main goal of MOGLiCC's architecture is to follow the open-closed-principle, in o
 
 **Considered Alternatives:** If the dependencies are resolved during compile time, pluggable domain components are not possible to implement.Thus, dependencies during compile time strongly restrict the open-closed-principle.
 
-**Decision:** Dependencies between domain components will not be resolved before runtime. That means that for compilation the domain components remain totally independent. During runtime, a plugin container searches and instantiates available plugins via Java reflection. However, the dependencies between technical core components are resolved during compile time and, therefore, are not pluggable.  More details about this decision can be found in [].
+**Decision:** Dependencies between domain components will not be resolved before runtime. That means that for compilation the domain components remain totally independent. During runtime, a plugin container searches and instantiates available plugins via Java reflection. However, the dependencies between technical core components are resolved during compile time and, therefore, are not pluggable.  More details about this decision can be found in [The Plugin Concept] (https://github.com/iks-github/MOGLiCodeCreator/wiki/The-Plugin-Concept).
 
 ### 5. Release Build
 **Problem:** How is the MOGLiCC application built and released? 
