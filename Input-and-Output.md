@@ -12,7 +12,7 @@ Each generator plugin scans its input subdirectory and interprets each folder fo
 
 A main template is detected by containing 'Main' in its file name. It contains the artefact properties (metadata about the code to create, e.g. path and name of the target file). A main template can reference subtemplates which can reference other subtemplates and so on. It is good practise to separate blocks of code into different subtemplates in order to increase understandibility and maintainability of the templates.
 
-Templates contain "target code", "metacode" and placeholders. **Target code** is code, that enters the target file. **Metacode** is code executed during code generation. Since MOGLiCC uses [Velocity] () as generation engine, the metacode must follow the [Velocity Template Language (VTL)] (). **Placeholders** are replaced by model data during code generation. This replacement is not a VTL feature, but a MOGLiCC feature. Even the artefact properties in the main template (see above) may contain placeholders that a replaced by model data.
+Templates contain "target code", "metacode" and placeholders. **Target code** is code, that enters the target file. **Metacode** is code executed during code generation. Since MOGLiCC uses [Velocity] () as generation engine, the metacode must follow the [Velocity Template Language (VTL)] (). **Placeholders** are replaced by model data during code generation. This replacement is not a VTL feature, but a MOGLiCC feature. Even the artefact properties in the main template (see above) may contain placeholders that are replaced by model data.
 
 ### Output
 
