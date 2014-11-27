@@ -8,7 +8,7 @@ MOGLiCC can be applied in several ways to which tables 2 and 3 refer as applicat
 
 |Application type|Description|
 |----|-----------|
-|A|MOGLiCC is executed only.|
+|A|MOGLiCC is executed for demo purpose using the embedded model and templates.|
 |B|An existing data model read by the StandardModelProvider is modified and MOGLiCC executed.|
 |C|A new data model and new templates for a generator plugin that uses this new data model are created and MOGLiCC executed.|
 |D|A new MOGLiCC plugin project is created using MOGLiCC.|
