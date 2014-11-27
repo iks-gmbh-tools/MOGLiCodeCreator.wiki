@@ -2,7 +2,9 @@
 
 ---
 
-No technical risks has been identified.
+MOGLiCC depends on the Java-based template engine _Velocity_. The maintainablity of MOGLiCC dependes on the one of _Velocity_. However, for currently used _Velocity_ version are no major problems known. A minor known problem is the white space behaviour when formatting the output (all spaces and tabs are reduced to one space). 
+
+No servere technical risks has been identified.
 
 ---
 
