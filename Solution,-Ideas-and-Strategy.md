@@ -14,7 +14,11 @@ MOGLiCC is a Java programm started by calling its main method via a start script
 
 -
 
-For these concerns specific plugins exists:
+Each concern is handled by one or more components. To meet the "open for extension" requirement, these components are plugins, that are plugged together by a plugin container that analyses during runtime which plugins are available and runnable.
+
+-
+
+The concerns are handled by the following plugins:
 
 1. StandardModelProvider and ExcelStandardModelProvider for concern 1
 
