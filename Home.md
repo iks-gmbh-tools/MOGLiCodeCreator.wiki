@@ -14,6 +14,8 @@ Just another code generator? – NO! – It’s **THE Lightweight autogeneration
 
 **It's** written in Java but made to generate all kinds of text documents.
 
+**It's** especially useful to generate domain objects for test purpose with data read from Excel files.
+
 Have a look on an [example] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello World Simple Example).
 
 Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGLiCodeCreator/wiki/First Steps).
@@ -32,7 +34,7 @@ Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGL
 
 ***
 
-Current version: **1.4.0**
+Current version: **1.5.0**
 
 License: **All Rights Reserved**
 
