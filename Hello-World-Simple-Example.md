@@ -6,7 +6,7 @@ Press _[Shift]+_ to zoom in and _[Shift]-_ to zoom out.
 
 ***
 
-To see more of the features of MOGLiCC consider one of the following more advanced examples:
+To learn more features of the MOGLiCC have a look at one of the following more advanced examples:
 
 Example 2: [Hello World advanced example creating a complete new file] (Hello World FileMaker Example)
 
