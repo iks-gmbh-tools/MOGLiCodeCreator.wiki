@@ -30,6 +30,8 @@ F) [[Class Based vs Model Based]]
 
 G) [[Deactivation of plugins]]
 
+H) [[Using the ExcelStandardModelProvider]]
+
 
 To study a detailed examples without an IDE have a look on these [Hello World Examples] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello%20World%20Simple%20Example).
 
