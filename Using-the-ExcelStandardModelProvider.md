@@ -19,7 +19,7 @@ For excel files located in the same directory as this property file, no path has
 
 ***
 
-After this setting this first property, information is required for which class Excel data is to read and where to find them within the Excel file. Is a given class name already known to model of the StandardModelProvider, metainfos and attributes are added to the existing class data. Is a given class unknown to to model of the StandardModelProvider, a new class is added to the model.
+After setting this first property, information is required for which class Excel data is to read and where to find them within the Excel file. Is a given class name already known to model of the StandardModelProvider, metainfos and attributes are added to the existing class data. Is a given class unknown to to model of the StandardModelProvider, a new class is added to the model.
 
 For each class a data matrix is read from one of the Excel file sheets. The matrix may consist of one or more rows or columns. The matrix is defined by the number of its excel sheet and its "First Cell" (upper left cell of the matrix). The lower right end of the matrix is, i.e. the number of rows and columns, is determined automatically by the first empty row or column relative to the First Cell.
 
