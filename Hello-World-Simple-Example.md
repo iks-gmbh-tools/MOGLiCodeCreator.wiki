@@ -14,6 +14,8 @@ Example 3: [Hello World advanced example inserting in an existing file] (Hello W
 
 Example 4: [Hello World advanced example creating a complete tree of directories and files] (Hello World TreeBuilder Example)
 
+Example 5: [Build a UserFactory class from data read from an Excel file] (ExcelStandardModelProvider Example)
+
 ***
 
 [Back to the User Guide] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-to-apply-MOGLiCC%3F)
