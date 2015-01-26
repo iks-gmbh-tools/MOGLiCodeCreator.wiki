@@ -87,7 +87,7 @@ The symbol '>' reduces the matrix to a subset of attribute(s). In the first line
 
 ***
 
-Have a look onto the [MOGLiCC JavaBean Group](https://github.com/iks-github/MOGLiCodeCreator/wiki/What-is-the-MOGLiCC-JavaBean-Group-and-how-to-use-it%3F). It demonstrates the use of the ExcelStandardModelProvider
+Have a look onto the [MOGLiCC JavaBean Group](https://github.com/iks-github/MOGLiCodeCreator/wiki/What-is-the-MOGLiCC-JavaBean-Group-and-how-to-use-it%3F). It demonstrates the use of the ExcelStandardModelProvider.
 
 ***
 
