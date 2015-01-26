@@ -15,5 +15,3 @@ c)      Expert application: write your own MOGLi plugins, plug them into the MOG
 ---
 
 [Back to User Guide] (https://github.com/iks-github/MOGLiCodeCreator/wiki/User-Guide)
-
-[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
