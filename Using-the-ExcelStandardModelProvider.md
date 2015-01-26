@@ -1,3 +1,7 @@
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-to-apply-MOGLiCC%3F)
+
+***
+
 The **ExcelStandardModelProvider** represents an extension of the **StandardModelProvider**.
 To integrate the ExcelStandardModelProvider it must be referenced in the model file of the StandardModelProvider in the following way:
 
@@ -70,9 +74,7 @@ Thus, avoid using spaces and dots in names that you like to rename.
 If you want to use multiple occurrences of MetaInfos names, you can allow it by setting:
 `<name of valid model>.AllowMetaInfoDoubles=true`
 
-
 ***
-
 
 Finally, the matrix may not represent data for a single class, but for list of different classes. 
 In this case only a section of the matrix must be mapped onto a class.
@@ -82,3 +84,7 @@ This is done by additional info as shown in the following example:
 TestModel.matrix.ExampleClassB=1#1:1>8-12`
 
 The symbol '>' reduces the matrix to a subset of attribute(s). In the first line the attribute at position 2 is mapped to ExampleClassA, ``in the second line the 5 attributes at the position 8-12 are mapped to ExampleClassB.
+
+***
+
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-to-apply-MOGLiCC%3F)
