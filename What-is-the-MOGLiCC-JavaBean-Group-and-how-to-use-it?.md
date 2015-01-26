@@ -9,7 +9,7 @@ The probably most typical example for code generation is to create simple data c
 This group of artefacts consists of 
 
 - JavaBean class (including the methods 'toString', 'equals' and 'hashcode'). If the Clonable interface is found in the class definition, the clone method is additionally generated. If the Serializable interface is found in the class definition, a SerialVersionUID is generated. 
-- builder class (for easy creation of JavaBean instances with example data - follows the [Builder Pattern](http://en.wikipedia.org/wiki/Builder_pattern - supports 'with'-methode and 'withClone'-methods)
+- builder class (for easy creation of JavaBean instances with example data - follows the [Builder Pattern](http://en.wikipedia.org/wiki/Builder_pattern)  - supports 'with'-methode and 'withClone'-methods)
 - validator class (to check a JavaBean instance for valid data contains the most typical validation types: check for valid/invalid chars, mandatory, MaxLength and MinLength)
 - factory classes (to generate JavaBean instances fully initiated with test data - those data can be read from Excel files)
 - JUnit test classes to demonstrate that all of the generated code is runnable and works without errors (test coverage ca. 80%).
