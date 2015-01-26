@@ -4,10 +4,11 @@
 
 The probably most typical example for code generation is to create simple data classes, in Java, JavaBeans. Therefore, MOGLiCC comes with a set of default templates for generating a number of artefacts that closely belong together: The MOGLiCC JavaBean Group. This group of artefacts consists of 
 
-- JavaBean class
-- builder class for easy creation of JavaBean instances with example data
-- validator class to check a JavaBean instance for valid data 
-- JUnit test classes to demonstrate that the generated code is runnable and works without errors
+- JavaBean class (including methods 'equals' and 'hashcode')
+- builder class (for easy creation of JavaBean instances with example data - follows the [Builder Pattern](http://en.wikipedia.org/wiki/Builder_pattern - supports 'with'-methode and 'withClone'-methods)
+- validator class (to check a JavaBean instance for valid data contains the most typical validation types: check for valid/invalid chars, mandatory, MaxLength and MinLength)
+- factory classes (to generate JavaBean instances fully initiated with test data - those data can be read from Excel files)
+- JUnit test classes to demonstrate that all of the generated code is runnable and works without errors (test coverage ca. 80%).
 
 Because these JavaBean Group artefacts need to be created for each class within the model, the templates are default input files of the VelocityClassBasedFileMaker plugin. If you do not like defining your own model, you can use the default model file “MOGLiCC_JavaBeanModel.txt” which describes a few arbitrary objects just for illustration purpose. After starting the MOGLiCC application you find the generated artefacts both in “<workspaceDir>/output/ VelocityClassBasedFileMaker” and in the newly created eclipse project "<application root dir>/MOGLiCC_JavaBeanProject". This new project is ready to imported into your Eclipse IDE. The JUnit test are ready to be executed.
 
