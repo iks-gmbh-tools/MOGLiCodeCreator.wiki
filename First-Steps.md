@@ -14,4 +14,6 @@
 
 8. Study the [VTL](http://velocity.apache.org/engine/devel/vtl-reference-guide.html) and start modifying the template files and see the effect...
 
+***
+
 [Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki)
