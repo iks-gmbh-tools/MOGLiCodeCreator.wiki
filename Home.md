@@ -34,7 +34,7 @@ Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGL
 
 ***
 
-Current version: **1.5.0**
+Current version: **1.5.1**
 
 License: **All Rights Reserved**
 
