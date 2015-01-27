@@ -1,1 +1,1 @@
-![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/MOGLiCCJavaBeanGroupPictures/gif/JavaMemberClass.gif )
+![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/MOGLiCCJavaBeanGroupPictures/JavaMemberClass.gif )
