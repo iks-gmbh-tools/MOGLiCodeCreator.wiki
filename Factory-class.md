@@ -1,5 +1,5 @@
-![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/MOGLiCCJavaBeanGroupPictures/JavaMemberFactory1Class.gif )
-![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/MOGLiCCJavaBeanGroupPictures/JavaMemberFactory2Class.gif )
+![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/MOGLiCCJavaBeanGroupPictures/JavaMemberFactoryClass1.gif )
+![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/MOGLiCCJavaBeanGroupPictures/JavaMemberFactoryClass2.gif )
 
 
 
