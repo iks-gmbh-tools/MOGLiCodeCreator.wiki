@@ -15,4 +15,4 @@ List<Long>, List<String>, String[], HashSet<String>
 
 5. other domain types defined as classes in the model data
 
-
+[Back] (https://github.com/iks-github/MOGLiCodeCreator/wiki/What-is-the-MOGLiCC-JavaBean-Group-and-how-to-use-it%3F)
