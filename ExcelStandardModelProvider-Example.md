@@ -1,6 +1,6 @@
 This is how a factory class for a domain object can be built using Excel data:
 
-![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/HelloWorldExamples/gif/Example5UserExcelData.gif)
+![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/HelloWorldExamples/gif/Example5UserExcelData.gif )
 
 Press _[Shift]+_ to zoom in and _[Shift]-_ to zoom out.
 
