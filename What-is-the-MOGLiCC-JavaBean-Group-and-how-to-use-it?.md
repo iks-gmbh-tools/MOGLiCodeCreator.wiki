@@ -23,7 +23,11 @@ To assure maintainablity, the template code of the MOGLiCC JavaBean Group is sub
 ---
 
 For more information see:
+
 [Creating a file folder](https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello%20World%20TreeBuilder%20Example)
+
 [Using the ExcelStandardModelProvider](https://github.com/iks-github/MOGLiCodeCreator/wiki/ExcelStandardModelProvider-Example)
+
 ---
+
 [Back to the User Guide overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/User-Guide)
