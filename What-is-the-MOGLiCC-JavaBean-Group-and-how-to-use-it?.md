@@ -26,7 +26,9 @@ For more information see:
 
 [Creating a file folder](https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello%20World%20TreeBuilder%20Example)
 
-[Using the ExcelStandardModelProvider](https://github.com/iks-github/MOGLiCodeCreator/wiki/ExcelStandardModelProvider-Example)
+[Examples](https://github.com/iks-github/MOGLiCodeCreator/wiki/ExcelStandardModelProvider%20Example)
+
+[Using the ExcelStandardModelProvider](https://github.com/iks-github/MOGLiCodeCreator/wiki/Using-the-ExcelStandardModelProvider)
 
 ---
 
