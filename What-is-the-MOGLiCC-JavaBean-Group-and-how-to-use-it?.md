@@ -14,12 +14,16 @@ This group of artefacts consists of
 - factory classes (to create JavaBean instances fully initiated with test data - those data can be read from Excel files)
 - JUnit test classes (to demonstrate that all of the generated code is runnable and works without errors - test coverage around 80%).
 
-After starting the MOGLiCC application you find the generated artefacts both in “<workspaceDir>/output/VelocityClassBasedFileMaker” and in the newly created eclipse project "<application root dir>/MOGLiCC_JavaBeanProject". This new project is ready to be imported into your Eclipse IDE. The JUnit test are ready to be executed.
+After starting the MOGLiCC application you find the generated artefacts both in “\<workspaceDir\>/output/VelocityClassBasedFileMaker” and in the newly created eclipse project "\<application root dir\>/MOGLiCC_JavaBeanProject". This new project is ready to be imported into your Eclipse IDE. The JUnit test are ready to be executed.
 
-If you want to have these artefacts for your own Domain model, you only have to write your own model. For that purpose, just adapt the default model file '<application root dir>/input/StandardModelProvider/MOGLiCC_JavaBeanModel.txt” which describes a few arbitrary objects just for illustration purpose. 
+If you want to have these artefacts for your own Domain model, you only have to write your own model. For that purpose, just adapt the default model file '\<application root dir\>/input/StandardModelProvider/MOGLiCC_JavaBeanModel.txt” which describes a few arbitrary objects just for illustration purpose. 
 
 To assure maintainablity, the template code of the MOGLiCC JavaBean Group is subdiveded into several subtemplates. If you wish to study the Velocity Template Language (VTL), the templates of the MOGLiCC JavaBean Group provide a lot of snippets to learn from. Generally, you find the VTL refererence guide here: http://velocity.apache.org/engine/devel/vtl-reference-guide.html.
 
 ---
 
+For more information see:
+[Creating a file folder](https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello%20World%20TreeBuilder%20Example)
+[Using the ExcelStandardModelProvider](https://github.com/iks-github/MOGLiCodeCreator/wiki/ExcelStandardModelProvider-Example)
+---
 [Back to the User Guide overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/User-Guide)
