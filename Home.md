@@ -32,9 +32,9 @@ Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGL
 
 **Li** ghtweight ([Why?] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Why-is-MOGLiCC-lightweight%3F))
 
-***
+Using MOGLiCC feels like using markdown: with few initial knowledge your are able to work with is. But unlike markdown you can customize existing behaviour and add new features. In the end, you are capable of generating an amount of sophisticated code.
 
-Current version: **1.5.1**
+Current version: **1.5.2**
 
 License: **All Rights Reserved**
 
