@@ -17,7 +17,7 @@ Just another code generator? – NO! – It’s **THE Lightweight autogeneration
 **It's** especially useful to generate domain objects for test purpose with data read from Excel files.
 
 
-Using MOGLiCC feels like using markdown: with few initial knowledge your are able to work with is. But unlike markdown you can customize existing behaviour and add new features. In the end, you are capable of generating an amount of sophisticated code.
+Using MOGLiCC feels like using markdown: with little initial knowledge your are able to achieve a nice result. But unlike markdown, you can customize existing behaviour and add new features easily. In the end, you are capable of generating an amount of sophisticated code.
 
 Have a look on an [example] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello World Simple Example).
 
