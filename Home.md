@@ -16,6 +16,9 @@ Just another code generator? – NO! – It’s **THE Lightweight autogeneration
 
 **It's** especially useful to generate domain objects for test purpose with data read from Excel files.
 
+
+Using MOGLiCC feels like using markdown: with few initial knowledge your are able to work with is. But unlike markdown you can customize existing behaviour and add new features. In the end, you are capable of generating an amount of sophisticated code.
+
 Have a look on an [example] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello World Simple Example).
 
 Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGLiCodeCreator/wiki/First Steps).
@@ -31,8 +34,6 @@ Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGL
 **G** enerator based ([Why?] (https://github.com/iks-github/MOGLiCodeCreator/wiki/How-does-MOGLiCC-work%3F))
 
 **Li** ghtweight ([Why?] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Why-is-MOGLiCC-lightweight%3F))
-
-Using MOGLiCC feels like using markdown: with few initial knowledge your are able to work with is. But unlike markdown you can customize existing behaviour and add new features. In the end, you are capable of generating an amount of sophisticated code.
 
 Current version: **1.5.2**
 
