@@ -2,7 +2,7 @@
 
 ---
 
-The 'MOGLiCC JavaBean Group' represents data of a **Live Demo** example to demonstrate the use of the MOGLi Code Creator and the possibilities it offers. Furthermore, it can be used as **Template Code Base** where snippets can be extracted for various purposes. Finally, you can use actually it to generate you code.
+The 'MOGLiCC JavaBean Group' represents data of a **Live Demo** example to demonstrate the use of the MOGLi Code Creator and the possibilities it offers. Furthermore, it can be used as **Template Code Base** where snippets can be extracted for various purposes. Finally, you can actually use the existing templates as **default functionality** in order to generate JavaBean and their Builders, Validators and Factories.
 
 The probably most typical example for code generation is to create simple data classes, in Java, JavaBeans. Therefore, MOGLiCC comes with a set of default templates for generating a number of artefacts that closely belong together: The MOGLiCC JavaBean Group. When MOGLiCC is run without 'input' directory in the defined workspace, the plugins extract their embedded 'Default Data' which is then used for code genereation. The MOGLiCC JavaBean Group represents this default data.
 
