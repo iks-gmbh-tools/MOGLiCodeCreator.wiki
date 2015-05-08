@@ -35,7 +35,7 @@ Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGL
 
 **Li** ghtweight ([Why?] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Why-is-MOGLiCC-lightweight%3F))
 
-Current version: **1.5.2**
+Current version: **1.5.4**
 
 License: **All Rights Reserved**
 
