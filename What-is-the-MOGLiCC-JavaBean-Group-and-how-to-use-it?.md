@@ -4,11 +4,11 @@
 
 The 'MOGLiCC JavaBean Group' represents data of a **Live Demo** example to demonstrate the use of the MOGLi Code Creator and the possibilities it offers. Furthermore, it can be used as **Template Code Base** where snippets can be extracted for various purposes. Finally, you can actually use the existing templates as **default functionality** in order to generate JavaBean and their Builders, Validators and Factories.
 
-The probably most typical example for code generation is to create simple data classes, in Java, JavaBeans. Therefore, MOGLiCC comes with a set of default templates for generating a number of artefacts that closely belong together: The MOGLiCC JavaBean Group. When MOGLiCC is run without 'input' directory in the defined workspace, the plugins extract their embedded 'Default Data' which is then used for code genereation. The MOGLiCC JavaBean Group represents this default data. The model provider extracts the MOGLiCC_Model which contains a domain model consisting of 5 classes:
+The probably most typical example for code generation is to create simple data classes, in Java, JavaBeans. Therefore, MOGLiCC comes with a set of default templates for generating a number of artefacts that closely belong together: The MOGLiCC JavaBean Group. When MOGLiCC is run without 'input' directory in the defined workspace, the plugins extract their embedded 'Default Data' which is then used for code genereation. The model provider extracts the MOGLiCC_Model which contains a domain model consisting of 5 classes:
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/MOGLiCCJavaBeanGroupPictures/KlassendiagrammMOGLiCCLiveDemo.gif )
 
-To this model, a number of templates exists to generate the following artefacts of the MOGLiCC JavaBean Group :
+To this model, a number of templates exists (extracted by the generator plugins) to generate the following artefacts of the MOGLiCC JavaBean Group :
 
 - [[JavaBean class]] (domain class supporting 'toString', 'equals' and 'hashcode'). If the Clonable interface is found in the class definition, the clone method is additionally generated. If the Serializable interface is found in the class definition, a SerialVersionUID is generated. 
 - [[Builder class]] (for easy creation of JavaBean instances with example data, supports 'with'-methode and 'withClone'-methods, follows the [Builder Pattern](http://en.wikipedia.org/wiki/Builder_pattern))
