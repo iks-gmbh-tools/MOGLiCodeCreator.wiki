@@ -8,7 +8,7 @@ The probably most typical example for code generation is to create simple data c
 
 ![](https://raw.github.com/iks-github/MOGLiCodeCreator/master/application/MOGLiCCJavaBeanGroupPictures/KlassendiagrammMOGLiCCLiveDemo.gif )
 
-To this model, a number of templates exists:
+To this model, a number of templates exists to generate the following artefacts of the MOGLiCC JavaBean Group :
 
 - [[JavaBean class]] (domain class supporting 'toString', 'equals' and 'hashcode'). If the Clonable interface is found in the class definition, the clone method is additionally generated. If the Serializable interface is found in the class definition, a SerialVersionUID is generated. 
 - [[Builder class]] (for easy creation of JavaBean instances with example data, supports 'with'-methode and 'withClone'-methods, follows the [Builder Pattern](http://en.wikipedia.org/wiki/Builder_pattern))
