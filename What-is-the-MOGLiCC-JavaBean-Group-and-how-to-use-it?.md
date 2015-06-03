@@ -14,7 +14,7 @@ To this model, a number of templates exists:
 - [[Builder class]] (for easy creation of JavaBean instances with example data, supports 'with'-methode and 'withClone'-methods, follows the [Builder Pattern](http://en.wikipedia.org/wiki/Builder_pattern))
 - [[Validator class]] (to check a JavaBean instance for valid data contains the most typical validation types: check for valid/invalid chars, mandatory checks, MaxLength and MinLength validations)
 - [[Factory class]] (to create JavaBean instances fully initiated with test data - those data can be read from Excel files, [[supported data types]])
-- For each of the artefacts mentioned above a corresponding [[JUnit test class]] (to demonstrate that all of the generated code is runnable and works without errors - test coverage around 80%).
+- For each of the artefacts mentioned above a corresponding JUnit test class (to demonstrate that all of the generated code is runnable and works without errors - test coverage around 80%).
 
 After starting the MOGLiCC application you find the generated artefacts both in “\<workspaceDir\>/output/VelocityClassBasedFileMaker” and in the newly created eclipse project "\<application root dir\>/MOGLiCC_JavaBeanProject". This new project is ready to be imported into your Eclipse IDE. The JUnit test are ready to be executed.
 
