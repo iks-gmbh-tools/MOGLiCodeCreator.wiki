@@ -2,7 +2,7 @@
 
 ---
 
-MOGLiCC differentiates between logging for technical information and reporting for domain specific information as adevised in [Clean Coding Cosmos] (http://www.iks-gmbh.com/assets/downloads/iks-CleanCodingCosmos-Teil-1-4-OBJEKTspektrum3.pdf).
+MOGLiCC differentiates between logging for technical information and reporting for domain specific information as advised in the [Clean Coding Cosmos] (http://www.iks-gmbh.com/assets/downloads/iks-CleanCodingCosmos-Teil-1-4-OBJEKTspektrum3.pdf).
 
 ### Logging
 
