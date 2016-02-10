@@ -4,7 +4,7 @@ Just another code generator? – NO! – It’s **THE Lightweight autogeneration
 
 **It's** possible to insert into existing files, to make complete new files and to build trees of files within the file system.
 
-**It's** a small standalone Tool for a quick start into code generation driven development!
+**It's** a small standalone Tool for a quick start into a code generation driven development!
 
 **It's** easy to learn, to apply and to integrate in your IDE.
 
