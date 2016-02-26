@@ -1,6 +1,6 @@
 Doing the followings steps yourself will give some guidance when developing a first feeling about MOGLiCC:
 
-# A) Preparation
+### A) Preparation: The first lines of generated code
 1. Dowlnload latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
 2. Execute the start script (this will make MOGLiCC to extract the embedded default data and to process these data).
 3. Move to the subdirectory ./input/StandardModelProvider, delete all files, and create a the new file SQLModelfile.txt with following content:
@@ -18,8 +18,21 @@ model InsertSQL
 
 #set( $classDescriptorList = $model.getClassDescriptorList() )
 #foreach( $classDescriptor in $classDescriptorList )
-    INSERT INTO $classDescriptor.name (column1,column2,column3) VALUES (value1,value2,value3);
+    INSERT INTO $classDescriptor.name (id,name) VALUES ('id1','Peter Pepper');
 #end
 ```
 The first three lines represent the template header with meta information. The second four lines represent the template body. The three lines starting with the number sign are Velocity instructions, that iterate over all classes of the model.
 
+6. Execute the start script and you will find the file insert.sql next to the start script. The sql file contains:
+```
+INSERT INTO REMITTER (id,name) VALUES ('id1','Peter Pepper');
+```
+7. No add a second class into your model file and restart MOGLiCC. This appears to create the same result. Wait, what's wrong? Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in <applicationRootDir>".
+
+8. Now add the following line to your template header:
+```
+@CreateNew true
+```
+Restart MOGLiCC and you see two insert commands in the target file. Now, the preparation is finished and the basic setup of MOGLiCC is done. Let's see how to create a realistic use case.
+
+### B) Using attributes and metaInfos: Adding column data
