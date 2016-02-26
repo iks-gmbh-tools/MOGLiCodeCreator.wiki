@@ -1,4 +1,4 @@
-Doing the followings steps yourself will give some guidance when developing a first feeling about MOGLiCC:
+Doing the followings steps yourself gives a first feeling about working with MOGLiCC:
 
 ### A) Preparation: The first lines of generated code
 1. Dowlnload latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
