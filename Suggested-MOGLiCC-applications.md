@@ -1,4 +1,4 @@
-The original motivation to develop the MOGLiCC tool was to generate test data. As a intermediate step it was optimized to generate java code in which the test data was needed. With release 1.6 this root is no more visible. In the MOGLiCC libraries embedded are default templates and default models, that demonstrate the variety of application forms:
+The original motivation to develop the MOGLiCC tool was to generate test data. As an intermediate step, the tool was optimized to generate java code in which the test data were needed. With release 1.6 this orign is no more visible. In the MOGLiCC libraries embedded are default templates and default models, that demonstrate the variety of application forms:
 
 |    | Template Name            | Model File Name                     | Generation Type |    
 |----|--------------------------|-------------------------------------|-----------------|
