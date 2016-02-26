@@ -7,4 +7,4 @@ The original motivation to develop the MOGLiCC tool was to generate test data. A
 | 3. | XMLBuilder               | ShoppingCart.txt                    | XML file        |
 | 4. | MOGLiCC_NewPluginProject | MOGLiCC_NewPluginModel.txt          | Java Code       |
 
-Another generation type (SQL) is demonstrated in the [MOGLiCC Tutorial]().
+Another generation type (SQL) is demonstrated in the [MOGLiCC Tutorial](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial).
