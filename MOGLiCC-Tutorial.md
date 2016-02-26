@@ -1,0 +1,1 @@
+Doing the followings steps yourself will give some guidance to develop a first feeling about applying MOGLiCC:
