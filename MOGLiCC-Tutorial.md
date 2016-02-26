@@ -1,16 +1,19 @@
 Doing the followings steps yourself gives a first feeling about working with MOGLiCC:
 
-### A) Preparation: The first lines of generated code
-1. Dowlnload latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
-2. Execute the start script (this will make MOGLiCC to extract the embedded default data and to process these data).
-3. Move to the subdirectory ./input/StandardModelProvider, delete all files, and create a the new file SQLModelfile.txt with following content:
+### Preparation: The first lines of generated code
+1- Dowlnload latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
+
+2- Execute the start script (this will make MOGLiCC to extract the embedded default data and to process these data).
+
+3- Move to the subdirectory ./input/StandardModelProvider, delete all files, and create a the new file SQLModelfile.txt with following content:
 ```
 model InsertSQL
    class REMITTER
 ```
-4. Execute the start script and open ./report/generation.report to see that for all three generators the same message is reported: "No model matching input artefact found. Nothing to do."
 
-5. Move to the subdirectories ./input/VelocityClassBasedFileMaker, ./input/VelocityModelBasedLineInserter and ./input/VelocityModelBasedTreeBuilder and delete all fisubdirectories. Finally, create the file ./input/VelocityModelBasedLineInserter/InsertSQL/Main.tpl with following content:
+4- Execute the start script and open ./report/generation.report to see that for all three generators the same message is reported: "No model matching input artefact found. Nothing to do."
+
+5- Move to the subdirectories ./input/VelocityClassBasedFileMaker, ./input/VelocityModelBasedLineInserter and ./input/VelocityModelBasedTreeBuilder and delete all fisubdirectories. Finally, create the file ./input/VelocityModelBasedLineInserter/InsertSQL/Main.tpl with following content:
 ```
 @TargetDir <applicationRootDir>
 @TargetFileName insert.sql
@@ -23,13 +26,13 @@ model InsertSQL
 ```
 The first three lines represent the template header with meta information. The second four lines represent the template body. The three lines starting with the number sign are Velocity instructions, that iterate over all classes of the model.
 
-6. Execute the start script and you will find the file insert.sql next to the start script. The sql file contains:
+6- Execute the start script and you will find the file insert.sql next to the start script. The sql file contains:
 ```
 INSERT INTO REMITTER (id,name) VALUES ('id1','Peter Pepper');
 ```
-7. No add a second class into your model file and restart MOGLiCC. This appears to create the same result. Wait, what's wrong? Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in <applicationRootDir>".
+7- No add a second class into your model file and restart MOGLiCC. This appears to create the same result. Wait, what's wrong? Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in <applicationRootDir>".
 
-8. Now add the following line to your template header:
+8- Now add the following line to your template header:
 ```
 @CreateNew true
 ```
