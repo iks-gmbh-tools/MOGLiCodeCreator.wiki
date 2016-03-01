@@ -11,9 +11,9 @@ To integrate the ExcelStandardModelProvider it must be referenced in the model f
 
 ***
 
-To configure the ExcelStandardModelProvider for a contribution to the model data of the StandardModelProvider, some properties must defined.
+To configure the ExcelStandardModelProvider to contribute to the model data of the StandardModelProvider, some properties must be defined.
 
-The input directory of the ExcelStandardModelProvider must contain the file '**_excel.properties**'. This file allows the definition of the excel data source. The data source has to be defined for a specific existing (valid) data model. This is done, by a property keys that start with the name of this valid model:
+The input directory of the ExcelStandardModelProvider must contain the file '**_excel.properties**'. This file allows to define the excel data source. This data source must refer a model defined a model file of the StandardModelProvider. This definietion is done, by a property key that starts with the name of this valid model:
 
 `<name of valid model>.filename=<filename of the excel file>`
 
@@ -23,19 +23,18 @@ For excel files located in the same directory as this property file, no path has
 
 ***
 
-After setting this first property, information is required for which class Excel data is to read and where to find them within the Excel file. Is a given class name already known to model of the StandardModelProvider, metainfos and attributes are added to the existing class data. Is a given class unknown to to model of the StandardModelProvider, a new class is added to the model.
+Having defined this first property, information is required for which model classes the ExcelStandardModelProvider has to read data and where to find them within the Excel file. In case, a model class is already defined in the model file of the StandardModelProvider, metainfos and attributes read from the Excel file are added to it. In case, a model class is unknown to the model of the StandardModelProvider, the ExcelStandardModelProvider adds a new class to the model.
 
-For each class a data matrix is read from one of the Excel file sheets. The matrix may consist of one or more rows or columns. The matrix is defined by the number of its excel sheet and its "First Cell" (upper left cell of the matrix). The lower right end of the matrix is, i.e. the number of rows and columns, is determined automatically by the first empty row or column relative to the First Cell.
+For each class a data matrix is read from one of the Excel file sheets. The matrix may consist of two or more rows or columns. The matrix is defined by the number of its excel sheet and its "First Cell" (upper left cell of the matrix). The lower right end of the matrix (i.e. the number of rows and columns) is determined automatically by the first empty row or column relative to the First Cell.
 
 Class and matrix are defined by the following syntax: 
 
-`<name of valid model>.matrix.<classname>=<number of sheet starting with 1>#<number of column of the first cell starting with 1>:#<number of row of the first cell starting with 1>`
+`<name of valid model>.matrix.<classname>=<number of sheet starting with 1>#<number of column of the first cell starting with 1>:<number of row of the first cell starting with 1>`
 
 For example:  
 `TestModel.matrix.ExampleClass=2#3:4`
 
-In this example the matrix is read from the second Excel sheet, starting with Cell C4.
-Alternatively to the sheet number, you can use the sheet name. 
+In this example the matrix is read from the second Excel sheet, starting with the third column (C) and the fourth row, i.e. cell C4. Alternatively to the sheet number, you can use the name to referenz a sheet. 
 
 For example:  
 `TestModel.matrix.ExampleClass=First Sheet#1:1`
@@ -44,9 +43,9 @@ For example:
 
 Within a matrix, attribute names are expected in the first column of each row.
 The first row of a matrix is expected to contain the names of the attribute metainfos.
-Thus, if the First Cell is 1:1, the value of cell 2:2 defines the value of the metainfo with the name defined in cell 1:2 for the attribute defined in cell 1:2.
+This means, if the First Cell is 1:1 then the value of cell 2:2 refers to the attribute named in cell 2:1 (second column, first row) and to the metainfo named in cell 1:2 (first column, second row). The content of the First Cell does not play any role.
 
-If your matrix is organized in the way, that rows and column has to be exchanged, you can do so my setting
+If your matrix is organized in the way, that rows and columns has to be exchanged, you can do so by setting
 
 `MOGLiCC_JavaBeanModel.ROTATION.MODE=Attributes in columns`
 
@@ -87,7 +86,7 @@ The symbol '>' reduces the matrix to a subset of attribute(s). In the first line
 
 ***
 
-Have a look onto the [MOGLiCC JavaBean Group](https://github.com/iks-github/MOGLiCodeCreator/wiki/What-is-the-MOGLiCC-JavaBean-Group-and-how-to-use-it%3F) and an corresponding [example](https://github.com/iks-github/MOGLiCodeCreator/wiki/ExcelStandardModelProvider%20Example). They demonstrates the use of the ExcelStandardModelProvider.
+Have a look onto the [MOGLiCC JavaBean Group](https://github.com/iks-github/MOGLiCodeCreator/wiki/What-is-the-MOGLiCC-JavaBean-Group-and-how-to-use-it%3F) and the [ExcelStandardModelProvider Example](https://github.com/iks-github/MOGLiCodeCreator/wiki/ExcelStandardModelProvider%20Example). At both links the use of the ExcelStandardModelProvider is illustrated.
 
 ***
 
