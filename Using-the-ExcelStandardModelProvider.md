@@ -77,9 +77,9 @@ Finally, the matrix may not represent data for a single class, but for list of d
 In this case only a section of the matrix must be mapped onto a class.
 This is done by additional info as shown in the following example:
 
-`TestModel.matrix.ExampleClassA=1#1:1>2
+`TestModel.matrix.ExampleClassA=1#1:1>2`
 
-TestModel.matrix.ExampleClassB=1#1:1>8-12`
+`TestModel.matrix.ExampleClassB=1#1:1>8-12`
 
 The symbol '>' reduces the matrix to a subset of attribute(s). In the first line the attribute at position 2 is mapped to ExampleClassA, ``in the second line the 5 attributes at the position 8-12 are mapped to ExampleClassB.
 
