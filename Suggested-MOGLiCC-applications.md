@@ -7,4 +7,4 @@ The original motivation to develop the MOGLiCC tool was to generate test data. A
 | 3. | XMLBuilder               | ShoppingCart.txt                    | XML file        |
 | 4. | MOGLiCC_NewPluginProject | MOGLiCC_NewPluginModel.txt          | Java Code       |
 
-Another generation type (SQL) is demonstrated in the [MOGLiCC Tutorial](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial). The [Console Comic Strips] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Console-Comic-Strips) is a fun feature that demonstrates that more than 20,000 lines of code can be generated in seconds.
+Another generation type (SQL) is demonstrated in the [MOGLiCC Tutorial](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial). 
