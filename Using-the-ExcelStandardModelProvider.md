@@ -25,7 +25,7 @@ For excel files located in the same directory as this property file, no path has
 
 Having defined this first property, information is required for which model classes the ExcelStandardModelProvider has to read data and where to find them within the Excel file. In case, a model class is already defined in the model file of the StandardModelProvider, metainfos and attributes read from the Excel file are added to it. In case, a model class is unknown to the model of the StandardModelProvider, the ExcelStandardModelProvider adds a new class to the model.
 
-For each class a data matrix is read from one of the Excel file sheets. The matrix may consist of two or more rows or columns. The matrix is defined by the number of its excel sheet and its "First Cell" (upper left cell of the matrix). The lower right end of the matrix (i.e. the number of rows and columns) is determined automatically by the first empty row or column relative to the First Cell.
+For each class a data matrix is read from one of the Excel file sheets. The matrix consists of at least two rows and columns. The matrix is defined by the number of its excel sheet and its "First Cell" (upper left cell of the matrix). The lower right end of the matrix (i.e. the number of rows and columns) is determined automatically by the first empty row or column relative to the First Cell.
 
 Class and matrix are defined by the following syntax: 
 
@@ -34,22 +34,20 @@ Class and matrix are defined by the following syntax:
 For example:  
 `TestModel.matrix.ExampleClass=2#3:4`
 
-In this example the matrix is read from the second Excel sheet, starting with the third column (C) and the fourth row, i.e. cell C4. Alternatively to the sheet number, you can use the name to referenz a sheet. 
+In this example the matrix is read from the second Excel sheet, starting with the third column (C) and the fourth row, i.e. cell C4. Alternatively to the sheet number, you can use its name to referenz a sheet. Alternatively to the column number, you can use the column letter.
 
 For example:  
-`TestModel.matrix.ExampleClass=First Sheet#1:1`
+`TestModel.matrix.ExampleClass=First Sheet#A:1`
 
 ***
 
-Within a matrix, attribute names are expected in the first column of each row.
-The first row of a matrix is expected to contain the names of the attribute metainfos.
-This means, if the First Cell is 1:1 then the value of cell 2:2 refers to the attribute named in cell 2:1 (second column, first row) and to the metainfo named in cell 1:2 (first column, second row). The content of the First Cell does not play any role.
+Within a matrix, attribute names are expected in the first column of each row - names of metainfos of attributes are expected in the first row of each column. This means, if the First Cell is 1:1 then the value of cell 2:3 refers by default to the attribute named in cell 1:3 (very left column, third row) and to the metainfo named in cell 2:1 (second column, top row). The content of the First Cell does not play any role.
 
-If your matrix is organized in the way, that rows and columns has to be exchanged, you can do so by setting
+If your matrix is organized in the way, that rows and columns must be rotated, you can do so by setting
 
-`MOGLiCC_JavaBeanModel.ROTATION.MODE=Attributes in columns`
+`MOGLiCC_JavaBeanModel.ROTATION.MODE=Attribute Names In First Column`
 
-The alternative rotation mode 'Attributes in rows' is default.
+The alternative rotation mode 'Attribute Names In First Row' is default.
 
 
 ***
@@ -61,12 +59,12 @@ This is done by the following setting:
 `<name of valid model>.rename.AttributeName.Occurrence.<old name of attribute>.<number of occurence>=<new name of attribute>
 <name of valid model>.rename.AttributeMetaInfo.Occurrence.<old name of MetaInfo>.<number of occurence>=<new name of metainfo>`
 
-Example: Two metainfos 'Size' exist in the matrix. This could be solved like that:
+Example: Two metainfos 'Size' exist in the matrix. This is problem, because metainfo names must be unique within an attribute. If you do not want to modify the names in the Excel sheet, you can solve this problem like this:
 
 `TestModel.rename.AttributeMetaInfo.Occurrence.size.1=ExpectedSize  # replaces first occurence of 'size' to 'ExpectedSize'
 TestModel.rename.AttributeMetaInfo.Occurrence.size.2=ActualSize    # replaces second occurence of 'size' to 'ActualSize'`
 
-There exist problem: if the raw name to be replaced contains spaces or dots, parsing the property keys becomes difficult.
+There exist problem: if the raw name you want to replace contains spaces or dots, parsing the property keys becomes difficult.
 Therefore, when searching for matches between properties and excel data, spaces and dots are ignored and removed for matching.
 Thus, avoid using spaces and dots in names that you like to rename. 
 
@@ -80,6 +78,7 @@ In this case only a section of the matrix must be mapped onto a class.
 This is done by additional info as shown in the following example:
 
 `TestModel.matrix.ExampleClassA=1#1:1>2
+
 TestModel.matrix.ExampleClassB=1#1:1>8-12`
 
 The symbol '>' reduces the matrix to a subset of attribute(s). In the first line the attribute at position 2 is mapped to ExampleClassA, ``in the second line the 5 attributes at the position 8-12 are mapped to ExampleClassB.
