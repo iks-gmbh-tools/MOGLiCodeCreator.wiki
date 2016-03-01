@@ -12,7 +12,7 @@ Just another code generator? – NO! – It’s **THE Lightweight autogeneration
 
 **It's** failsafe because it supports Reverse Engineering: re-generate your artefacts as your wish.
 
-**It's** written in Java but made to generate all kinds of text documents (see [Suggested MOGLiCC applications](https://github.com/iks-github/MOGLiCodeCreator/wiki/Suggested-MOGLiCC-applications)).
+**It's** written in Java but made to generate all kinds of text documents (see [Console Comic Strips] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Console-Comic-Strips) and [Suggested MOGLiCC applications](https://github.com/iks-github/MOGLiCodeCreator/wiki/Suggested-MOGLiCC-applications)).
 
 **It's** especially useful to generate domain objects for test purpose with data read from Excel files.
 
