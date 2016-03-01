@@ -81,7 +81,7 @@ This is done by additional info as shown in the following example:
 
 `TestModel.matrix.ExampleClassB=1#1:1>8-12`
 
-The symbol '>' reduces the matrix to a subset of attribute(s). In the first line the attribute at position 2 is mapped to ExampleClassA, ``in the second line the 5 attributes at the position 8-12 are mapped to ExampleClassB.
+The symbol '>' reduces the matrix to a subset of attribute(s). In the first example the attribute at position 2 is mapped to ExampleClassA, in the second example the 5 attributes at the position 8-12 are mapped to ExampleClassB.
 
 ***
 
