@@ -85,7 +85,7 @@ model InsertSQL
 **7** - Correspondingly we have to adapt the template file to use this information. The following lines show the complete content of Main.tpl file necessary to attain the goal of this section:
 ```
 @TargetDir <applicationRootDir>
-@TargetFileName insert.sql
+@TargetFileName insert.sql        # hard coded file name reduces flexibility!
 @NameOfValidModel InsertSQL
 @CreateNew true
 
