@@ -123,7 +123,7 @@ Additionally, the adapt the template header:
 @NameOfValidModel InsertSQL
 @CreateNew true
 ```
-This example shows, that the model can be addresses not only from the template body but also from the template header. Ok, this is it for this tutorial part.
+This example shows, that the model can be addresses not only from the template body but also from the template header. Fine, but there occurs an error: "Error parsing model file 'SQLModelFile.txt': Problem in line 2: Missing value ". Ah, ok, we forgot the value of the new metainfo. Add a space to the end of line 2 followed by 'insert.sql' and its done. Ok, this was it for this tutorial part!
 
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
 
