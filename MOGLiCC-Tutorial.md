@@ -8,4 +8,4 @@ This tutorial gives you a first feeling about working with MOGLiCC. It will show
 
 [C) Applying the ClassBasedFileMaker: Separating class specific output](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-C)
 
-[D) Applying the ExcelStandardModelProvider: Managing large data](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
+[D) Applying the ExcelStandardModelProvider: Managing large amounts of data](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
