@@ -5,3 +5,5 @@ This tutorial gives you a first feeling about working with MOGLiCC. It will show
 [B1) Using attributes and metaInfos: Adding SQL table data](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-B1)
 
 [B2) Using attributes and metaInfos: Refining SQL table data](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-B2)
+
+[C) Applying the ClassBasedFileMaker: Separating class specific output](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-C)
