@@ -35,9 +35,11 @@ Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGL
 
 **Li** ghtweight ([Why?] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Why-is-MOGLiCC-lightweight%3F))
 
-Current version: **1.5.5**
+Current version: **1.6.0**
 
-License: **All Rights Reserved**
+Copyright by [IKS GmbH](https://www.iks-gmbh.com)
+
+Licenced under [Apache License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html)
 
 Supported OSs: Windows, Ubuntu, Mac OS
 
