@@ -1,4 +1,4 @@
-### A) Preparation: The first lines of generated SQL commands
+### A) Preparation: Generating the first lines of SQL commands
 
 **1** - Dowlnload latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
 
