@@ -106,7 +106,7 @@ model InsertSQL
 		
 	#end
 
-        # Cut the last comma from both lists
+	# Cut the last comma from both lists
 	#set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
 	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
 	
