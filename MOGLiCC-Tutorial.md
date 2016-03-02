@@ -1,6 +1,6 @@
 Doing the followings steps yourself gives a first feeling about working with MOGLiCC:
 
-### Preparation: The first lines of generated code
+### Preparation: The first lines of generated SQL insert instructions
 1 - Dowlnload latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
 
 2 - Execute the start script (this will make MOGLiCC to extract the embedded default data and to process these data).
@@ -30,7 +30,7 @@ The first three lines represent the template header with meta information. The s
 ```
 INSERT INTO REMITTER (id,name) VALUES ('id1','Peter Pepper');
 ```
-7 - No add a second class into your model file and restart MOGLiCC. This appears to create the same result. But why? - Wait, what's wrong? Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in <applicationRootDir>".
+7 - No add a second class into your model file and restart MOGLiCC. This appears to create the same result. But why? - Wait, what's wrong? - Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in 'applicationRootDir'". We have to allow MOGLiCC to overwrite the result file.
 
 8 - Now add the following line to your template header:
 ```
