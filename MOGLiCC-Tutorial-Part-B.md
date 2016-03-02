@@ -1,4 +1,4 @@
-### B) Using attributes and metaInfos: Adding SQL table data
+### B1) Using attributes and metaInfos: Adding SQL table data
 
 The goal of this section is to replace the hard coded column names and the values within the insert commands by model data. A first guess to do so could be to use metainfo elements in the following way:
 ```
