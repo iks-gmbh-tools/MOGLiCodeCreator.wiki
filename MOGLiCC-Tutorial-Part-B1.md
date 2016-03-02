@@ -131,3 +131,7 @@ model InsertSQL
 		  metainfo tableValue 123
 ```
 Restart MOGLiCC and view the result file. Done! Section goal attained. :-)
+
+[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
+
+[Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-B2)
