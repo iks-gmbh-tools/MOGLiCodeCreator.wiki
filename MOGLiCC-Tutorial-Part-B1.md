@@ -133,7 +133,7 @@ model InsertSQL
 	    attribute REMITTERID
 		  metainfo tableValue 123
 ```
-Restart MOGLiCC and view the result file. Done! Section goal attained. :-)
+Restart MOGLiCC and view the result file. Done! Goal attained. :-)
 
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
 
