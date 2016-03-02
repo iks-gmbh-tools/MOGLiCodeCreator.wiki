@@ -13,7 +13,7 @@ model InsertSQL
 
 4 - Execute the start script and open ./report/generation.report to see that for all three generators the same message is reported: "No model matching input artefact found. Nothing to do."
 
-5 - Move to the subdirectories ./input/VelocityClassBasedFileMaker, ./input/VelocityModelBasedLineInserter and ./input/VelocityModelBasedTreeBuilder and delete all fisubdirectories. Finally, create the file ./input/VelocityModelBasedLineInserter/InsertSQL/Main.tpl with following content:
+5 - Move to the subdirectories ./input/VelocityClassBasedFileMaker, ./input/VelocityModelBasedLineInserter and ./input/VelocityModelBasedTreeBuilder and delete all subdirectories. Finally, create the file ./input/VelocityModelBasedLineInserter/InsertSQL/Main.tpl with following content:
 ```
 @TargetDir <applicationRootDir>
 @TargetFileName insert.sql
@@ -30,7 +30,7 @@ The first three lines represent the template header with meta information. The s
 ```
 INSERT INTO REMITTER (id,name) VALUES ('id1','Peter Pepper');
 ```
-7 - No add a second class into your model file and restart MOGLiCC. This appears to create the same result. Wait, what's wrong? Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in <applicationRootDir>".
+7 - No add a second class into your model file and restart MOGLiCC. This appears to create the same result. But why? - Wait, what's wrong? Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in <applicationRootDir>".
 
 8 - Now add the following line to your template header:
 ```
