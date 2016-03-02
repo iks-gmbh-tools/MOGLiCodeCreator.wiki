@@ -7,3 +7,5 @@ This tutorial gives you a first feeling about working with MOGLiCC. It will show
 [B2) Using attributes and metaInfos: Refining SQL table data](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-B2)
 
 [C) Applying the ClassBasedFileMaker: Separating class specific output](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-C)
+
+[D) Applying the ExcelStandardModelProvider: Managing large data](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
