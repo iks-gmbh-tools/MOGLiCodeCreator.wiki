@@ -40,6 +40,14 @@ Restart MOGLiCC and you see two insert commands in the target file. Now, the pre
 
 ### B) Using attributes and metaInfos: Adding SQL table data
 
+The goal of this section is to replace the hard coded column names and the values within the insert commands by model data. A first guess to do so could be to use metainfo elements in the following way:
+```
+class REMITTER
+    metainfo ID 123
+    metainfo NAME Peter Pepper
+```
+The problem with this solution is that to metainfo element no further information can be attached. Later on we will have to provide information about the field type (alphanummeric or number). Therefore we do not choose this way and follow another one...
+
 1 - Add attributes to your classes as shown in the following lines:
 ```
 model InsertSQL
@@ -99,4 +107,5 @@ Problem for plugin 'VelocityModelBasedLineInserter': UNEXPECTED PROBLEM: ParseEr
 #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
 ```
 This solves the problem and the attribute names are used in the insert statement.
-suspicious
+
+6 - 
