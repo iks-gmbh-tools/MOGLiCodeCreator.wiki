@@ -4,7 +4,7 @@ The whole idea of the meta model of the StandardModelProvider is, that there are
 
 The best way to understand the meta model is to have a look at the default model file “MOGLiCC_JavaBeanModel.txt”. It contains both a short description of the meta model and an example, the MOGLiCC_JavaBeanModel, how the meta model is used. If this file has been deleted in your current workspace, define a new workspace in the application property file and execute MOGLiCC again. Having done so, the “MOGLiCC_JavaBeanModel.txt” file will be available in the created input subdirectory.
 
-The model data of the StandardModelProvider can be enriched by the [ExcelStandardModelProvider](https://github.com/iks-github/MOGLiCodeCreator/wiki/Using-the-ExcelStandardModelProvider). Using the model provider extension, you are able to administer large amounts of data in Excel and directly using it in MOGLiCC.
+The model data of the StandardModelProvider can be enriched by Excel data read by the [ExcelStandardModelProvider](https://github.com/iks-github/MOGLiCodeCreator/wiki/Using-the-ExcelStandardModelProvider). Using this model provider extension, you are able to administer large amounts of data in Excel and directly using it in MOGLiCC.
 
 ---
 
