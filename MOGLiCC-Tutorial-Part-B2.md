@@ -109,7 +109,7 @@ INSERT INTO ORDER (ORDERNUMBER, REMITTERID) VALUES (55443322, 123);
 INSERT INTO ORDER (ORDERNUMBER, REMITTERID) VALUES (99118822, 2345);
 INSERT INTO ORDER (ORDERNUMBER, REMITTERID) VALUES (66336633, 2345);
 ```
-**8** - When changing the name of the result file, we have now to modify the template file. Later on we will have more than one main template file. Therefore it is generally a good idea to hold this information in the model file. We could take the model name to build the result file name. However, the problem with the unique class name has demonstrated that using names of models, classes and attributes can cause problems when used in template files. In case of the model name used as result file name, this will cause a problem, when the result name has to be exchanged, because the templates that uses this model must be adapted. To avoid this problem we better use a model metainfo element for naming the result file:
+**8** - When changing the name of the result file, we have now to modify the template file. Later on we will have more than one main template files. Therefore it is generally a good idea to hold this information in the model file. We could take the model name to build the name of the result file. Doing so, however, will cause a problem because the template property _@NameOfValidModel_ must be adapted for each change of the result file name. To avoid this problem we better use a specific model metainfo element for naming the result file:
 ```
 model InsertSQL
   metainfo resultFileName 
