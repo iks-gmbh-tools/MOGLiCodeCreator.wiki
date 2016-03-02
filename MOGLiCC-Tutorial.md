@@ -113,14 +113,14 @@ This solves the problem and the attribute names are used in the insert statement
 model InsertSQL
 	class REMITTER
 	    attribute ID
-		  metainfo tableValue 123
+		  metainfo sqlValue 123
 	    attribute NAME
-		  metainfo tableValue Peter Pepper
+		  metainfo sqlValue Peter Pepper
 	class ORDER
 	    attribute ORDERNUMBER
-		  metainfo tableValue 667788
+		  metainfo sqlValue 667788
 	    attribute REMITTERID
-		  metainfo tableValue 123
+		  metainfo sqlValue 123
 ```
 7 - Correspondingly we have to adapt the template file to use this information. The following lines show the complete content of Main.tpl file necessary to attain the goal of this section:
 ```
@@ -156,3 +156,18 @@ model InsertSQL
 
 #end
 ```
+8 - The metainfo values are now used in the sql statement, however, there are two problems. Firstly, the metainfo element "tableValue" used in the modelfile is not found in the model data. Let's have a look there and see why. Oh man, we another term ("sqlValue") there. Secondly, only the first name of our remitter name reached the result file. Ok, now let's fix this problem in the model data:
+```
+model InsertSQL
+	class REMITTER
+	    attribute ID
+		  metainfo tableValue 123
+	    attribute NAME
+		  metainfo tableValue "Peter Pepper"
+	class ORDER
+	    attribute ORDERNUMBER
+		  metainfo tableValue 667788
+	    attribute REMITTERID
+		  metainfo tableValue 123
+```
+Done. Section goal attained. :-)
