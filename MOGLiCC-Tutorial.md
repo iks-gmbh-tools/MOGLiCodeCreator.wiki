@@ -156,7 +156,7 @@ model InsertSQL
 
 #end
 ```
-8 - The metainfo values are now used in the sql statement, however, there are two problems. Firstly, the metainfo element "tableValue" used in the modelfile is not found in the model data. Let's have a look there and see why. Oh man, we another term ("sqlValue") there. Secondly, only the first name of our remitter name reached the result file. Ok, now let's fix this problem in the model data:
+8 - Well, the metainfo values are now used in the sql statement, however, there are two problems. Firstly, the metainfo element "tableValue" used in the modelfile was not found in the model data. Let's have a look there and see why. Oh man, we another term there: "sqlValue". Secondly, only the first name of our remitter name reached the result file. Ok, now let's fix these problems in the model data:
 ```
 model InsertSQL
 	class REMITTER
@@ -170,4 +170,4 @@ model InsertSQL
 	    attribute REMITTERID
 		  metainfo tableValue 123
 ```
-Done. Section goal attained. :-)
+Restart MOGLiCC and view the result file. Done! Section goal attained. :-)
