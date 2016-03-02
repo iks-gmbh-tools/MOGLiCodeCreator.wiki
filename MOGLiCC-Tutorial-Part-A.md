@@ -1,3 +1,5 @@
+### A) Preparation: The first lines of generated SQL commands
+
 **1** - Dowlnload latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
 
 **2** - Execute the start script (this will make MOGLiCC to extract the embedded default data and to process these data).
