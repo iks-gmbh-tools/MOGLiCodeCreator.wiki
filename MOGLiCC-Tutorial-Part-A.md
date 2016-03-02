@@ -1,6 +1,6 @@
-### A) Preparation: Generating the first lines of SQL commands
+### A) Setting up a new model and template: Generating the first lines of SQL commands
 
-**1** - Dowlnload latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
+**1** - Download latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
 
 **2** - Execute the start script (this will make MOGLiCC to extract the embedded default data and to process these data).
 
