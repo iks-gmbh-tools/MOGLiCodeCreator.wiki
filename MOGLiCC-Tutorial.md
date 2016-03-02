@@ -30,12 +30,73 @@ The first three lines represent the template header with meta information. The s
 ```
 INSERT INTO REMITTER (id,name) VALUES ('id1','Peter Pepper');
 ```
-7 - No add a second class into your model file and restart MOGLiCC. This appears to create the same result. But why? - Wait, what's wrong? - Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in 'applicationRootDir'". We have to allow MOGLiCC to overwrite the result file.
+7 - Now add a second class ORDER to your model file and restart MOGLiCC. This appears to create the same result. But why? - Wait, what's wrong? - Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in 'applicationRootDir'". Ah ok, we have to allow MOGLiCC to overwrite the result file.
 
-8 - Now add the following line to your template header:
+8 - Add the following line to your template header:
 ```
 @CreateNew true
 ```
 Restart MOGLiCC and you see two insert commands in the target file. Now, the preparation is finished and the basic setup of MOGLiCC is done. Let's see how to create a realistic use case.
 
 ### B) Using attributes and metaInfos: Adding SQL table data
+
+1 - Add attributes to your classes as shown in the following lines:
+```
+model InsertSQL
+	class REMITTER
+	    attribute ID
+	    attribute NAME
+	class ORDER
+	    attribute ORDERNUMBER
+	    attribute REMITTERID
+```
+2 - Now, the attribute information must be used in the template file. Place within the foreach-classDescriptor-loop of your Main.tpl file the following lines:
+```
+#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+	
+#foreach ($attributeDescriptor in $attributeDescriptorList)
+	
+	$attributeDescriptor.name
+		
+#end
+```
+3 - Restart MOGLiCC and see how attribute names are written in the result file. Now modify the last modification to
+```
+#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+#set( $commaSeparatedListOfAttributes = "" )
+	
+#foreach ($attributeDescriptor in $attributeDescriptorList)
+	
+    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $attributeDescriptor.name + ", ")
+		
+#end
+
+$commaSeparatedListOfAttributes
+```
+4 - Restart MOGLiCC and view the comma separated attribute list in your result file. Before using it in the insert statement, we have to cut last comma:
+```
+#foreach( $classDescriptor in $classDescriptorList )
+
+	#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+	#set( $commaSeparatedListOfAttributes = "" )
+	
+	#foreach ($attributeDescriptor in $attributeDescriptorList)
+	
+	    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $attributeDescriptor.name + ", ")
+		
+	#end
+
+	#set( $numberOfChars = $commaSeparatedListOfAttributes.length() )
+	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars - 2) )
+	INSERT INTO $classDescriptor.name ($commaSeparatedListOfAttributes) VALUES ('id1','Peter Pepper');
+
+#end
+```
+5 - Having restarted MOGLiCC you face an error. Next to the start script you see an error.report file. It says: "
+Problem for plugin 'VelocityModelBasedLineInserter': UNEXPECTED PROBLEM: ParseErrorException: Lexical error,   Encountered: " " (32), after : "-" at Main.tpl[line 20, column 110]". The information line 20 and column 110 points to a location where the last instruction was "$numberOfChars - 2". The parentheses look good, so this instruction is highly suspicious. Let's try a modification in following lines:
+```
+#set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
+#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
+```
+This solves the problem and the attribute names are used in the insert statement.
+suspicious
