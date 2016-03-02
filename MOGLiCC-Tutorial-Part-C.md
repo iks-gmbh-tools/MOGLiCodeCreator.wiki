@@ -15,13 +15,27 @@ INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparated
 **2** - After executing MOGLiCC, several observations are worth to make. Firstly, the generation report tells that the FileMaker plugin has been active. Unfortunately, the file name is faulty. Secondly, since no property @targetDir is provided in the template header, the generation result is only present in the plugin's output directory <applicationRootDir>/input/VelocityClassBasedFileMaker/InsertSQL. Thirdly, the content of the generated file contains only one line and obviously the used Velicity variables could not be replaced.
 What we now do is, that we correct the value of the @TargetFileName property. Velocity has to syntax alternatives for using a variable:
 ```
-$firstSyntaxForCallingAVelocityVariable    # this alternative is more readable, but requires a space or linebreak behind it
-${secondSyntaxForCallingAVelocityVariable} # this alternative is less readable, but appropriate to embed its use into sequence of chars
+# this alternative is more readable, but requires a space or linebreak behind it
+$firstSyntaxForCallingAVelocityVariable    
+
+# this alternative is less readable, but appropriate to embed its use into a sequence of chars
+${secondSyntaxForCallingAVelocityVariable}
 ```
 To get along in our situation we apply the second alternative:
 ```
 @TargetFileName ${classDescriptor.name}.sql
 ```
+
+**3** - After rerunning MOGLiCC, for each class in the model file a sql file has been generated:
+```
+InsertStatment.1.sql
+InsertStatment.2.sql
+InsertStatment.3.sql
+InsertStatment.4.sql
+InsertStatment.5.sql
+```
+When we consider to replace the file names
+
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
 
 [Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
