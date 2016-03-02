@@ -46,7 +46,7 @@ class REMITTER
     metainfo ID 123
     metainfo NAME Peter Pepper
 ```
-The problem with this solution is that to metainfo element no further information can be attached. Later on we will have to provide information about the field type (alphanummeric or number). Therefore we do not choose this way and follow another one...
+The problem with this solution is that to a metainfo element no further information can be attached. Later on we will have to provide information about the field type (alphanummeric or number). Therefore we do not choose this way and follow another one...
 
 1 - Add attributes to your classes as shown in the following lines:
 ```
@@ -108,4 +108,51 @@ Problem for plugin 'VelocityModelBasedLineInserter': UNEXPECTED PROBLEM: ParseEr
 ```
 This solves the problem and the attribute names are used in the insert statement.
 
-6 - 
+6 - Now we can introduce the sql table values in the model file like this:
+```
+model InsertSQL
+	class REMITTER
+	    attribute ID
+		  metainfo tableValue 123
+	    attribute NAME
+		  metainfo tableValue Peter Pepper
+	class ORDER
+	    attribute ORDERNUMBER
+		  metainfo tableValue 667788
+	    attribute REMITTERID
+		  metainfo tableValue 123
+```
+7 - Correspondingly we have to adapt the template file to use this information. The following lines show the complete content of Main.tpl file necessary to attain the goal of this section:
+```
+@TargetDir <applicationRootDir>
+@TargetFileName insert.sql
+@NameOfValidModel InsertSQL
+@CreateNew true
+
+#set( $classDescriptorList = $model.getClassDescriptorList() )
+
+#foreach( $classDescriptor in $classDescriptorList )
+
+	#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+	#set( $commaSeparatedListOfAttributes = "" )
+	#set( $commaSeparatedListOfTableValues = "" )
+	
+	#foreach ($attributeDescriptor in $attributeDescriptorList)
+	
+	    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $attributeDescriptor.name + ", ")
+		
+		#set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
+		#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+		
+	#end
+
+	#set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
+	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
+	
+	#set( $numberOfChars = $commaSeparatedListOfTableValues.length() - 2 )
+	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues.substring(0, $numberOfChars) )
+	
+	INSERT INTO $classDescriptor.name ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
+
+#end
+```
