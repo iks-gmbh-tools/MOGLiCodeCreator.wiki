@@ -41,7 +41,7 @@ For example:
 
 ***
 
-Within a matrix, attribute names are expected in the first column of each row - names of metainfos of attributes are expected in the first row of each column. This means, if the First Cell is 1:1 then the value of cell 2:3 refers by default to the attribute named in cell 1:3 (very left column, third row) and to the metainfo named in cell 2:1 (second column, top row). The content of the First Cell does not play any role.
+Within a matrix, attribute names are expected by default in the first column of each row - names of metainfos of attributes are expected in the first row of each column. This means, if the First Cell is 1:1 then the value of cell 2:3 refers by default to the attribute named in cell 1:3 (very left column, third row) and to the metainfo named in cell 2:1 (second column, top row). The content of the First Cell does not play any role.
 
 If your matrix is organized in the way, that rows and columns must be rotated, you can do so by setting
 
