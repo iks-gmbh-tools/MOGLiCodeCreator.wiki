@@ -1,6 +1,6 @@
 ### C) Applying the ClassBasedFileMaker: Separating class specific output
 
-Let's assume that the requirement exists, that not only one big sql statement is needed but that in addition the insert statements for all tables must be bundled into a class specific file. To realize this feature two very different alternatives exist. First, to use only ModelBasedFileInserter, second, to use a combination of the ModelBasedFileInserter and the ClassBasedFileMaker. To demonstrate the ClassBasedFileMaker, the second way is followed in the tutorial part.
+Let's assume that the requirements exist, that 1. not only one big sql statement is needed but that 2. each insert statements must be available in a separate file and, moreover, 3. for each database table an insert.sql is required in which all insert statements for the respective table bundles. To realize these two new features, one could use the ModelBasedLineInserter, but for each model class a separate input artefact would be necessary. This solution is very inefficient. Therefore, we will apply the ClassBasedFileMaker that can do that in a much smarter way.
 
 **1** - The very first thing to do now is to create a new template file for the ClassBasedFileMaker. For this purpose create the file <applicationRootDir>/input/VelocityClassBasedFileMaker/InsertSQL/Main.tpl with the following content:
 ```
