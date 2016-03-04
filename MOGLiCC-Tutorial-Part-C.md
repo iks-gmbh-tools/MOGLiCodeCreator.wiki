@@ -77,7 +77,7 @@ This will make the FileMaker supressing the creation of the result file, but onl
 	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues.substring(0, $numberOfChars) )
 #end
 ```
-This template pimping is necessary in the template of the LineInserter and the FileMaker. Finally, the LineInserter must ignore the bundle classes. This is done by the following template code:
+This template pimping is necessary both in the template of the LineInserter and the FileMaker. Finally, the LineInserter must ignore the bundle classes. This is done by the following template code:
 ```
 #set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
 #set( $classType = $classDescriptor.getMetaInfoValueFor("classType") )
@@ -86,10 +86,30 @@ This template pimping is necessary in the template of the LineInserter and the F
 	INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
 #end
 ```
-Eventually, you can run MOGLiCC without error, all previous result files are correct generated, but the bundle sql files are still missing.
+Eventually, you can run MOGLiCC without error, all previous result files are correctly generated, but the bundled sql files are still missing.
 
-**7** - 
+**7** - For creating the bundled sql files we need a new FileMaker input artefact. Create the file <applicationRootDir>/input/VelocityClassBasedFileMaker/BundledSQL/Main.tpl with the following content:
+```
+#set( $table = $classDescriptor.getMetaInfoValueFor("tableName") )
 
+@TargetFileName ${table}.sql
+@NameOfValidModel InsertSQL
+@CreateNew true
+@SkipGeneration insert == $classDescriptor.getMetaInfoValueFor("classType")
+
+prompt insert statements for table $table:
+```
+This creates new output artefacts in <applicationRootDir>/output/VelocityClassBasedFileMaker/BundleSQL, for each database table (i.e. each bundle model class) a separate file.
+
+**8** What's left is the contents of the new output artefacts. Copy the complete body of the Main.tpl of the LineInserter and add it to the body of the BundleSQL/Main.tpl. Finally, add the table check to the following if-clause:
+```
+#if( $classType.equals("insert") && $tableName.equals($table))
+	INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
+#end
+```
+The result file will now have the desired content. :-)
+
+**
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
 
 [Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
