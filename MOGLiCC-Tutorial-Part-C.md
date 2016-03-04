@@ -13,8 +13,8 @@ INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparated
 ```
 The content of the InsertSQL folder represents the input artefact for the VelocityClassBasedFileMaker.
 
-**2** - After executing MOGLiCC, several observations are worth making. Firstly, the generation report tells that the FileMaker plugin has been active. Unfortunately, the file name is faulty. Secondly, since no property @targetDir is provided in the template header, the generation result is only present in the plugin's output directory <applicationRootDir>/input/VelocityClassBasedFileMaker/InsertSQL. Thirdly, the content of the generated file contains only one line and the used Velocity variables could obviously not be replaced.
-What we now do is, that we correct the value of the @TargetFileName property. Velocity has to syntax alternatives for using a variable:
+**2** - After executing MOGLiCC, several observations are worth making. Firstly, the generation report tells us that the FileMaker plugin has been active. Unfortunately, the file name is faulty. Secondly, since no property @targetDir is provided in the template header, the generation result is only present in the plugin's output directory <applicationRootDir>/input/VelocityClassBasedFileMaker/InsertSQL. Thirdly, the content of the generated file contains only one line and the used Velocity variables could obviously not be replaced.
+What we do now is, that we correct the value of the @TargetFileName property. Velocity allows two syntax alternatives for using a variable:
 ```
 # this alternative is more readable, but requires a space or linebreak behind it
 $firstSyntaxForCallingAVelocityVariable    
@@ -35,11 +35,11 @@ InsertStatment.3.sql
 InsertStatment.4.sql
 InsertStatment.5.sql
 ```
-It is good practise to use filenames read from metainfos, however, since you have learned to do this in a previous tutorial part, we skip that here. For the ongoing tutorial you should skip that too, in order to avoid deviations from later tutorial parts. Instead, we care now and here about the file contents.
+It is good practise to use filenames read from metainfos, however, since you have learned to do so in a previous tutorial part, we skip that here. For the ongoing tutorial you should skip that too, in order to avoid deviations from later tutorial parts. Instead, we care now and here about the file contents.
 
-**4** - Go back to the Main.tpl of the VelocityModelBasedLineInserter and view the template body. It contains an outer and an inner foreach loop. Copy all the content within the outer loop (i.e. from setting the tableName variable until the INSERT INTO output) and replace the existing template body of the Main.tpl of VelocityClassBasedFileMaker the by this copy. Note, that the FileMaker is implemented to be ClassBased. It does not need the whole model, instead its templates can address the classDescriptors directly! Having started MOGLiCC you find that all FileMaker made output files contain the correct content and the first goal of the tutorial part is already attained.
+**4** - Go back to the Main.tpl of the VelocityModelBasedLineInserter and view the template body. It contains an outer and an inner foreach loop. Copy all the content within the outer loop (i.e. from setting the tableName variable until the INSERT INTO output line) and replace the existing template body of the Main.tpl of the FileMaker by this copy. Note, that the FileMaker is implemented to be ClassBased. It does not need the whole model, instead its templates can address the classDescriptors directly! Having started MOGLiCC you find that all FileMaker made output files contain the correct content and the first goal of the tutorial part is already attained.
 
-**5** - Bundling only a part of the model classes is bit tricky. Firstly, we have to introduce for each database table a new model class. Secondly, in order to destinguish between the already old insert model classes and the new bundle model classes, we have to introduce a model class type as a new metainfo. These modification drives the model file to look like that:
+**5** - Bundling only a part of the model classes is a bit tricky. Firstly, we have to introduce for each database table a new model class. Secondly, in order to destinguish between the already existing insert model classes and the new bundle model classes, we have to introduce a model class type as a new metainfo. These modification drives the model file to look like that:
 ```
 model InsertSQL
   metainfo resultFileName insert.sql
@@ -58,10 +58,10 @@ model InsertSQL
 	  metainfo classType insert
 	  metainfo tableName REMITTER
 	    attribute ID
-            ...
-        ...
+          ...
+      ...
 ```
-**5** - The template (both FileMaker and LineInserter) need consequent adaptation. The existing templates (Main.tpl) have been implemented to process only the insert model classes. Therefore, they should ignore the bundle model classes. For the FileMaker, this can easily be achieved by introducing a new property in the model header:
+**6** - The template (both FileMaker and LineInserter) need consequent adaptation. The existing templates (Main.tpl) have been implemented to process only the insert model classes. Therefore, they should ignore the bundle model classes. For the FileMaker, this can easily be achieved by introducing a new property in the model header:
 ```
 @SkipGeneration bundle == $classDescriptor.getMetaInfoValueFor("classType")
 ```
@@ -88,7 +88,7 @@ This template pimping is necessary in the template of the LineInserter and the F
 ```
 Eventually, you can run MOGLiCC without error, all previous result files are correct generated, but the bundle sql files are still missing.
 
-
+**7** - 
 
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
 
