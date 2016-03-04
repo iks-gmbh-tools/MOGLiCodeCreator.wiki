@@ -37,9 +37,9 @@ InsertStatment.5.sql
 ```
 It is good practise to use filenames read from metainfos, however, since you have learned to do so in a previous tutorial part, we skip that here. For the ongoing tutorial you should skip that too, in order to avoid deviations from later tutorial parts. Instead, we care now and here about the file contents.
 
-**4** - Go back to the Main.tpl of the VelocityModelBasedLineInserter and view the template body. It contains an outer and an inner foreach loop. Copy all the content within the outer loop (i.e. from setting the tableName variable until the INSERT INTO output line) and replace the existing template body of the Main.tpl of the FileMaker by this copy. Note, that the FileMaker is implemented to be ClassBased. It does not need the whole model, instead its templates can address the classDescriptors directly! Having started MOGLiCC you find that all FileMaker made output files contain the correct content and the first goal of the tutorial part is already attained.
+Go back to the Main.tpl of the VelocityModelBasedLineInserter and view the template body. It contains an outer and an inner foreach loop. Copy all the content within the outer loop (i.e. from setting the tableName variable until the INSERT INTO output line) and replace the existing template body of the Main.tpl of the FileMaker by this copy. Note, that the FileMaker is implemented to be ClassBased. It does not need the whole model, instead its templates can address the classDescriptors directly! Having started MOGLiCC you find that all FileMaker made output files contain the correct content and the first goal of the tutorial part is already attained.
 
-**5** - Bundling only a part of the model classes is a bit tricky. Firstly, we have to introduce for each database table a new model class. Secondly, in order to destinguish between the already existing insert model classes and the new bundle model classes, we have to introduce a model class type as a new metainfo. These modification drives the model file to look like that:
+**4** - Bundling only a part of the model classes is a bit tricky. Firstly, we have to introduce for each database table a new model class. Secondly, in order to destinguish between the already existing insert model classes and the new bundle model classes, we have to introduce a model class type as a new metainfo. These modification drives the model file to look like that:
 ```
 model InsertSQL
   metainfo resultFileName insert.sql
@@ -61,7 +61,7 @@ model InsertSQL
         ...
     ...
 ```
-**6** - The templates (both the FileMaker and the LineInserter one) need consequent adaptation. The existing templates (Main.tpl) have been implemented to process only the insert model classes. Therefore, they should ignore the bundle model classes. For the FileMaker, this can easily be achieved by introducing a new property in the model header:
+**5** - The templates (both the FileMaker and the LineInserter one) need consequent adaptation. The existing templates (Main.tpl) have been implemented to process only the insert model classes. Therefore, they should ignore the bundle model classes. For the FileMaker, this can easily be achieved by introducing a new property in the model header:
 ```
 @SkipGeneration bundle == $classDescriptor.getMetaInfoValueFor("classType")
 ```
@@ -88,7 +88,7 @@ This template pimping is necessary both in the template of the LineInserter and 
 ```
 Eventually, you can run MOGLiCC without error, all previous result files are correctly generated, but the bundled sql files are still missing.
 
-**7** - For creating the bundled sql files we need a new FileMaker input artefact. Create the file <applicationRootDir>/input/VelocityClassBasedFileMaker/BundledSQL/Main.tpl with the following content:
+**6** - For creating the bundled sql files we need a new FileMaker input artefact. Create the file <applicationRootDir>/input/VelocityClassBasedFileMaker/BundledSQL/Main.tpl with the following content:
 ```
 #set( $table = $classDescriptor.getMetaInfoValueFor("tableName") )
 
@@ -101,7 +101,7 @@ prompt insert statements for table $table:
 ```
 This creates new output artefacts in <applicationRootDir>/output/VelocityClassBasedFileMaker/BundleSQL, for each database table (i.e. each bundle model class) a separate file.
 
-**8** What's left is the contents of the new output artefacts. Copy the complete body of the Main.tpl of the LineInserter and add it to the body of the BundleSQL/Main.tpl. Finally, add the table check to the following if-clause:
+**7** What's left is the contents of the new output artefacts. Copy the complete body of the Main.tpl of the LineInserter and add it to the body of the BundleSQL/Main.tpl. Finally, add the table check to the following if-clause:
 ```
 #if( $classType.equals("insert") && $tableName.equals($table))
 	INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
@@ -109,7 +109,22 @@ This creates new output artefacts in <applicationRootDir>/output/VelocityClassBa
 ```
 The result file will now have the desired content. :-)
 
-**
+**8** - In the very end, we want to have all output artefacts in one target directory. For that purpose we modify the three input artefacts like that:
+
+VelocityModelBasedLineInserter/InsertSQL/Main.tpl:
+```
+@TargetDir <applicationRootDir>/InsertSQL
+```
+VelocityClassBasedFileMaker/InsertSQL/Main.tpl:
+```
+@TargetDir <applicationRootDir>/InsertSQL/singleStatements
+```
+VelocityClassBasedFileMaker/BundleSQL/Main.tpl:
+```
+@TargetDir <applicationRootDir>/InsertSQL/bundledStatements
+```
+Rerun MOGLiCC and have a look. That's it!
+
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
 
 [Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
