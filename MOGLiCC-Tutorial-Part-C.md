@@ -100,9 +100,9 @@ Eventually, you can run MOGLiCC without error, all previous result files are cor
 
 prompt insert statements for table $table:
 ```
-This creates new output artefacts in <applicationRootDir>/output/VelocityClassBasedFileMaker/BundleSQL, for each database table (i.e. each bundle model class) a separate file.
+This creates new output artefacts in <applicationRootDir>/output/VelocityClassBasedFileMaker/BundleSQL - for each database table (i.e. each bundle model class) a separate file.
 
-**7** What's left is the contents of the new output artefacts. Copy the complete body of the Main.tpl of the LineInserter and add it to the body of the BundleSQL/Main.tpl. Finally, add the table check to the following if-clause:
+**7** What's left? Ah yes, the contents of the new output artefacts. Copy the complete body of the Main.tpl of the LineInserter and add it to the body of the BundleSQL/Main.tpl. Finally, add the following table check has to added to the final if-clause in the template:
 ```
 #if( $classType.equals("insert") && $tableName.equals($table))
 	INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
@@ -110,17 +110,17 @@ This creates new output artefacts in <applicationRootDir>/output/VelocityClassBa
 ```
 The result file will now have the desired content. :-)
 
-**8** - In the very end, we want to have all output artefacts in one target directory. For that purpose we modify the three input artefacts like that:
+**8** - In the very end, we want to have all output artefacts in one target directory. For that purpose we modify the template headers of the three input artefacts like that:
 
-VelocityModelBasedLineInserter/InsertSQL/Main.tpl:
+Modify in VelocityModelBasedLineInserter/InsertSQL/Main.tpl:
 ```
 @TargetDir <applicationRootDir>/InsertSQL
 ```
-VelocityClassBasedFileMaker/InsertSQL/Main.tpl:
+Add to VelocityClassBasedFileMaker/InsertSQL/Main.tpl:
 ```
 @TargetDir <applicationRootDir>/InsertSQL/singleStatements
 ```
-VelocityClassBasedFileMaker/BundleSQL/Main.tpl:
+Add to VelocityClassBasedFileMaker/BundleSQL/Main.tpl:
 ```
 @TargetDir <applicationRootDir>/InsertSQL/bundledStatements
 ```
