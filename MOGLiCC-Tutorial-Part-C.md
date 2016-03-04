@@ -61,11 +61,11 @@ model InsertSQL
         ...
     ...
 ```
-**6** - The template (both FileMaker and LineInserter) need consequent adaptation. The existing templates (Main.tpl) have been implemented to process only the insert model classes. Therefore, they should ignore the bundle model classes. For the FileMaker, this can easily be achieved by introducing a new property in the model header:
+**6** - The templates (both the FileMaker and the LineInserter one) need consequent adaptation. The existing templates (Main.tpl) have been implemented to process only the insert model classes. Therefore, they should ignore the bundle model classes. For the FileMaker, this can easily be achieved by introducing a new property in the model header:
 ```
 @SkipGeneration bundle == $classDescriptor.getMetaInfoValueFor("classType")
 ```
-This will make the FileMaker only supressing the creation of the result file, not the merging of model and templates. Therefore, a StringIndexOutOfBoundsException at line 37, column 73 is report, when running MOGLiCC. To avoid that, we have to pimp the template code where the last comma is cut by Velocity if instructions:
+This will make the FileMaker supressing the creation of the result file, but only the creation - model and template are merged anyway! Therefore, a StringIndexOutOfBoundsException at line 37, column 73 is reported, when running MOGLiCC. To avoid that, we have to pimp the template code where the last comma is cut by the Velocity-if-instructions:
 ```
 #set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
 #if( $numberOfChars > 0)
