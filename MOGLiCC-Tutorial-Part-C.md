@@ -124,7 +124,7 @@ Add to VelocityClassBasedFileMaker/BundleSQL/Main.tpl:
 ```
 @TargetDir <applicationRootDir>/InsertSQL/bundledStatements
 ```
-Rerun MOGLiCC and have a look. That's it!
+Ideally, the name of the target directory should be defined once as metainfo of the model in the model file. Here it is hard coded and would have to be changed thrice if required. Anyway, rerun MOGLiCC and have a look in the new target directory. We have it!
 
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
 
