@@ -8,6 +8,6 @@ This tutorial gives you a first feeling about working with MOGLiCC. It will show
 
 [C) Applying the ClassBasedFileMaker: Separating class specific output](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-C)
 
-[D) Clean Coding for both template and generation code: subtemplates and using white space](MOGLiCC-Tutorial-Part-D)
+[D) Clean Coding for both template and generation code: using subtemplates and white space](MOGLiCC-Tutorial-Part-D)
 
 [E) Applying the ExcelStandardModelProvider: Managing large amounts of data](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-E)
