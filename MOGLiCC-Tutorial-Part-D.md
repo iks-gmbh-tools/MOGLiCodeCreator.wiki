@@ -41,7 +41,7 @@ Currently, we have three _Main.tpl_ files which do all contain code that is very
 	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues.substring(0, $numberOfChars) )
 #end
 ```
-Then, replace these lines in the VelocityClassBasedFileMaker/BundledSQL/Main.tpl file by
+Then, replace these lines in the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ file by
 ```
 #parse("buildCommaSeparatedAttributeAndValueList.tpl")
 ```
