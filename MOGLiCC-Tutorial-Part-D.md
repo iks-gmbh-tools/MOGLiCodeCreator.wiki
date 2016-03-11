@@ -51,7 +51,7 @@ Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all resu
 ```
 commonSubTemplates=ignore
 ```
-Move _buildCommaSeparatedAttributeAndValueList.tpl_ to the folder and replace the dublicated code in _BundledSQL/Main.tpl_ by:
+Move _buildCommaSeparatedAttributeAndValueList.tpl_ into the new folder and replace the dublicated code in _BundledSQL/Main.tpl_ by:
 ```
 #parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
 ```
