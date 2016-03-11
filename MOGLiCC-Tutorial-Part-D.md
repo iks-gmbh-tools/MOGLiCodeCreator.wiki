@@ -47,11 +47,11 @@ Then, replace these lines in the _VelocityClassBasedFileMaker/BundledSQL/Main.tp
 ```
 Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was ok.
 
-**2** - This subtemplate should also be used in _VelocityClassBasedFileMaker\InsertSQL\Main.tpl_. For this purpose we have to move the subtemplate to where it is accessible for both main templates. Create the folder _input\VelocityClassBasedFileMaker\commonSubTemplates_. If you like to start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates_. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that _input\VelocityClassBasedFileMaker\ generator.properties_ contains the following line
+**2** - This subtemplate should also be used in _VelocityClassBasedFileMaker\InsertSQL\Main.tpl_. For this purpose we have to move the subtemplate to where it is accessible for both main templates. Create the folder _input\VelocityClassBasedFileMaker\commonSubTemplates_. If you like to start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates_. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that _input\VelocityClassBasedFileMaker\ generator.properties_ contains the following line:
 ```
 commonSubTemplates=ignore
 ```
-Now move the _buildCommaSeparatedAttributeAndValueList.tpl_ template to the folder and adapt the _BundledSQL/Main.tpl_ template to
+Move _buildCommaSeparatedAttributeAndValueList.tpl_ to the folder and replace the dublicated code in _BundledSQL/Main.tpl_ by:
 ```
 #parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
 ```
