@@ -2,7 +2,7 @@
 
 Currently, we have three _Main.tpl_ files which do all contain code that is very similar. From the Clean Code point of view we violated the DRY principle: Don't repeat yourself. We did so by copying template code. Now let's see how we can get clean. But was does clean mean? Well, see [Clean Coding Cosmos](http://clean-coding-cosmos.de/en/der-entwicklerkosmos/cleancoding1). In short: Clean Code means code that is simple to understand, quick to change and easy to test. Or even shorter: clean means efficient. By avoiding template code duplication we will achieve more efficiency and also by formatting SQL statements (which can be very long and ugly to read) in a human friendly way. The latter is achieved by setting white space in the right places. This is bit tricky, since Velocity simply cuts all white space.
 
-**1** - At first, we will extract code from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ which we like to share with other templates. Create the subtemplate file _VelocityClassBasedFileMaker/BundledSQL/buildCommaSeparatedAttributeAndValueList.tpl_ with the following content:
+**1** - At first, we will extract code from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ which we like to share with other templates. Create the subtemplate file _VelocityClassBasedFileMaker/BundledSQL/ buildCommaSeparatedAttributeAndValueList.tpl_ with the following content:
 ```
 #set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
 #set( $commaSeparatedListOfAttributes = "" )
@@ -45,28 +45,28 @@ Then, replace these lines in the VelocityClassBasedFileMaker/BundledSQL/Main.tpl
 ```
 #parse("buildCommaSeparatedAttributeAndValueList.tpl")
 ```
-Delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was ok.
+Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was ok.
 
-**2** - This subtemplate should also be used in VelocityClassBasedFileMaker\InsertSQL\Main.tpl. For this purpose we have to move the subtemplate to where it is accessible for both main templates. Create the folder input\VelocityClassBasedFileMaker\commonSubTemplates. If you like to start MOGLiCC now, you will get an error report, that no main template is found in commonSubTemplates. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that the file input\VelocityClassBasedFileMaker\generator.properties contains the following line
+**2** - This subtemplate should also be used in _VelocityClassBasedFileMaker\InsertSQL\Main.tpl_. For this purpose we have to move the subtemplate to where it is accessible for both main templates. Create the folder _input\VelocityClassBasedFileMaker\commonSubTemplates_. If you like to start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates_. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that the file _input\VelocityClassBasedFileMaker\generator.properties_ contains the following line
 ```
 commonSubTemplates=ignore
 ```
-Now move the buildCommaSeparatedAttributeAndValueList.tpl template to the folder and adapt the BundledSQL/Main.tpl template to
+Now move the _buildCommaSeparatedAttributeAndValueList.tpl_ template to the folder and adapt the _BundledSQL/Main.tpl_ template to
 ```
 #parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
 ```
-Again, delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was again ok.
+Again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was again ok.
 
-**3** - Now the buildCommaSeparatedAttributeAndValueList subtemplate is accessible also for all FileMaker main templates. Change the body of  to:
+**3** - Now the subtemplate is accessible also for all FileMaker main templates. Change the body of  to:
 ```
 #parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
 
 #set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
 INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
 ```
-Once again, delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was once again ok.
+Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was once again ok.
 
-**4** - This subtemplate should also be used in VelocityModelBasedLineInserter\InsertSQL\Main.tpl. For this purpose we have to move the commonSubTemplates folder one folder up. There (in the input directory), it is accessible for all three main templates. Note, that the reference of the subtemplate remains unchanged, because both the input directory itself and all containing plugin subdirs are known to the Velocity Engine. Now, the subtemplate can be introduced to the third main template, by replacing the same dublicated code. It should look like that:
+**4** - This subtemplate should also be used in _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_. For this purpose we have to move the _commonSubTemplates_ folder one folder up. There (in the input directory), it is accessible for all three main templates. Note, that the reference of the subtemplate remains unchanged, because both the input directory itself and all containing plugin subdirs are known to the Velocity Engine. Now, the subtemplate can be introduced to the third main template, by replacing the same dublicated code. It should look like that:
 ```
 #set( $resultFileName = $model.getMetaInfoValueFor("resultFileName") )
 
@@ -90,7 +90,7 @@ Once again, delete the InsertSQL result directory, restart MOGLiCC and check tha
 
 #end
 ```
-Another time, delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was (another time) ok.
+Another time, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was (another time) ok.
 
 **5** - Template is code is hard to read. To increase the maintainablity, you should keep templates short. We will now extract two subtask from our subtemplate into "subsubtemplates". We extract the following lines into a new file called _addToTableValuesList.tpl_ in the same directory _input/commonSubTemplates_:
 ```
