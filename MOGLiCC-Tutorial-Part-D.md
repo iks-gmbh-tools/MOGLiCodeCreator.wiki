@@ -2,7 +2,7 @@
 
 Currently, we have three _Main.tpl_ files which do all contain code that is very similar. From the Clean Code point of view we violated the DRY principle: Don't repeat yourself. We did so by copying template code. Now let's see how we can get clean. But was does clean mean? Well, see [Clean Coding Cosmos](http://clean-coding-cosmos.de/en/der-entwicklerkosmos/cleancoding1). In short: Clean Code means code that is simple to understand, quick to change and easy to test. Or even shorter: clean means efficient. By avoiding template code duplication we will achieve more efficiency and also by formatting SQL statements (which can be very long and ugly to read) in a human friendly way. The latter is achieved by setting white space in the right places. This is bit tricky, since Velocity simply cuts all white space.
 
-**1** - At first, we will extract code from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ which we like to share with other templates. Create the subtemplate file _VelocityClassBasedFileMaker/BundledSQL/ buildCommaSeparatedAttributeAndValueList.tpl_ with the following content:
+**1** - At first, we will extract code from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ which we like to share with other templates. Create file _VelocityClassBasedFileMaker/BundledSQL/ buildCommaSeparatedAttributeAndValueList.tpl_ with the following content:
 ```
 #set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
 #set( $commaSeparatedListOfAttributes = "" )
