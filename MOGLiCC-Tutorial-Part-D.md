@@ -66,7 +66,7 @@ INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparated
 ```
 Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was once again ok.
 
-**4** - This subtemplate should also be used in _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_. For this purpose we have to move the _commonSubTemplates_ folder one folder up. There (in the input directory), it is accessible for all three main templates. Note, that the reference of the subtemplate remains unchanged, because both the input directory itself and all containing plugin subdirs are known to the Velocity Engine. Now, the subtemplate can be introduced to the third main template, by replacing the same dublicated code. It should look like that:
+**4** - The subtemplate should also be used in _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_. For this purpose we have to move the directory _commonSubTemplates_ one folder up. There (in the input directory), it is accessible for all three main templates. Note, that the reference of the subtemplate remains unchanged, because both the input directory itself and all containing plugin subdirs are known to the Velocity Engine. Now, the subtemplate can be introduced to the third main template, by replacing the same dublicated code. _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ should look like that:
 ```
 #set( $resultFileName = $model.getMetaInfoValueFor("resultFileName") )
 
