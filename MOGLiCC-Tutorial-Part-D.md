@@ -66,8 +66,58 @@ INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparated
 ```
 Once again, delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was once again ok.
 
-**4** - This subtemplate should also be used in VelocityModelBasedLineInserter\InsertSQL\Main.tpl. For this purpose we have to move the commonSubTemplate folder to where it is accessible for all three main templates, i.e. to input\commonSubTemplates. 
+**4** - This subtemplate should also be used in VelocityModelBasedLineInserter\InsertSQL\Main.tpl. For this purpose we have to move the commonSubTemplates folder one folder up. There (in the input directory), it is accessible for all three main templates. Note, that the reference of the subtemplate remains unchanged, because both the input directory itself and all containing plugin subdirs are known to the Velocity Engine. Now, the subtemplate can be introduced to the third main template, by replacing the same dublicated code. It should look like that:
+```
+#set( $resultFileName = $model.getMetaInfoValueFor("resultFileName") )
 
+@TargetDir <applicationRootDir>/InsertSQL
+@TargetFileName $resultFileName
+@NameOfValidModel InsertSQL
+@CreateNew true
+
+#set( $classDescriptorList = $model.getClassDescriptorList() )
+
+#foreach( $classDescriptor in $classDescriptorList )
+
+	#parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
+	
+	#set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
+	#set( $classType = $classDescriptor.getMetaInfoValueFor("classType") )
+	
+	#if( $classType.equals("insert") )
+		INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
+	#end
+
+#end
+```
+Another time, delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was (another time) ok.
+
+**5** - Template is code is hard to read. To increase the maintainablity, you should keep templates short. We will now extract two subtask from our subtemplate into "subsubtemplates". We extract the following lines into a new file called _addToTableValuesList.tpl_ in the same directory _input/commonSubTemplates_:
+```
+#set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
+#set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
+		
+#if( $fieldType.equals("alphanumeric") )
+		
+	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + "'" + $tableValue + "', ")
+			
+#elseif( $fieldType.equals("number") )
+		
+	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+		
+#else
+		
+	Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
+			
+#end
+```
+In the file _buildCommaSeparatedAttributeAndValueList.tpl_ we replace these lines by:
+```
+#parse("addToTableValuesList.tpl")
+```
+It starts to get boring, but delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was ok.
+
+**5** - 
 
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
 
