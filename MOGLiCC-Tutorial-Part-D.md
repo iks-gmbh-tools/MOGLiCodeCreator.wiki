@@ -92,7 +92,7 @@ Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check t
 ```
 Another time, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was (another time) ok.
 
-**5** - Template is code is hard to read. To increase the maintainablity, you should keep templates short. We will now extract two subtask from our subtemplate into "subsubtemplates". We extract the following lines into a new file called _addToTableValuesList.tpl_ in the same directory _input/commonSubTemplates_:
+**5** - Template is code is hard to read. To increase the maintainablity, you should keep templates simple. We will now extract a subtask from our subtemplate into a "subsubtemplate". We extract the following lines into a new file called _addToTableValuesList.tpl_ in the same directory _input/commonSubTemplates_:
 ```
 #set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
 #set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
