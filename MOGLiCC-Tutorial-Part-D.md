@@ -10,24 +10,26 @@ Currently, we have three _Main.tpl_ files which do all contain code that is iden
 	
 #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
-    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $attributeDescriptor.name + ", ")
-		
+	#set( $columnName = $attributeDescriptor.name)	
 	#set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
 	#set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
 		
 	#if( $fieldType.equals("alphanumeric") )
 		
-		#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + "'" + $tableValue + "', ")
+		#set( $tableValue = "'" + $tableValue + "'" )
 			
 	#elseif( $fieldType.equals("number") )
 		
-		#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+		# do nothing
 		
 	#else
 		
 		Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
 			
 	#end
+
+        #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
+        #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
 		
 #end
 
@@ -92,30 +94,30 @@ Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check t
 ```
 Another time, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was (another time) ok.
 
-**5** - Template is code is hard to read. To increase the maintainablity, you should keep templates simple. We will now extract a subtask from our subtemplate into a "subsubtemplate". We extract the following lines into a new file called _addToTableValuesList.tpl_ in the same directory _input/commonSubTemplates_:
+**5** - Template is code is hard to read. To increase the maintainablity, you should keep templates simple. We will now extract a subtask from our subtemplate into a "subsubtemplate". We extract the following lines into a new file called _getColumnValueFromAttribute.tpl_ in the same directory _input/commonSubTemplates_:
 ```
 #set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
 #set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
 		
 #if( $fieldType.equals("alphanumeric") )
 		
-	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + "'" + $tableValue + "', ")
+	#set( $tableValue = "'" + $tableValue + "'")
 			
 #elseif( $fieldType.equals("number") )
 		
-	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+	# do nothing
 		
 #else
 		
-	Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
+	Problem: Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
 			
 #end
 ```
 In the file _buildCommaSeparatedAttributeAndValueList.tpl_ we replace these lines by:
 ```
-#parse("addToTableValuesList.tpl")
+#parse("commonSubTemplates/getColumnValueFromAttribute.tpl")
 ```
-It starts to get boring, but delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was ok.
+Please note, that although the two template are located in the same folder, the parent must be provided when the subsubtemplate is referenced. It starts to get boring, but delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was ok.
 
 **6** - You have propably seen, that using subtemplates has two beneficial effects: 1. it does help to make the template code easier to understand (although this needs some experience - doing it wrong makes it worse), 2. reusing template code allows to do changes much effectively because the DRY principle is not violated. For a bigger example how to use subtemplates see the [subtemplates of the MOGLiCC JavaBeans](https://github.com/iks-github/MOGLiCodeCreator/tree/master/filemaker.classbased.velocity/src/main/resources/defaultInputData).
 
