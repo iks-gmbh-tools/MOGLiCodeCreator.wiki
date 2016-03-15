@@ -13,8 +13,7 @@ For the other attributes set the fieldType 'number'.
 ```
 #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
-    #set( $columnName = $attributeDescriptor.name)
-		
+	#set( $columnName = $attributeDescriptor.name)	
 	#set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
 	#set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
 		
