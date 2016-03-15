@@ -13,24 +13,27 @@ For the other attributes set the fieldType 'number'.
 ```
 #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
-    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $attributeDescriptor.name + ", ")
+    #set( $columnName = $attributeDescriptor.name)
 		
 	#set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
 	#set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
 		
 	#if( $fieldType.equals("alphanumeric") )
 		
-		#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + "'" + $tableValue + "', ")
+		#set( $tableValue = "'" + $tableValue + "'" )
 			
 	#elseif( $fieldType.equals("number") )
 		
-		#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+		# do nothing
 		
 	#else
 		
 		Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
 			
 	#end
+
+    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
+    #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
 		
 #end
 ```
