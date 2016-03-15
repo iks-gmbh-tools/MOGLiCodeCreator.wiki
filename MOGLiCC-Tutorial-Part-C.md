@@ -66,7 +66,7 @@ model InsertSQL
 ```
 @SkipGeneration bundle == $classDescriptor.getMetaInfoValueFor("classType")
 ```
-This will make the FileMaker supressing the creation of the result file, but only the creation - model and template are merged anyway! Therefore, a StringIndexOutOfBoundsException at line 37, column 73 is reported, when running MOGLiCC. To avoid that, we have to pimp the template code where the last comma is cut by the Velocity-if-instructions:
+This will make the FileMaker supressing the creation of the result file, but only the creation - model and template are merged anyway! Therefore, a StringIndexOutOfBoundsException at the specific line and column is reported, after running MOGLiCC. To avoid that, we have to pimp the template code where the last comma is cut by the Velocity-if-instructions:
 ```
 #set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
 #if( $numberOfChars > 0)
