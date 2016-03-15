@@ -183,13 +183,13 @@ Another consideration is, that the two lines of the insert statement are adjuste
 ```
         #if( $classType.equals("insert") )
  
-		#if( ! $tableName.equals($tablenameOfLastClass) )
+               #if( ! $tableName.equals($tablenameOfLastClass) )
 		
-				'
-				'
-				#set( $tablenameOfLastClass = $tableName )
+                         '
+                         '
+                         #set( $tablenameOfLastClass = $tableName )
 			
-		#end
+               #end
 
                 ...
 
