@@ -101,9 +101,9 @@ model InsertSQL
         #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
             #set( $columnName = $attributeDescriptor.name)
-            #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
-		
             #set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
+
+            #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
             #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
 		
         #end
