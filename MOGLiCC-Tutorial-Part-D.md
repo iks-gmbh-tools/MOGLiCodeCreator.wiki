@@ -119,7 +119,83 @@ It starts to get boring, but delete the InsertSQL result directory, restart MOGL
 
 **6** - You have propably seen, that using subtemplates has two beneficial effects: 1. it does help to make the template code easier to understand (although this needs some experience - doing it wrong makes it worse), 2. reusing template code allows to do changes much effectively because the DRY principle is not violated. For a bigger example how to use subtemplates see the [subtemplates of the MOGLiCC JavaBeans](https://github.com/iks-github/MOGLiCodeCreator/tree/master/filemaker.classbased.velocity/src/main/resources/defaultInputData).
 
-**7** - Let's focus on the readability of the generated SQL files.
+**7** - Ok, now let's focus on the readability of the generated SQL files. If the number of attributes (i.g. number of columns in the database table) increase, the insert statements will become hard to read. To avoid this, we firstly create the new subtemplate _input/commonSubTemplates/startMOGLiCodeCreator.bat_ with the following content:
+# This template takes the two String values string1 and string2
+# and adds spaces to the shorter one so that both become equal in length
+```
+#set( $charCounter = 0 )
+
+#if( $string1.length() > $string2.length() )
+
+	#set( $charList = $string1.toCharArray() )
+	
+	#foreach( $char in $charList )
+	
+		#set( $charCounter = $charCounter + 1 )
+		
+		#if( $charCounter > $string2.length() )
+		
+			#set( $string2 = $string2 + " " )
+			
+		#end
+		
+	#end
+
+#end
+
+#if( $string1.length() < $string2.length() )
+
+	#set( $charList = $string2.toCharArray() )
+	
+	#foreach( $char in $charList )
+	
+		#set( $charCounter = $charCounter + 1 )
+		
+		#if( $charCounter > $string1.length() )
+		
+			#set( $string1 = $string1 + " " )
+			
+		#end
+		
+	#end
+
+#end	
+```
+To apply this new subtemplate, modify the insert statements of the three main templates to
+```
+                #set( $valuesText = "VALUES" )
+		
+		#set( $string1 = $valuesText )
+		#set( $string2 = $tableName )
+		#parse("commonSubTemplates/addSpacesToMeetStringLength.tpl")
+		#set( $valuesText = $string1 )
+		#set( $tableName = $string2 )
+		
+		INSERT INTO $tableName ($commaSeparatedListOfAttributes) 
+	   '            $valuesText ($commaSeparatedListOfTableValues);
+```
+Considering the template code, we have again code dublication: the last block of template code above. So you should refactor this into a new subtemplate that is called from the main templates (but this is not part of this tutorial).
+Considering the generation result, we can observe that all leading spaces int the insert line of the template are removed. This is a feature (like it or not) of Velocity. To allow white space formatting, MOGLiCC comes with the white space marker '. This marker makes Velocity to preserve the trailing spaces, but will not enter generation result. Thus, you can use it to move the visible start of a line to the right.
+Another consideration is, that the two lines of the insert statement are adjusted by white space (injected by the new subtemplate) so that column names and values start from the same position.
+
+**8** - The last step to go in this tutorial part is to use empty lines. To separate blocks of code in the big insert.sql file. This is simply done, by adding the space marker before the final _#end_ instruction in the _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ in a separate line:
+```
+#foreach( $classDescriptor in $classDescriptorList )
+
+        ...
+	
+	#if( $classType.equals("insert") )
+
+                ...
+
+		INSERT INTO $tableName ($commaSeparatedListOfAttributes) 
+	       '            $valuesText ($commaSeparatedListOfTableValues);
+	#end
+
+	'
+	
+#end
+```
 
 
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
