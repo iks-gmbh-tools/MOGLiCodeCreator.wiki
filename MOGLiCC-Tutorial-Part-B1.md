@@ -50,7 +50,8 @@ $commaSeparatedListOfAttributes
 	
 	#foreach ($attributeDescriptor in $attributeDescriptorList)
 	
-	    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $attributeDescriptor.name + ", ")
+            #set( $columnName = $attributeDescriptor.name)
+	    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
 		
 	#end
 
@@ -97,14 +98,15 @@ model InsertSQL
 	#set( $commaSeparatedListOfAttributes = "" )
 	#set( $commaSeparatedListOfTableValues = "" )
 	
-	#foreach ($attributeDescriptor in $attributeDescriptorList)
+        #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
-	    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $attributeDescriptor.name + ", ")
+            #set( $columnName = $attributeDescriptor.name)
+	    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
 		
-		#set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
-		#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+	    #set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
+	    #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
 		
-	#end
+        #end
 
 	# Cut the last comma from both lists
 	#set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
