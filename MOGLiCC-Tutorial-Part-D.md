@@ -28,8 +28,8 @@ Currently, we have three _Main.tpl_ files which do all contain code that is iden
 			
 	#end
 
-        #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
-        #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
+	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
 		
 #end
 
@@ -47,28 +47,22 @@ Then, replace these lines in the _VelocityClassBasedFileMaker/BundledSQL/Main.tp
 ```
 #parse("buildCommaSeparatedAttributeAndValueList.tpl")
 ```
-Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was ok.
+Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
 **2** - This subtemplate should also be used in _VelocityClassBasedFileMaker\InsertSQL\Main.tpl_. For this purpose we have to move the subtemplate to where it is accessible for both main templates. Create the folder _input\VelocityClassBasedFileMaker\commonSubTemplates_. If you like to start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates_. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that _input\VelocityClassBasedFileMaker\ generator.properties_ contains the following line (case sensitive!):
 ```
 commonSubTemplates=ignore
 ```
-Move _buildCommaSeparatedAttributeAndValueList.tpl_ into the new folder and replace the dublicated code in _InsertSQL/Main.tpl_ by:
-```
-#parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
-```
-Again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. But wait, there is an error: the subtemplate couldn't be found from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ template, because its reference is not yet adapted to the new location. Ah ok, the new folder must be set into Velocity parse-instruction. Do so and our refactoring is again ok.
-
-**3** - Now the subtemplate is accessible also for all FileMaker main templates. Change the body of _VelocityClassBasedFileMaker\InsertSQL\Main.tpl_ to:
+Move _buildCommaSeparatedAttributeAndValueList.tpl_ into the new folder and replace the template body of _InsertSQL/Main.tpl_ by:
 ```
 #parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
 
 #set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
 INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
 ```
-Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was once again ok.
+Again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. But wait, there is an error: the subtemplate couldn't be found from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ template, because its reference is not yet adapted to the new location. Ah ok, the new folder must be set into Velocity parse-instruction. Do so and our refactoring has been again ok.
 
-**4** - The subtemplate should also be used in _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_. For this purpose we have to move the directory _commonSubTemplates_ one folder up. There (in the input directory), it is accessible for all three main templates. Note, that the reference of the subtemplate remains unchanged, because both the input directory itself and all containing plugin subdirs are known to the Velocity Engine. Now, the subtemplate can be introduced to the third main template, by replacing the same dublicated code. _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ should look like that:
+**3** - The subtemplate should also be used in _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_. For this purpose we have to move the directory _commonSubTemplates_ one folder upwards. There (in the input directory), it is accessible for all three main templates. Note, that the reference of the subtemplate remains unchanged, because both the input directory itself and all containing plugin subdirs are known to the Velocity Engine. Now, the subtemplate can be introduced to the third main template, by replacing the same dublicated code. _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ should look like that:
 ```
 #set( $resultFileName = $model.getMetaInfoValueFor("resultFileName") )
 
@@ -92,9 +86,9 @@ Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check t
 
 #end
 ```
-Another time, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was (another time) ok.
+Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been once again ok.
 
-**5** - Template is code is hard to read. To increase the maintainablity, you should keep templates simple. We will now extract a subtask from our subtemplate into a "subsubtemplate". We extract the following lines into a new file called _getColumnValueFromAttribute.tpl_ in the same directory _input/commonSubTemplates_:
+**4** - Template is code is hard to read. To increase the maintainablity, you should keep templates simple. We will now extract a subtask from our subtemplate into a "subsubtemplate". We extract the following lines into a new file called _getColumnValueFromAttribute.tpl_ in the same directory _input/commonSubTemplates_:
 ```
 #set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
 #set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
@@ -117,11 +111,10 @@ In the file _buildCommaSeparatedAttributeAndValueList.tpl_ we replace these line
 ```
 #parse("commonSubTemplates/getColumnValueFromAttribute.tpl")
 ```
-Please note, that although the two template are located in the same folder, the parent must be provided when the subsubtemplate is referenced. It starts to get boring, but delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was ok.
+Please note, that although the two template are located in the same folder, the parent folder must be provided when the subsubtemplate is referenced. It starts to get boring, but delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
-**6** - You have propably seen, that using subtemplates has two beneficial effects: 1. it does help to make the template code easier to understand (although this needs some experience - doing it wrong makes it worse), 2. reusing template code allows to do changes much effectively because the DRY principle is not violated. For a bigger example how to use subtemplates see the [subtemplates of the MOGLiCC JavaBeans](https://github.com/iks-github/MOGLiCodeCreator/tree/master/filemaker.classbased.velocity/src/main/resources/defaultInputData).
 
-**7** - Ok, now let's focus on the readability of the generated SQL files. If the number of attributes (i.g. number of columns in the database table) increase, the insert statements will become hard to read. To avoid this, we firstly create the new subtemplate _input/commonSubTemplates/startMOGLiCodeCreator.bat_ with the following content:
+**5** - Ok, now let's focus on the readability of the generated SQL files. If the number of attributes (i.g. number of columns in the database table) increase, the insert statements will become hard to read. To avoid this, we firstly create the new subtemplate _input/commonSubTemplates/addSpacesToMeetStringLength.tpl_ with the following content:
 ```
 # This template takes the two String values string1 and string2
 # and adds spaces to the shorter one so that both become equal in length
@@ -177,9 +170,31 @@ To apply this new subtemplate, modify the insert statements of the three main te
         INSERT INTO $tableName ($commaSeparatedListOfAttributes) 
        '            $valuesText ($commaSeparatedListOfTableValues);
 ```
-Considering the template code, we have again code dublication: the last block of template code above. So you should refactor this into a new subtemplate that is called from the main templates (but this is not part of this tutorial).
 Considering the generation result, we observe that all leading spaces in the insert line of the template has been removed. This is a feature (like it or not) of Velocity. To allow white space formatting, MOGLiCC comes with the white space marker '. This marker makes Velocity to preserve the trailing spaces, but without entering the generation result itself. Thus, you can use it to move the visible start of a line to the right.
 Another consideration is, that the two lines of the insert statement are adjusted by white space (injected by the new subtemplate) so that column names and values start from the same position.
+
+**6** - The next step is to apply the template _addSpacesToMeetStringLength.tpl_ not only to the table name / VALUES text, but also to the column names / table values. This will make the output looking very readable. Do so by modifying the _buildCommaSeparatedAttributeAndValueList.tpl_ template like this:
+```
+...
+#foreach ($attributeDescriptor in $attributeDescriptorList)
+	
+    #set( $columnName = $attributeDescriptor.name)
+    #parse("commonSubTemplates/getColumnValueFromAttribute.tpl")
+	
+    #set( $string1 = $columnName )
+    #set( $string2 = $tableValue )
+    #parse("commonSubTemplates/addSpacesToMeetStringLength.tpl")
+    #set( $columnName = $string1 )
+    #set( $tableValue = $string2 )	
+	
+    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
+    #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfAttributes + $tableValue + ", ")
+
+#end
+...
+```
+
+**7** - Considering the template code, we have again code dublication: the last block of template code above. Therefore, we do a refactoring and move this code block into a new subtemplate that we name _createInsertStatement.tpl_. We called this new template from the three main templates by replacing the two insert statement lines by the Velocity parse-instruction. Another time, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been (another time) ok.
 
 **8** - The last step to go in this tutorial part is to use empty lines, in order to separate blocks of code in the big _insert.sql_ file. This is simply done, by setting the space marker in the _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ into a separate line, but only if the tableName changes. How this can be achieved shows this snippet:
 ```
@@ -199,6 +214,9 @@ Another consideration is, that the two lines of the insert statement are adjuste
                '            $valuesText ($commaSeparatedListOfTableValues);
          #end
 ```
+
+
+You have propably seen, that using subtemplates has two beneficial effects: 1. it does help to make the template code easier to understand (although this needs some experience - doing it wrong makes it worse), 2. reusing template code allows to do changes much effectively because the DRY principle is not violated. For a bigger example how to use subtemplates see the [subtemplates of the MOGLiCC JavaBeans](https://github.com/iks-github/MOGLiCodeCreator/tree/master/filemaker.classbased.velocity/src/main/resources/defaultInputData).
 
 
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
