@@ -45,19 +45,19 @@ $commaSeparatedListOfAttributes
 ```
 #foreach( $classDescriptor in $classDescriptorList )
 
-	#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
-	#set( $commaSeparatedListOfAttributes = "" )
+        #set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+        #set( $commaSeparatedListOfAttributes = "" )
 	
-	#foreach ($attributeDescriptor in $attributeDescriptorList)
+        #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
             #set( $columnName = $attributeDescriptor.name)
-	    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
+            #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
 		
-	#end
+        #end
 
-	#set( $numberOfChars = $commaSeparatedListOfAttributes.length() )
-	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars - 2) )
-	INSERT INTO $classDescriptor.name ($commaSeparatedListOfAttributes) VALUES ('id1','Peter Pepper');
+        #set( $numberOfChars = $commaSeparatedListOfAttributes.length() )
+        #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars - 2) )
+        INSERT INTO $classDescriptor.name ($commaSeparatedListOfAttributes) VALUES ('id1','Peter Pepper');
 
 #end
 ```
@@ -94,28 +94,28 @@ model InsertSQL
 
 #foreach( $classDescriptor in $classDescriptorList )
 
-	#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
-	#set( $commaSeparatedListOfAttributes = "" )
-	#set( $commaSeparatedListOfTableValues = "" )
+        #set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+        #set( $commaSeparatedListOfAttributes = "" )
+        #set( $commaSeparatedListOfTableValues = "" )
 	
         #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
             #set( $columnName = $attributeDescriptor.name)
-	    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
+            #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
 		
-	    #set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
-	    #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+            #set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
+            #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
 		
         #end
 
-	# Cut the last comma from both lists
-	#set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
-	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
+        # Cut the last comma from both lists
+        #set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
+        #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
 	
-	#set( $numberOfChars = $commaSeparatedListOfTableValues.length() - 2 )
-	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues.substring(0, $numberOfChars) )
+        #set( $numberOfChars = $commaSeparatedListOfTableValues.length() - 2 )
+        #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues.substring(0, $numberOfChars) )
 	
-	INSERT INTO $classDescriptor.name ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);  # all the velocity instructions above were needed for this single line of output
+        INSERT INTO $classDescriptor.name ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);  # all the velocity instructions above were needed for this single line of output
 
 #end
 ```
