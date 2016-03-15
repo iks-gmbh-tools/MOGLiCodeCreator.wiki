@@ -176,7 +176,7 @@ To apply this new subtemplate, modify the insert statements of the three main te
        '            $valuesText ($commaSeparatedListOfTableValues);
 ```
 Considering the template code, we have again code dublication: the last block of template code above. So you should refactor this into a new subtemplate that is called from the main templates (but this is not part of this tutorial).
-Considering the generation result, we can observe that all leading spaces int the insert line of the template are removed. This is a feature (like it or not) of Velocity. To allow white space formatting, MOGLiCC comes with the white space marker '. This marker makes Velocity to preserve the trailing spaces, but will not enter generation result. Thus, you can use it to move the visible start of a line to the right.
+Considering the generation result, we observe that all leading spaces in the insert line of the template has been removed. This is a feature (like it or not) of Velocity. To allow white space formatting, MOGLiCC comes with the white space marker '. This marker makes Velocity to preserve the trailing spaces, but will not enter generation result. Thus, you can use it to move the visible start of a line to the right.
 Another consideration is, that the two lines of the insert statement are adjusted by white space (injected by the new subtemplate) so that column names and values start from the same position.
 
 **8** - The last step to go in this tutorial part is to use empty lines. To separate blocks of code in the big insert.sql file. This is simply done, by adding the space marker before the final _#end_ instruction in the _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ in a separate line:
