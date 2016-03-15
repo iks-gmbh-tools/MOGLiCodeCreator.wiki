@@ -173,7 +173,9 @@ To apply this new subtemplate, modify the insert statements of the three main te
 Considering the generation result, we observe that all leading spaces in the insert line of the template has been removed. This is a feature (like it or not) of Velocity. To allow white space formatting, MOGLiCC comes with the white space marker '. This marker makes Velocity to preserve the trailing spaces, but without entering the generation result itself. Thus, you can use it to move the visible start of a line to the right.
 Another consideration is, that the two lines of the insert statement are adjusted by white space (injected by the new subtemplate) so that column names and values start from the same position.
 
-**6** - The next step is to apply the template _addSpacesToMeetStringLength.tpl_ not only to the table name / VALUES text, but also to the column names / table values. This will make the output looking very readable. Do so by modifying the _buildCommaSeparatedAttributeAndValueList.tpl_ template like this:
+**6** - Considering the template code, we have again code dublication: the last block of template code above. Therefore, we do a refactoring and move this code block into a new subtemplate that we name _createInsertStatement.tpl_. We called this new template from the three main templates by replacing the two insert statement lines by the Velocity parse-instruction. Another time, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been (another time) ok.
+
+**7** - The next step is to apply the template _addSpacesToMeetStringLength.tpl_ not only to the table name / VALUES text, but also to the column names / table values. This will make the output looking very readable. Do so by modifying the _buildCommaSeparatedAttributeAndValueList.tpl_ template like this:
 ```
 ...
 #foreach ($attributeDescriptor in $attributeDescriptorList)
@@ -188,13 +190,12 @@ Another consideration is, that the two lines of the insert statement are adjuste
     #set( $tableValue = $string2 )	
 	
     #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
-    #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfAttributes + $tableValue + ", ")
+    #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
 
 #end
 ...
 ```
-
-**7** - Considering the template code, we have again code dublication: the last block of template code above. Therefore, we do a refactoring and move this code block into a new subtemplate that we name _createInsertStatement.tpl_. We called this new template from the three main templates by replacing the two insert statement lines by the Velocity parse-instruction. Another time, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been (another time) ok.
+You already know what has to be done: restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
 **8** - The last step to go in this tutorial part is to use empty lines, in order to separate blocks of code in the big _insert.sql_ file. This is simply done, by setting the space marker in the _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ into a separate line, but only if the tableName changes. How this can be achieved shows this snippet:
 ```
@@ -214,7 +215,21 @@ Another consideration is, that the two lines of the insert statement are adjuste
                '            $valuesText ($commaSeparatedListOfTableValues);
          #end
 ```
+Restart MOGLiCC and you will see:
+```
+INSERT INTO REMITTER (ID , NAME          )
+            VALUES   (123, 'Peter Pepper');
+INSERT INTO REMITTER (ID  , NAME          )
+            VALUES   (2345, 'Peggy Peeper');
 
+
+INSERT INTO ORDER  (ORDERNUMBER, REMITTERID)
+            VALUES (55443322   , 123       );
+INSERT INTO ORDER  (ORDERNUMBER, REMITTERID)
+            VALUES (99118822   , 2345      );
+INSERT INTO ORDER  (ORDERNUMBER, REMITTERID)
+            VALUES (66336633   , 2345      );
+```
 
 You have propably seen, that using subtemplates has two beneficial effects: 1. it does help to make the template code easier to understand (although this needs some experience - doing it wrong makes it worse), 2. reusing template code allows to do changes much effectively because the DRY principle is not violated. For a bigger example how to use subtemplates see the [subtemplates of the MOGLiCC JavaBeans](https://github.com/iks-github/MOGLiCodeCreator/tree/master/filemaker.classbased.velocity/src/main/resources/defaultInputData).
 
