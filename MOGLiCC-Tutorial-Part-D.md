@@ -51,11 +51,11 @@ Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all resu
 ```
 commonSubTemplates=ignore
 ```
-Move _buildCommaSeparatedAttributeAndValueList.tpl_ into the new folder and replace the dublicated code in _BundledSQL/Main.tpl_ by:
+Move _buildCommaSeparatedAttributeAndValueList.tpl_ into the new folder and replace the dublicated code in _InsertSQL/Main.tpl_ by:
 ```
 #parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
 ```
-Again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring was again ok (but propably your subtemplate couldn't be found from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ template, because its reference is not yet adapted to the new location).
+Again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. But wait, there is an error: the subtemplate couldn't be found from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ template, because its reference is not yet adapted to the new location. Ah ok, the new folder must be set into Velocity parse-instruction. Do so and our refactoring is again ok.
 
 **3** - Now the subtemplate is accessible also for all FileMaker main templates. Change the body of _VelocityClassBasedFileMaker\InsertSQL\Main.tpl_ to:
 ```
