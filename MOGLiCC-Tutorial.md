@@ -10,4 +10,4 @@ This tutorial gives you a first feeling about working with MOGLiCC. It will show
 
 [D) Clean Coding for both template and generation code: using subtemplates and white space](MOGLiCC-Tutorial-Part-D)
 
-[E) Applying the ExcelStandardModelProvider: Managing large amounts of data](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-E)
+[E) Applying the ExcelStandardModelProvider: Managing large amounts of data in varying format](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-E)
