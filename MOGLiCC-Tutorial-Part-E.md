@@ -28,8 +28,13 @@ InsertSQL.rename.AttributeMetaInfo.Occurrence.fieldValue.1=tableValue
 ```
 This configuration makes the ExcelStandardModelProvider to replace in all matrices the first occurrence of 'fieldValue' in each matrix  by 'tableValue'. This is very handy, if the requirement management uses different terms than the development. Restart MOGLiCC and see that our refactoring towards the ExcelStandardModelProvider was successful: the old generation result has been reached again. 
 
-**3** - Two details of the current solution are disadvantageous for handling mass data: 1. Adding a new data set for one of the database tables require more than one line of new data in the excel sheet, 2. the data matrices contain redundant information (the fieldTypes of table columns are all the same within a matrix). We, firstly, care for first detail. We can change this problem by rotating the data matrix. Sheet 2 of the Excel file contains the same data in rotated form. To use this data change the data definitions as follows:
+**3** - Two details of the current solution are disadvantageous for handling mass data: 1. Adding a new data set for one of the database tables require more than one line of new data in the excel sheet, 2. the data matrices contain redundant information (the fieldTypes of table columns are all the same within a matrix). We, firstly, care for first detail. We can change this problem by rotating the data matrix. Sheet 2 of the Excel file contains the same data matrices in rotated form. This data representation would allow to store one data set for the database table in one line of Excel data matrix if we could get rid of the redundant information of the fieldType. 
 ```
+InsertSQL.rename.AttributeMetaInfo.Occurrence.fieldValue.1=tableValue
+
+InsertSQL.ROTATION.MODE=Attribute Names In First Row
+
+InsertSQL.AllowMetaInfoDoubles=true 
 ```
 Because the attribute number and the metainfo number is equal, the line number ranges need no changes! If you start MOGLiCC now, you will get the !MetaInfo FOR 'tableValue' NOT FOUND! messages again, 
 
