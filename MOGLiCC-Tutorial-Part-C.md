@@ -94,7 +94,13 @@ Add to _./input/VelocityClassBasedFileMaker/SQLInsertScript/Main.tpl_:
 ```
 @TargetDir <applicationRootDir>/InsertSQLScripts/bundledScripts
 ```
-Delete the old result file _<applicationRootDir>/insert.sql_, restart MOGLiCC and see that the result files are generated as defined. Ideally, the name of the target directory should be defined once as metainfo of the model in the model file. Here it is hard coded and would have to be changed twice if required. Therefore add the model metainfo _metainfo resultDirectory <applicationRootDir>/InsertSQLScripts_ to the data model and replace _<applicationRootDir>/InsertSQLScripts_ in both template headers by _$model.getMetaInfoValueFor("resultDirectory")_. Finally, delete the existing InsertSQLScripts folder, restart MOGLiCC and check the result files. We have it!
+Delete the old result file _insert.sql_ in the applicationRootDir, restart MOGLiCC and see that the result files are generated as defined.
+
+Ok, but the name of the target directory should be defined once as metainfo of the model in the model file. Here it is hard coded and would have to be changed twice if required. Therefore add the metainfo 
+```
+metainfo resultDirectory <applicationRootDir>/InsertSQLScripts_ 
+```
+to the model in the model file and replace ```<applicationRootDir>/InsertSQLScripts``` in both template headers by _$model.getMetaInfoValueFor("resultDirectory")_. Finally, delete the existing InsertSQLScripts folder, restart MOGLiCC and check the result files. We have it!
 
 [Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
 
