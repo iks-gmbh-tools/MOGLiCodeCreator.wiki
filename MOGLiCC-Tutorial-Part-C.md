@@ -38,76 +38,48 @@ It is good practise to use filenames read from metainfos, however, since you hav
 
 Go back to the Main.tpl of the VelocityModelBasedLineInserter and view the template body. It contains an outer foreach loop for the file descriptors. Copy all the content within this loop (all lines between _#foreach_ and _#end_) and replace the existing template body of the Main.tpl of the FileMaker by this copy. Note, that the FileMaker is implemented to be ClassBased. It does not need the whole model, instead its templates can address the classDescriptors directly! Having started MOGLiCC you find that all FileMaker made output files contain the correct content and the first goal of the tutorial part (bundled generation of table specific sql scripts) is already attained.
 
-**4** - Bundling only a part of the model classes is a bit tricky. Firstly, we have to introduce for each database table a new model class. Secondly, in order to destinguish between the already existing insert model classes and the new bundle model classes, we have to introduce a model class type as a new metainfo. These modification drives the model file to look like that:
+**4** - In order to suppress a single class, the FileMaker offers the helpful artefact property _SkipGeneration_. To use this property, we add the following line to the template header of the FileMaker's main template:
 ```
-model InsertSQL
-  metainfo resultFileName insert.sql
+@SkipGeneration $classDescriptor.getMetaInfoValueFor("skip")
+```
+If we run MOGLiCC after this modifaction we get the error "MetaInfo unkown to the model: !MetaInfo FOR 'skip' NOT FOUND!". The SkipGeneration property expects _true_ or _false_. There are three ways around this problem:
+1. Adding the metainfo _skip_ to all classes (we don't do that - no metainfo should mean "use default").
+2. Adding the following artefact property:
+```
+@CheckMissingMetaInfos false
+```
+We don't do that, because we want to be warned if that happens.
+3. We modify the SkipGeneration expression like that:
+```
+@SkipGeneration $classDescriptor.doesHaveAnyMetaInfosWithName("skip")
+```
+There is a disadvantage of this solution which we will see soon. Running MOGLiCC gives the same result. Now we test the skip mechanism by adding 
+```
+metainfo skip true
+```
+to one of the two classes in our model file.
+**5** - Rerun MOGLiCC and you see that only one Bundled SQL file has been created. Ok, that's good. Now set the skip metainfo to false. Rerun MOGLiCC and see that this setting does not work. Instead we have to remove the skip metainfo or to commit it out. To make that clear, we write a comment in the model file:
+```
+metainfo skip true   # ATTENTION: setting skip to false won't work, instead remove this metainfo or comment it out
+```
 
-# bundle model classes 
-	class SQLBundle.1
-	  metainfo classType bundle
-	  metainfo tableName REMITTER
+**6** - What is still missing? - Well, we have to introduce the skip mechanism in the big sql file. For this purpose, we have to modify the _Main.tpl_ of the LineInserter. The body of this template file should look like that:
+```
+#set( $classDescriptorList = $model.getClassDescriptorList() )
+#foreach( $classDescriptor in $classDescriptorList )
+    #if( ! $classDescriptor.doesHaveAnyMetaInfosWithName("skip") )
 
-	class SQLBundle.2
-	  metainfo classType bundle
-	  metainfo tableName ORDER
-	  
-# insert model classes  
-	class InsertStatement.1
-	  metainfo classType insert
-	  metainfo tableName REMITTER
-	    attribute ID
-        ...
-    ...
-...
-```
-**5** - The templates (both the FileMaker and the LineInserter one) need consequent adaptation. The existing templates (Main.tpl) have been implemented to process only the insert model classes. Therefore, they should ignore the bundle model classes. For the FileMaker, this can easily be achieved by introducing a new property in the model header:
-```
-@SkipGeneration bundle == $classDescriptor.getMetaInfoValueFor("classType")
-```
-This will make the FileMaker supressing the creation of the result file, but only the creation - model and template are merged anyway! Therefore, a StringIndexOutOfBoundsException at the specific line and column is reported, after running MOGLiCC. To avoid that, we have to pimp the template code where the last comma is cut by the Velocity-if-instructions:
-```
-#set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
-#if( $numberOfChars > 0)
-	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
-#end
+        ...     all the lines here remain the same, but are enclosed by the new if clause
 
-#set( $numberOfChars = $commaSeparatedListOfTableValues.length() - 2 )
-#if( $numberOfChars > 0)
-	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues.substring(0, $numberOfChars) )
+    #end	
 #end
 ```
-This template pimping is necessary both in the template of the LineInserter and the FileMaker. Finally, the LineInserter must ignore the bundle classes. This is done by the following template code:
-```
-#set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
-#set( $classType = $classDescriptor.getMetaInfoValueFor("classType") )
-	
-#if( $classType.equals("insert") )
-	INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
-#end
-```
-Eventually, you can run MOGLiCC without error, all previous result files are correctly generated, but the bundled sql files are still missing.
 
-**6** - For creating the bundled sql files we need a new FileMaker input artefact. Create the file <applicationRootDir>/input/VelocityClassBasedFileMaker/BundledSQL/Main.tpl with the following content:
-```
-#set( $table = $classDescriptor.getMetaInfoValueFor("tableName") )
+**7** - Restart MOGLiCC and see that both the bundled SQL files and the big SQL file contain only the class (e.g. the database table) without the skip metainfo. To have all classes again included in the out put, we set in the model file
 
-@TargetFileName ${table}.sql
-@NameOfValidModel InsertSQL
-@CreateNew true
-@SkipGeneration insert == $classDescriptor.getMetaInfoValueFor("classType")
-
-prompt insert statements for table $table:
 ```
-This creates new output artefacts in <applicationRootDir>/output/VelocityClassBasedFileMaker/BundleSQL - for each database table (i.e. each bundle model class) a separate file.
-
-**7** What's left? Ah yes, the contents of the new output artefacts. Copy the complete body of the Main.tpl of the LineInserter and add it to the body of the BundleSQL/Main.tpl. Finally, add the following table check has to added to the final if-clause in the template:
+**#**metainfo skip true   # ATTENTION: setting skip to false won't work, instead remove this metainfo or comment it out
 ```
-#if( $classType.equals("insert") && $tableName.equals($table))
-	INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
-#end
-```
-The result file will now have the desired content. :-)
 
 **8** - In the very end, we want to have all output artefacts in one target directory. For that purpose we modify the template headers of the three input artefacts like that:
 
