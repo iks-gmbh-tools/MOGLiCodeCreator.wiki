@@ -4,7 +4,7 @@ Let's see how easily MOGLiCC can be set up:
 
 **1** - Download latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
 
-**2** - Execute the start script (this will make MOGLiCC to extract the embedded default data and to process these data).
+**2** - Execute the MOGLiCC start script (this will make MOGLiCC to extract the embedded default data and to process these data).
 
 **3** - Move to the subdirectory _./input/StandardModelProvider_, delete all files, and create a the new file _SQLModelfile.txt_ with following content:
 ```
