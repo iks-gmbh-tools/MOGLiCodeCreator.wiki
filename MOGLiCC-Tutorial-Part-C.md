@@ -75,28 +75,26 @@ metainfo skip true   # ATTENTION: setting skip to false won't work, instead remo
 #end
 ```
 
-**7** - Restart MOGLiCC and see that both the bundled SQL files and the big SQL file contain only the class (e.g. the database table) without the skip metainfo. To have all classes again included in the out put, we set in the model file
+**7** - Restart MOGLiCC and see that both the bundled SQL files and the big SQL file contain only the class (e.g. the database table) without the skip metainfo. To have all classes again included in the out put, we comment out the skip line in the model file:
 
 ```
-**#**metainfo skip true   # ATTENTION: setting skip to false won't work, instead remove this metainfo or comment it out
+# metainfo skip true   # ATTENTION: setting skip to false won't work, instead remove this metainfo or comment it out
+```
+Restart MOGLiC, and see that all output is generated again.
+
+**8** - In the very end, we want to have all output artefacts in one target directory. For that purpose we modify the template headers of the LineInserters's and FileMaker's input artefact like that:
+
+Modify in _./input/VelocityModelBasedLineInserter/SingleInsertSQLScripts/Main.tpl_:
+```
+@TargetDir <applicationRootDir>/InsertSQLScripts
 ```
 
-**8** - In the very end, we want to have all output artefacts in one target directory. For that purpose we modify the template headers of the three input artefacts like that:
-
-Modify in VelocityModelBasedLineInserter/InsertSQL/Main.tpl:
+Add to _./input/VelocityClassBasedFileMaker/SQLInsertScript/Main.tpl_:
 ```
-@TargetDir <applicationRootDir>/InsertSQL
+@TargetDir <applicationRootDir>/InsertSQLScripts/bundledScripts
 ```
-Add to VelocityClassBasedFileMaker/InsertSQL/Main.tpl:
-```
-@TargetDir <applicationRootDir>/InsertSQL/singleStatements
-```
-Add to VelocityClassBasedFileMaker/BundleSQL/Main.tpl:
-```
-@TargetDir <applicationRootDir>/InsertSQL/bundledStatements
-```
-Ideally, the name of the target directory should be defined once as metainfo of the model in the model file. Here it is hard coded and would have to be changed thrice if required. Anyway, rerun MOGLiCC and have a look into the new target directory. We have it!
-
-[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
+Delete the old result file _<applicationRootDir>/insert.sql_, restart MOGLiCC and see that the result files are generated as defined. Ideally, the name of the target directory should be defined once as metainfo of the model in the model file. Here it is hard coded and would have to be changed twice if required. Therefore add the model metainfo _metainfo resultDirectory <applicationRootDir>/InsertSQLScripts_ to the data model and replace _<applicationRootDir>/InsertSQLScripts_ in both template headers by _$model.getMetaInfoValueFor("resultDirectory")_. Finally, delete the existing InsertSQLScripts folder, restart MOGLiCC and check the result files. We have it!
 
 [Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
+
+[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
