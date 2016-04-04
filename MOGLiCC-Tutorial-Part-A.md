@@ -13,8 +13,6 @@ model InsertSQL
 **4** - Execute the start script and open ./report/generation.report to see that for all three generators the same message is reported: "No model matching input artefact found. Nothing to do."
 
 **5** - Move to the subdirectories ./input/VelocityClassBasedFileMaker, ./input/VelocityModelBasedLineInserter and ./input/VelocityModelBasedTreeBuilder and delete all subdirectories. Finally, create the directory ./input/VelocityModelBasedLineInserter/InsertSQL (this represents the input artefact for the VelocityModelBasedLineInserter) and there create the file Main.tpl with following content:
-
- with following content:
 ```
 @TargetDir <applicationRootDir>
 @TargetFileName insert.sql
