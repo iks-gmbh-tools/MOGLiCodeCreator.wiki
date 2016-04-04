@@ -70,7 +70,7 @@ model SQLInsertData
             metainfo tableValue2 2345
             metainfo tableValue3 123
 ```
-**6** - Of course, we have to refactor our template file correspondingly. Unfortunately, the template code grows into something ugly:
+**6** - Of course, we have to refactor our template file correspondingly. Unfortunately, the template code grows into something ugly. Here is the whole template body:
 ```
 #set( $classDescriptorList = $model.getClassDescriptorList() )
 #foreach( $classDescriptor in $classDescriptorList )
