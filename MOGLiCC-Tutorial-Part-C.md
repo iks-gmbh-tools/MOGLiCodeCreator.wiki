@@ -2,7 +2,7 @@
 
 Let's assume that the requirements exist, that 1. not only one big sql statement is needed but that 2. each insert statements must be available in a separate file and, moreover, that 3. for each database table an insert.sql is required bundling all insert statements of the respective table. To realize these two new features, one could use the ModelBasedLineInserter, but for each model class a separate input artefact would be necessary. This solution is very inefficient. Therefore, we will apply the ClassBasedFileMaker which is much smarter in this case!
 
-**1** - The very first thing to do now is to create a new template file for the ClassBasedFileMaker. For this purpose create the file <applicationRootDir>/input/VelocityClassBasedFileMaker/InsertSQL/Main.tpl with the following content:
+**1** - The very first thing to do now is to create a new template file for the ClassBasedFileMaker. For this purpose create the file _./input/VelocityClassBasedFileMaker/SingleInsertSQLScripts/Main.tpl_ with the following content:
 ```
 @TargetFileName $classDescriptor.name.sql
 @NameOfValidModel InsertSQL
@@ -11,7 +11,7 @@ Let's assume that the requirements exist, that 1. not only one big sql statement
 #set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
 INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
 ```
-The content of the InsertSQL folder represents the input artefact for the VelocityClassBasedFileMaker.
+The content of the SingleInsertSQLScripts folder represents the input artefact for the VelocityClassBasedFileMaker. Delete all other folders in files in _./input/VelocityClassBasedFileMaker_ - we don't need this stuff in this tutorial.
 
 **2** - After executing MOGLiCC, several observations are worth making. Firstly, the generation report tells us that the FileMaker plugin has been active. Unfortunately, the file name is faulty. Secondly, since no property @targetDir is provided in the template header, the generation result is only present in the plugin's output directory <applicationRootDir>/input/VelocityClassBasedFileMaker/InsertSQL. Thirdly, the content of the generated file contains only one line and the used Velocity variables could obviously not be replaced.
 What we do now is, that we correct the value of the @TargetFileName property. Velocity allows two syntax alternatives for using a variable:
