@@ -92,7 +92,7 @@ Restart MOGLiCC. This solves the problem and the attribute names are used in the
 
 **6** - Well, now we can focus on the content of the database tables. We introduce the table values in the model file like this:
 ```
-model InsertSQL
+model SQLInsertData
 
     class REMITTER
         attribute ID
@@ -110,7 +110,7 @@ model InsertSQL
 ```
 @TargetDir <applicationRootDir>
 @TargetFileName insert.sql        # hard coded file name reduces flexibility!
-@NameOfValidModel InsertSQL
+@NameOfValidModel SQLInsertData
 @CreateNew true
 
 #set( $classDescriptorList = $model.getClassDescriptorList() )
@@ -149,7 +149,7 @@ Restart MOGLiCC and we face another problem.
 
 **8** - Well, the metainfo values are now used in the sql statement, however, the metainfo element "tableValue" used in the modelfile was not found in the model data. Let's have a look there and see why. Oh man, we have used another term in the model file: "sqlValue". Let's adapt the model file:
 ```
-model InsertSQL
+model SQLInsertData
 	class REMITTER
 	    attribute ID
 		  metainfo tableValue 123
