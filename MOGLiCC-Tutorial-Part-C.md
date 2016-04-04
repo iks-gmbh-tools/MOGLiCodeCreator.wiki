@@ -13,7 +13,7 @@ INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparated
 ```
 The content of the BundledInsertSQLScripts folder represents the input artefact for the VelocityClassBasedFileMaker. Delete all other folders in files in _./input/VelocityClassBasedFileMaker_ - we don't need this stuff in this tutorial.
 
-**2** - After executing MOGLiCC, several observations are worth making. Firstly, the generation report tells us that the FileMaker plugin has been active. Unfortunately, the file name is faulty. Secondly, since no property @targetDir is provided in the template header, the generation result is only present in the plugin's output directory <applicationRootDir>/input/VelocityClassBasedFileMaker/InsertSQL. Thirdly, the content of the generated file contains only one line and the used Velocity variables could obviously not be replaced.
+**2** - After executing MOGLiCC, several observations are worth making. Firstly, the generation report tells us that the FileMaker plugin has been active. Unfortunately, the file name is faulty. Secondly, since no property @targetDir is provided in the template header, the generation result is only present in the plugin's output directory _./input/VelocityClassBasedFileMaker/BundledInsertSQLScripts_. Thirdly, the content of the generated file contains only one line and the used Velocity variables could obviously not be replaced.
 What we do now is, that we correct the value of the @TargetFileName property. Velocity allows two syntax alternatives for using a variable:
 ```
 # this alternative is more readable, 
@@ -29,7 +29,7 @@ To get along in our situation we apply the second alternative:
 @TargetFileName ${classDescriptor.name}.sql
 ```
 
-**3** - After rerunning MOGLiCC, for each class in the model file a sql file has been generated:
+**3** - After rerunning MOGLiCC, for each class in the model file a sql file has been generated in _./input/VelocityClassBasedFileMaker/BundledInsertSQLScripts_:
 ```
 ORDER.sql
 REMITTER.sql
