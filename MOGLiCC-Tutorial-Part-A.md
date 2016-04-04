@@ -23,7 +23,7 @@ model SQLInsertData
     INSERT INTO $classDescriptor.name (id,name) VALUES ('id1','Peter Pepper');
 #end
 ```
-The first three lines represent the template header with meta information. The second four lines represent the template body. The three lines starting with the number sign are Velocity instructions, that iterate over all classes of the model.
+The first three lines represent the template header with meta information. The second four lines represent the template body. The three lines starting with the number sign are Velocity instructions to iterate over all classes of the model.
 
 **6** - Execute the start script and you will find the file insert.sql next to the start script. The sql file contains:
 ```
