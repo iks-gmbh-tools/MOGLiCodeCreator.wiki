@@ -29,7 +29,13 @@ The first three lines represent the template header with meta information. The s
 ```
 INSERT INTO REMITTER (id,name) VALUES ('id1','Peter Pepper');
 ```
-**7** - Now add a second class ORDER to your model file and restart MOGLiCC. This appears to create the same result. But why? - Wait, what's wrong? - Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in 'applicationRootDir'". Ah ok, we have to allow MOGLiCC to overwrite the result file.
+**7** - Now add the second class ORDER to your model file _SQLModelfile.txt_:
+```
+model SQLInsertData
+   class REMITTER
+   class ORDER
+```
+Restart MOGLiCC. This appears to create the same result. But why? - Wait, what's wrong? - Well, have a look into the generation report (see step 4) and see: "insert.sql did already exist and was NOT overwritten in 'applicationRootDir'". Ah ok, we have to allow MOGLiCC to overwrite the result file.
 
 **8** - Add the following line to your template header:
 ```
