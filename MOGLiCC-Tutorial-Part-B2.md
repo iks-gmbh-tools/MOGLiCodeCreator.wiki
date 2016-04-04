@@ -9,7 +9,7 @@ attribute NAME
 ```
 For the other attributes set the fieldType 'number'.
 
-**2** - Now, we use this information in the template file:
+**2** - Correspondingly, we adapt the template file to use this information. the body of your _Main.tpl_ contains two foreach loops. An outer one for the class descriptors and an inner our for the attribute descriptors. Replace the inner one by the following lines:
 ```
 #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
