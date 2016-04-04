@@ -143,7 +143,8 @@ model InsertSQL
 
 #end
 ```
-Here you can see, that you can use Velocity comments to increase the understandibility of your template code. These Velocity comments are removed by the Velocity engine (called in VelocityEngineProvider of MOGLiCC) and will not enter the MOGLiCC output. Within the body, this works only if the whole line represents the comment (as shown above).
+Here you can see, that you can use Velocity comments to increase the understandibility of your template code. These Velocity comments are removed by the Velocity engine (called in VelocityEngineProvider of MOGLiCC) and will not enter the MOGLiCC output. Within the body, this works only if the whole line represents the comment (as shown in line above the insert statement).
+
 Restart MOGLiCC and we face another problem.
 
 **8** - Well, the metainfo values are now used in the sql statement, however, the metainfo element "tableValue" used in the modelfile was not found in the model data. Let's have a look there and see why. Oh man, we have used another term in the model file: "sqlValue". Let's adapt the model file:
