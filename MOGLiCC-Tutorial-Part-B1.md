@@ -1,6 +1,6 @@
 ### B1) Using attributes and metaInfos: Adding SQL table data
 
-The goal of this tutorial part is to replace the hard coded column names and the values within the insert commands by model data. A first guess to do so could be to use metainfo elements in the following way:
+The goal of this tutorial part is to replace the column names and values of the database tables in the sql statements (which are hard coded in the template file) by data read dynamically read from the model file. A first guess to do so could be to use metainfo elements in the following way:
 ```
 class REMITTER
     metainfo ID 123
@@ -137,6 +137,6 @@ model InsertSQL
 ```
 Restart MOGLiCC and view the result file. Done! Goal attained. :-)
 
-[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
-
 [Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-B2)
+
+[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
