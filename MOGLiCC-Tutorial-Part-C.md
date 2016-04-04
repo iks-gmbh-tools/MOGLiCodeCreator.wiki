@@ -98,7 +98,7 @@ Delete the old result file _insert.sql_ in the applicationRootDir, restart MOGLi
 
 Ok, but the name of the target directory should be defined once as metainfo of the model in the model file. Here it is hard coded and would have to be changed twice if required. Therefore add the metainfo 
 ```
-metainfo resultDirectory <applicationRootDir>/InsertSQLScripts_ 
+metainfo resultDirectory <applicationRootDir>/InsertSQLScripts 
 ```
 to the model in the model file and replace ```<applicationRootDir>/InsertSQLScripts``` in both template headers by _$model.getMetaInfoValueFor("resultDirectory")_. Finally, delete the existing InsertSQLScripts folder, restart MOGLiCC and check the result files. We have it!
 
