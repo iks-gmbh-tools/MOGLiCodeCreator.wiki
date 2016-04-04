@@ -4,15 +4,15 @@
 
 **2** - Execute the start script (this will make MOGLiCC to extract the embedded default data and to process these data).
 
-**3** - Move to the subdirectory ./input/StandardModelProvider, delete all files, and create a the new file SQLModelfile.txt with following content:
+**3** - Move to the subdirectory _./input/StandardModelProvider_, delete all files, and create a the new file _SQLModelfile.txt_ with following content:
 ```
 model SQLInsertData
    class REMITTER
 ```
 
-**4** - Execute the start script and open ./report/generation.report to see that for all three generators the same message is reported: "No model matching input artefact found. Nothing to do."
+**4** - Execute the start script and open _./report/generation.report_ to see that for all three generators the same message is reported: "No model matching input artefact found. Nothing to do."
 
-**5** - Move to the subdirectories ./input/VelocityClassBasedFileMaker, ./input/VelocityModelBasedLineInserter and ./input/VelocityModelBasedTreeBuilder and delete all subdirectories. Finally, create the directory ./input/VelocityModelBasedLineInserter/SQLInsertScript (this represents the input artefact for the VelocityModelBasedLineInserter) and there create the file Main.tpl with following content:
+**5** - Move to the subdirectory _./input/VelocityModelBasedLineInserter_ and delete all subdirectories. Finally, create the new directory _./input/VelocityModelBasedLineInserter/SQLInsertScript_ (this represents a new input artefact for the VelocityModelBasedLineInserter) and there create the file _Main.tpl_ with following content:
 ```
 @TargetDir <applicationRootDir>
 @TargetFileName insert.sql
