@@ -6,17 +6,17 @@
 
 **3** - Move to the subdirectory ./input/StandardModelProvider, delete all files, and create a the new file SQLModelfile.txt with following content:
 ```
-model InsertSQL
+model SQLInsertData
    class REMITTER
 ```
 
 **4** - Execute the start script and open ./report/generation.report to see that for all three generators the same message is reported: "No model matching input artefact found. Nothing to do."
 
-**5** - Move to the subdirectories ./input/VelocityClassBasedFileMaker, ./input/VelocityModelBasedLineInserter and ./input/VelocityModelBasedTreeBuilder and delete all subdirectories. Finally, create the directory ./input/VelocityModelBasedLineInserter/InsertSQL (this represents the input artefact for the VelocityModelBasedLineInserter) and there create the file Main.tpl with following content:
+**5** - Move to the subdirectories ./input/VelocityClassBasedFileMaker, ./input/VelocityModelBasedLineInserter and ./input/VelocityModelBasedTreeBuilder and delete all subdirectories. Finally, create the directory ./input/VelocityModelBasedLineInserter/SQLInsertScript (this represents the input artefact for the VelocityModelBasedLineInserter) and there create the file Main.tpl with following content:
 ```
 @TargetDir <applicationRootDir>
 @TargetFileName insert.sql
-@NameOfValidModel InsertSQL
+@NameOfValidModel SQLInsertData
 
 #set( $classDescriptorList = $model.getClassDescriptorList() )
 #foreach( $classDescriptor in $classDescriptorList )
