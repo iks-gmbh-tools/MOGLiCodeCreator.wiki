@@ -42,8 +42,8 @@ Go back to the Main.tpl of the VelocityModelBasedLineInserter and view the templ
 ```
 @SkipGeneration $classDescriptor.getMetaInfoValueFor("skip")
 ```
-If we run MOGLiCC after this modifaction we get the error "MetaInfo unkown to the model: !MetaInfo FOR 'skip' NOT FOUND!". The SkipGeneration property expects _true_ or _false_. There are three ways around this problem:
-1. Adding the metainfo _skip_ to all classes (we don't do that - no metainfo should mean "use default").
+If we run MOGLiCC after this modifaction we get the error "MetaInfo unkown to the model: !MetaInfo FOR 'skip' NOT FOUND!". This means that a MOGLiCC validation fails. A metainfo is used in a template file, but not defined in the data model. There are three ways around this problem:
+1. Adding the metainfo _skip_ to all classes (we don't do that because defining no metainfo should mean "use default").
 2. Adding the following artefact property:
 ```
 @CheckMissingMetaInfos false
@@ -53,11 +53,12 @@ We don't do that, because we want to be warned if that happens.
 ```
 @SkipGeneration $classDescriptor.doesHaveAnyMetaInfosWithName("skip")
 ```
-There is a disadvantage of this solution which we will see soon. Running MOGLiCC gives the same result. Now we test the skip mechanism by adding 
+There is a disadvantage of this solution which we will see soon. Running MOGLiCC shows that all classes has been generated. Now we test the skip mechanism by adding 
 ```
 metainfo skip true
 ```
 to one of the two classes in our model file.
+
 **5** - Rerun MOGLiCC and you see that only one Bundled SQL file has been created. Ok, that's good. Now set the skip metainfo to false. Rerun MOGLiCC and see that this setting does not work. Instead we have to remove the skip metainfo or to commit it out. To make that clear, we write a comment in the model file:
 ```
 metainfo skip true   # ATTENTION: setting skip to false won't work, instead remove this metainfo or comment it out
@@ -75,7 +76,7 @@ metainfo skip true   # ATTENTION: setting skip to false won't work, instead remo
 #end
 ```
 
-**7** - Restart MOGLiCC and see that both the bundled SQL files and the big SQL file contain only the class (e.g. the database table) without the skip metainfo. To have all classes again included in the out put, we comment out the skip line in the model file:
+**7** - Restart MOGLiCC and see that both the bundled SQL files and the big SQL file contain only the class (e.g. the database table) without the skip metainfo. To have all classes again included in the output, we comment out the skip line in the model file:
 
 ```
 # metainfo skip true   # ATTENTION: setting skip to false won't work, instead remove this metainfo or comment it out
