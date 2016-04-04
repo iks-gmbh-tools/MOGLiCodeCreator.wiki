@@ -40,80 +40,109 @@ The else-branch with its detailed information output is important to get immedia
 
 **3** - Restart MOGLiCC and the file 'insert.sql' will show you the desired result: "...VALUES (123, **'**Peter Pepper**'**)...
 
-**4** - To get a second insert statement for the REMITTER table we need to add a second REMITTER class to the model. Add one, start MOGLiCC and see the error.report file telling you: "Identical class name". This means, that the meta model of the StandardModelProvider does not allow identical class names in the same model file. Ok, we have to refactore the model a little bit.
+**4** - Ok, fine, but how can we add a second insert statement for the REMITTER table? Any idea? One approach could be to have for each statement a new class. Ok, try it and add a new REMITTER class to the model, start MOGLiCC and see the error.report file telling you: "Identical class name". This means, that the meta model of the StandardModelProvider does not allow identical class names in the same model file. Well, we could rename the classes e.g. _InsertStatement_1_Remitter_ and parse the table name from that class name, but this would lead to redundant information.
 
-**5** - We could extent the class names by a prefix, e.g. `class InsertStatement.1.Remitter` and parse the table name from that class name in the template file. A nicer solution is to move the table name from the attribute name to a metainfo element of the class:
+**5** - What we do is to modify our data model that way:
 ```
-class InsertStatment.1
-  metainfo tableName REMITTER
-    attribute ID
-      metainfo tableValue 123
-      metainfo fieldType number
-```
-Adapt all class elements to this scheme. This will cause the class name to contain no sql information, but this doesn't play any role.
+model SQLInsertData
 
-**6** - Again, we have to adapt our template to the modification in the model file. For this purpose you have to replace the INSERT line of main.tpl file by the following two lines:
-```
-#set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
-INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
-```
-**7** - With this scheme implemented, add as many classes as you want to your model file. For instance:
-```
-model InsertSQL
+    class REMITTER
+        attribute ID
+            metainfo fieldType number
+            metainfo tableValue1 123
+            metainfo tableValue2 2345
+			
+        attribute NAME
+            metainfo fieldType alphanumeric
+            metainfo tableValue1 "Peter Pepper"
+            metainfo tableValue2 "Sally Salt"
 
-	class InsertStatment.1
-	  metainfo tableName REMITTER
-	    attribute ID
-		  metainfo tableValue 123
-		  metainfo fieldType number
-	    attribute NAME
-		  metainfo tableValue "Peter Pepper"
-		  metainfo fieldType alphanumeric
-	class InsertStatment.2
-	  metainfo tableName REMITTER
-	    attribute ID
-		  metainfo tableValue 2345
-		  metainfo fieldType number
-	    attribute NAME
-		  metainfo tableValue "Peggy Peeper"
-		  metainfo fieldType alphanumeric
-		  
-	class InsertStatment.3
-	  metainfo tableName ORDER
-	    attribute ORDERNUMBER
-		  metainfo tableValue 55443322
-		  metainfo fieldType number
-	    attribute REMITTERID
-		  metainfo tableValue 123
-		  metainfo fieldType number
-	class InsertStatment.4
-	  metainfo tableName ORDER
-	    attribute ORDERNUMBER
-		  metainfo tableValue 99118822
-		  metainfo fieldType number
-	    attribute REMITTERID
-		  metainfo tableValue 2345
-		  metainfo fieldType number
-	class InsertStatment.5
-	  metainfo tableName ORDER
-	    attribute ORDERNUMBER
-		  metainfo tableValue 66336633
-		  metainfo fieldType number
-	    attribute REMITTERID
-		  metainfo tableValue 2345
-		  metainfo fieldType number
+    class ORDER
+        attribute ORDERNUMBER
+            metainfo fieldType number
+            metainfo tableValue1 667788
+            metainfo tableValue2 991166
+            metainfo tableValue3 229911
+			
+        attribute REMITTERID
+            metainfo fieldType number
+            metainfo tableValue1 123
+            metainfo tableValue2 2345
+            metainfo tableValue3 123
 ```
-This reveals the following generation result:
+**6** - Of course, we have to refactor our template file correspondingly. Unfortunately, the template code grows into something ugly:
+```
+#set( $classDescriptorList = $model.getClassDescriptorList() )
+#foreach( $classDescriptor in $classDescriptorList )
+
+        #set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+        #set( $commaSeparatedListOfAttributes = "" )
+		#set( $arrayOfCommaSeparatedListOfTableValues = [])
+	
+		#foreach ($attributeDescriptor in $attributeDescriptorList)
+			
+			#set( $columnName = $attributeDescriptor.name)	
+			#set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
+			#set( $metaInfoList = $attributeDescriptor.getMetaInfosWithNameStartingWith("tableValue") )
+            #set( $indexOfInsertStatements = -1 )
+
+			# loop for each insert Statement to build for this class
+			#foreach ($metaInfo in $metaInfoList)
+
+				#set( $tableValue = $metaInfo.value )
+				
+				#if( $fieldType.equals("alphanumeric") )
+					#set( $tableValue = "'" + $tableValue + "'" )
+				#elseif( $fieldType.equals("number") )
+					# do nothing
+				#else
+					Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
+				#end
+			
+				# the following velocity instructions find the insertStatement to which the current tableValue belongs
+				#set( $indexOfInsertStatements = $indexOfInsertStatements + 1 )
+				#if ( $arrayOfCommaSeparatedListOfTableValues.size() <= $indexOfInsertStatements)
+				    # a new element for an additional insert statement has to be added to the array 
+					#set( $forgetThisValue = $arrayOfCommaSeparatedListOfTableValues.add("") )
+				#end
+                #set( $commaSeparatedListOfTableValues = $arrayOfCommaSeparatedListOfTableValues.get($indexOfInsertStatements) )
+				
+				# the following velocity instructions add the tableValue to the insertStatement where it belongs to
+				#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+				#set( $forgetThisValue = $arrayOfCommaSeparatedListOfTableValues.set($indexOfInsertStatements, $commaSeparatedListOfTableValues) )
+			
+			#end
+				
+			#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
+				
+		#end
+
+        # Cut the last comma from the lists
+        #set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
+        #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
+	
+	    # loop that generates for each insert statement one output line
+		#foreach ($element in $arrayOfCommaSeparatedListOfTableValues)
+			#set( $numberOfChars = $element.length() - 2 )
+			#set( $element = $element.substring(0, $numberOfChars) )
+			INSERT INTO $classDescriptor.name ($commaSeparatedListOfAttributes) VALUES ($element);  
+		#end
+#end
+```
+Let's see what happens in the code: The number of insert statements is defined by the number of metainfo elements in the data model whose name start with _tableValue_'. We address this list with the method _getMetaInfosWithNameStartingWith_.  We added a new inner loop which iterates on these insert statements. For each insert statement a variable commaSeparatedListOfTableValues exists that is stored in an array variable. The output is generated by iteraring on this array. Puh, Velocity code of this complexity is really hard to read. We will see in later parts, how we can increase the readability of template code.
+
+**7** - Now let's start MOGLiCC and see the result looks like that:
 ```
 INSERT INTO REMITTER (ID, NAME) VALUES (123, 'Peter Pepper');
-INSERT INTO REMITTER (ID, NAME) VALUES (2345, 'Peggy Peeper');
-INSERT INTO ORDER (ORDERNUMBER, REMITTERID) VALUES (55443322, 123);
-INSERT INTO ORDER (ORDERNUMBER, REMITTERID) VALUES (99118822, 2345);
-INSERT INTO ORDER (ORDERNUMBER, REMITTERID) VALUES (66336633, 2345);
+INSERT INTO REMITTER (ID, NAME) VALUES (2345, 'Sally Salt');
+INSERT INTO ORDER (ORDERNUMBER, REMITTERID) VALUES (667788, 123);
+INSERT INTO ORDER (ORDERNUMBER, REMITTERID) VALUES (991166, 2345);
+INSERT INTO ORDER (ORDERNUMBER, REMITTERID) VALUES (229911, 123);
 ```
+
 **8** - When changing the name of the result file, we have now to modify the template file. Later on we will have more than one main template files. Therefore it is generally a good idea to hold this information in the model file. We could take the model name to build the name of the result file. Doing so, however, will cause a problem because the template property _@NameOfValidModel_ must be adapted for each change of the result file name. To avoid this problem we better use a specific model metainfo element for naming the result file:
 ```
-model InsertSQL
+model SQLInsertData
   metainfo resultFileName 
 ```
 Additionally, the adapt the template header:
@@ -122,11 +151,13 @@ Additionally, the adapt the template header:
 
 @TargetDir <applicationRootDir>
 @TargetFileName $resultFileName
-@NameOfValidModel InsertSQL
+@NameOfValidModel SQLInsertData
 @CreateNew true
 ```
-This example shows, that the model can be addresses not only from the template body but also from the template header. Fine, but there occurs an error: "Error parsing model file 'SQLModelFile.txt': Problem in line 2: Missing value ". Ah, ok, we forgot the value of the new metainfo. Add a space to the end of line 2 followed by 'insert.sql' and its done. Ok, this was it for this tutorial part!
+This example shows, that you can declare velocity variables not only in the body but also in the header of template file. Furthermore, metainfo elements can also be used on model level.
 
-[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
+Fine, but there occurs an error: "Error parsing model file 'SQLModelFile.txt': Problem in line 2: Missing value ". Ah, ok, we forgot the value of the new metainfo. Add a space to the end of line 2 above, followed by 'insert.sql' and its done. Ok, this was it for this tutorial part!
 
 [Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-C)
+
+[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
