@@ -1,6 +1,6 @@
 ### A) Setting up a new model and template: Generating the first lines of SQL commands
 
-Let's see how MOGLiCC is set up:
+Let's see how easily MOGLiCC can be set up:
 
 **1** - Download latest [release](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds) and unzip it.
 
