@@ -16,10 +16,12 @@ The content of the SingleInsertSQLScripts folder represents the input artefact f
 **2** - After executing MOGLiCC, several observations are worth making. Firstly, the generation report tells us that the FileMaker plugin has been active. Unfortunately, the file name is faulty. Secondly, since no property @targetDir is provided in the template header, the generation result is only present in the plugin's output directory <applicationRootDir>/input/VelocityClassBasedFileMaker/InsertSQL. Thirdly, the content of the generated file contains only one line and the used Velocity variables could obviously not be replaced.
 What we do now is, that we correct the value of the @TargetFileName property. Velocity allows two syntax alternatives for using a variable:
 ```
-# this alternative is more readable, but requires a space or linebreak behind it
+# this alternative is more readable, 
+# but requires a space or linebreak before and behind it
 $firstSyntaxForCallingAVelocityVariable    
 
-# this alternative is less readable, but appropriate to embed its use into a sequence of chars
+# this alternative is less readable, 
+# but appropriate to embed its use into a sequence of chars
 ${secondSyntaxForCallingAVelocityVariable}
 ```
 To get along in our situation we apply the second alternative:
@@ -29,11 +31,8 @@ To get along in our situation we apply the second alternative:
 
 **3** - After rerunning MOGLiCC, for each class in the model file a sql file has been generated:
 ```
-InsertStatment.1.sql
-InsertStatment.2.sql
-InsertStatment.3.sql
-InsertStatment.4.sql
-InsertStatment.5.sql
+ORDER.sql
+REMITTER.sql
 ```
 It is good practise to use filenames read from metainfos, however, since you have learned to do so in a previous tutorial part, we skip that here. For the ongoing tutorial you should skip that too, in order to avoid deviations from later tutorial parts. Instead, we care now and here about the file contents.
 
