@@ -67,14 +67,58 @@ Save, restart, view and see that the generated result is basically ok. Now, we h
 ```
 This way, the date value read from the Excel file is validated and transformed by an external date utility. Please note, that only static methods like _validateAndFormatDateStringToSQL_ can be executed from a class loaded from a dropin jar file! Save, restart, view and see that the generation result contains invalid validation result for one date value: Invalid date or date format '15.13.2014', expected was 'dd.MM.yyyy'. The month value is invalid. After correcting the date the generation result looks good. 
 
-**5** Two improvements are still necessary for handling mass data. First, for each date value to validate and format a new utility instance is created. To save resources and to use only one instance it looks good on the first glance to create the instance in the two main templates. Alternatively, we create the instance in _createClassSpecificInsertStatements.tpl_. That way we code the instance once, but at runtime for each class an instance is created. We take the second solution an move the lines
+**5** Two improvements are still necessary for handling mass data. First, for each date value to validate and format a new utility instance is created. To save resources and to use only one instance it looks good on the first glance to create the instance in the two main templates. Alternatively, you could create the instance in _createClassSpecificInsertStatements.tpl_. That way we code the instance once, but at runtime for each class an instance is created. We take the second solution an move the lines
 ```
         #set( $stringInstance = "" )
         #set( $dateUtil = $stringInstance.getClass().forName("com.iksgmbh.utils.DateUtil").getConstructor().newInstance() )
-```		
+```
 to _createClassSpecificInsertStatements.tpl_. Save, restart, view and see that the generated result is fine.
 
 **6** - The second improvement is an error report which is created in case one or more the date validations have failed. Important for this mechanism is, that the validation error does not terminate the data processing. The full generation must take place and in the end all validation error must be available in the error report. How to make that?
+At first, we modify the validation call in _fillArraysOfCommaSeparatedLists.tpl_:
+```
+    #elseif( $columnType.equals("date") )
+		#set( $tableValue = $dateUtil.validateAndFormatDateStringToSQL($tableValue, "dd.MM.yyyy") )
+		#if( $tableValue.startsWith("Invalid date or date format") )
+			#set( $forgetThisValue = $arrayOfDateValidationFailures.add($tableValue) )     # tricky: declaring the Velocity variable forgetThisValue avoids an unwanted output !
+		#end
+```
+Here, the variable _arrayOfDateValidationFailures_ is used. We declare this variable in body of _.input\VelocityModelBasedLineInserter\SQLInsertScript\Main.tpl_:
+```
+#set( $classDescriptorList = $model.getClassDescriptorList() )
+#set( $isFirstClass = true )
+#set( $classCounter = 0 )
+#set( $statementCounter = 0 )
+#set( $arrayOfDateValidationFailures = [])
 
+#foreach( $classDescriptor in $classDescriptorList )
+    ...
+#end
+
+'
+'
+PRINT Done with $statementCounter statements for $classCounter data tables.
+
+
+#if($arrayOfDateValidationFailures.size() > 0)
+
+    #set( $newLine="
+")
+
+    #set( $errorMessage = "Processing the model date revealed the following date validation failures:" + $newLine )	
+
+    #foreach ($dateValidationFailure in $arrayOfDateValidationFailures)
+	
+        #set( $errorMessage = $errorMessage + $dateValidationFailure + $newLine)	 
+	
+    #end
+
+    $TemplateJavaUtility.throwMOGLiCCException($errorMessage)
+
+#end
+```
+In the end of the main template the occurrence of date validation failures is checked. Save, restart, view and see that the expected error report has been created. Introduce another invalid date into the Excel data and verify that the list of validation errors appears in the error report.
+
+Well, we have it. We are now able to easily pump a big amount of data maintained in the Excel file into a database by using MOGLiCC to transform the data read from Excel into SQL scripts. Hopefully, you learned to apply MOGLiCC, to copy with problems when working with MOGLiCC and considering MOGLiCC as valueable tool in your every day work. Good luck!
 
 [<- Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
