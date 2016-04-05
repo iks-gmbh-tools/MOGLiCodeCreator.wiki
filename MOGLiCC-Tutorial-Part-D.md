@@ -65,7 +65,7 @@ Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check t
 ```
 Please note, that although the two template are located in the same folder, the parent folder must be provided when the subsubtemplate is referenced! It starts to get boring, but delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
-Ok, both subtemplate looks passably now. However, subsubtemplate _createClassSpecificInsertStatements.tpl_ is supposed to grow with each new fieldType used in the model data. Hence, we will simplify the template code a bit more. We create the new subsubsubtemplate _input/_commonSubTemplates/addTableValueToInsertStatement.tpl_ with the following content:
+**5** - Ok, both subtemplate looks passably now. However, subsubtemplate _createClassSpecificInsertStatements.tpl_ is supposed to grow with each new fieldType used in the model data. Hence, we will simplify the template code a bit more. We create the new subsubsubtemplate _input/_commonSubTemplates/addTableValueToInsertStatement.tpl_ with the following content:
 ```
 # the following velocity instructions find the insertStatement to which the current tableValue belongs
 #set( $indexOfInsertStatements = $indexOfInsertStatements + 1 )
@@ -100,7 +100,7 @@ To apply this new subsubsubtemplate, we modify our subsubtemplate to
 ```
 Check that this refactoring work. You know what do: delete, restart, read...
 
-**5** - Ok, now let's focus on the readability of the generated SQL files. If the number of attributes (i.g. number of columns in the database table) increases, the insert statements will become hard to read. To avoid this, we firstly create the new subtemplate _./input/commonSubTemplates/addSpacesToMeetStringLength.tpl_ with the following content:
+**6** - Ok, now let's focus on the readability of the generated SQL files. If the number of attributes (i.g. number of columns in the database table) increases, the insert statements will become hard to read. To avoid this, we firstly create the new subtemplate _./input/commonSubTemplates/addSpacesToMeetStringLength.tpl_ with the following content:
 ```
 # This template takes the two String values 'string1' and 'string2'
 # and adds spaces to the shorter one so that both become equal in length
@@ -157,40 +157,107 @@ Furthermore, we create the new subtemplate _./input/commonSubTemplates/createIns
 INSERT INTO $tableName ($commaSeparatedListOfAttributes) 
             $valuesText ($commaSeparatedListOfTableValues);
 ```
-Finally, we change in the output generating line to
+Finally, we change in the output generating line in the subtemplate _createClassSpecificInsertStatements.tpl_ to
 ```
 #parse("_commonSubTemplates/createInsertStatement.tpl")
 ```
-Restart MOGLiCC and considering the generation result: we observe that all leading spaces in the insert line of the template has been removed. This is a feature (like it or not) of Velocity. To allow white space formatting, MOGLiCC comes with the white space marker '. This marker makes Velocity to preserve the trailing spaces, but without entering the generation result itself. Thus, you can use it to move the visible start of a line to the right. We do so by modifing the two template lines of the insert statements to 
+Restart MOGLiCC and considering the generation result: we observe that all leading spaces in the insert line of the template has been removed. This is a feature (like it or not) of Velocity. To allow white space formatting, MOGLiCC comes with the white space marker '. This marker makes Velocity to preserve spaces that follows it, but cutting the marker itself. Thus, you can use it to move the visible start of a line to the right. We do so by modifing the two template lines of the insert statements to 
 ```
  INSERT INTO $tableName ($commaSeparatedListOfAttributes) 
 '            $valuesText ($commaSeparatedListOfTableValues);
 ```
 Restart MOGLiCC and considering the generation result again: the space in the template file before _INSERT INTO_ did not reach the output result as well as the space marker in the following line, but the spaces behing the space marker has been preserved. This results in a more readable form of the generated input statements.
 
-**6** - Considering the template code, we have again code dublication: the last block of template code above. Therefore, we do a refactoring and move this code block into a new subtemplate that we name _createInsertStatement.tpl_. We call this new template from the three main templates by replacing the two insert statement lines by the Velocity parse-instruction. Another time, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been (another time) ok.
-
-**7** - The next step is to apply the template _addSpacesToMeetStringLength.tpl_ not only to the table name / VALUES text, but also to the column names / table values. This will make the output looking very readable. Do so by modifying the _buildCommaSeparatedAttributeAndValueList.tpl_ template like this:
+**7** - The next step is to apply the template _addSpacesToMeetStringLength.tpl_ not only to the pair of strings "<table name> / VALUES", but also to the pairs "column names / table values". This will increase the complexity of our template code, because the variable $commaSeparatedListOfAttributes is currently identical for all insert statements. This must change to reach our goal. Unfortunately a bigger refactoring is needed. Firstly, we change the content of our subtemplate _createClassSpecificInsertStatements.tpl_ to
 ```
-...
+#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+#set( $arrayOfCommaSeparatedListOfTableValues = [])
+#set( $arrayOfCommaSeparatedListOfAttributeNames = [])  # needed due to space formatting which may be different for each insert statement
+
+# loop that collect all attribute names and tableValues
 #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
-    #set( $columnName = $attributeDescriptor.name)
-    #parse("_commonSubTemplates/getColumnValueFromAttribute.tpl")
+	#set( $columnName = $attributeDescriptor.name)	
+	#set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
+	#set( $metaInfoList = $attributeDescriptor.getMetaInfosWithNameStartingWith("tableValue") )
+	#set( $indexOfInsertStatements = -1 )
+
+	#parse("_commonSubTemplates/fillArraysOfCommaSeparatedLists.tpl")
+		
+#end
+
+# loop that generates for each insert statement one output line
+#set( $index = 0 )
+#foreach ($commaSeparatedListOfTableValues in $arrayOfCommaSeparatedListOfTableValues)
+
+	#set( $numberOfChars = $commaSeparatedListOfTableValues.length() - 2 )
+	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues.substring(0, $numberOfChars) )    # Cut the last comma from the list
 	
+	#set( $commaSeparatedListOfAttributeNames = $arrayOfCommaSeparatedListOfAttributeNames.get($index) )
+	#set( $numberOfChars = $commaSeparatedListOfAttributeNames.length() - 2 )
+	#set( $commaSeparatedListOfAttributeNames = $commaSeparatedListOfAttributeNames.substring(0, $numberOfChars) )   # Cut the last comma from the list
+
+	#parse("_commonSubTemplates/createInsertStatement.tpl")
+	
+    #set( $index = $index + 1 )
+
+#end
+```
+Please note several issues: 1. The new array _arrayOfCommaSeparatedListOfAttributeNames_ has been introduced. 2. The old subsubtemplate _fillArraysOfCommaSeparatedListsOfTableValues.tpl_ has to be renamed to _fillArraysOfCommaSeparatedLists.tpl_, because it fills both arrays now. 3. When creating the insert statement, the _commaSeparatedListOfAttributeNames_ is read from the array.
+
+Furthermore, we adapt our subsubtemplate, now named _fillArraysOfCommaSeparatedLists.tpl_:
+```
+# loop for each insert Statement to build for this class
+#foreach ($metaInfo in $metaInfoList)
+
+    #set( $tableValue = $metaInfo.value )
+	
+    #if( $fieldType.equals("alphanumeric") )
+        #set( $tableValue = "'" + $tableValue + "'" )
+    #elseif( $fieldType.equals("number") )
+        # do nothing
+    #else
+        Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
+    #end
+	
+    # make strings of table value and column name equal in length
     #set( $string1 = $columnName )
     #set( $string2 = $tableValue )
     #parse("_commonSubTemplates/addSpacesToMeetStringLength.tpl")
     #set( $columnName = $string1 )
-    #set( $tableValue = $string2 )	
-	
-    #set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
-    #set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+    #set( $tableValue = $string2 )  
+
+    #parse("_commonSubTemplates/addAttributeNameAndTableValueToInsertStatement.tpl")
 
 #end
-...
 ```
-You already know what has to be done: restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
+Please note two issues: 1. Here the string length adaptation for attribute names and table values is implemented. 2. The subsubsubtemplate _addTableValueToInsertStatement.tpl_ has been renamed to _addAttributeNameAndTableValueToInsertStatement.tpl_ because it handles both attribute names and table values now.
+
+Finally, we adapt our subsubsubtemplate, now named _addAttributeNameAndTableValueToInsertStatement.tpl_:
+```
+# The following velocity instructions find the insertStatement to which the current tableValue and columnName belong.
+# An insert statement is here represented by an element in the first array and the element of the same index in the second array!
+
+#set( $indexOfInsertStatements = $indexOfInsertStatements + 1 )
+
+#if ( $arrayOfCommaSeparatedListOfTableValues.size() <= $indexOfInsertStatements)
+	# a new element for an additional insert statement has to be added to the array 
+	#set( $forgetThisValue = $arrayOfCommaSeparatedListOfTableValues.add("") )     # tricky: declaring the Velocity variable forgetThisValue avoids an unwanted output !
+	#set( $forgetThisValue = $arrayOfCommaSeparatedListOfAttributeNames.add("") )  # tricky: declaring the Velocity variable forgetThisValue avoids an unwanted output !
+#end
+
+# the following velocity instructions add the tableValue to the insertStatement where it belongs to
+#set( $commaSeparatedListOfTableValues = $arrayOfCommaSeparatedListOfTableValues.get($indexOfInsertStatements) )
+#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+#set( $forgetThisValue = $arrayOfCommaSeparatedListOfTableValues.set($indexOfInsertStatements, $commaSeparatedListOfTableValues) )
+
+# the following velocity instructions add the attribute names to the insertStatement where it belongs to
+#set( $commaSeparatedListOfAttributeNames = $arrayOfCommaSeparatedListOfAttributeNames.get($indexOfInsertStatements) )
+#set( $commaSeparatedListOfAttributeNames = $commaSeparatedListOfAttributeNames + $columnName + ", ")
+#set( $forgetThisValue = $arrayOfCommaSeparatedListOfAttributeNames.set($indexOfInsertStatements, $commaSeparatedListOfAttributeNames) )
+```
+
+You already know what has to be done: restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok and the generated insert statements look very readable.
 
 **8** - The last step to go in this tutorial part is to use empty lines, in order to separate blocks of code in the big _insert.sql_ file. This is simply done, by setting the space marker in the _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ into a separate line, but only if the tableName changes. How this can be achieved shows this snippet:
 ```
