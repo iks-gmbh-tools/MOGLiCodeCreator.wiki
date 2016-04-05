@@ -8,43 +8,32 @@ Currently, we have two _Main.tpl_ files which contain code that is quite identic
 ```
 Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
-**2** - Now, we create the folder _.\input\VelocityClassBasedFileMaker\commonSubTemplates_. If you start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates_. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that the file _./input\VelocityClassBasedFileMaker\generator.properties_ exists containing the following line (case sensitive!):
+**2** - Now, we create the folder _.\input\VelocityClassBasedFileMaker\_commonSubTemplates_. If you start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that the file _./input/VelocityClassBasedFileMaker/generator.properties_ exists containing the following case sensitive line:
 ```
-commonSubTemplates=ignore
+_commonSubTemplates=ignore
 ```
-Move _createClassSpecificInsertStatements.tpl_ into the new folder and modify the template body of _InsertSQL/Main.tpl_ to:
+Move _createClassSpecificInsertStatements.tpl_ into the new folder, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated. 
+But wait, there is an error: the subtemplate couldn't be found from the _VelocityClassBasedFileMaker/BundledInsertSQLScripts/Main.tpl_ template, because its reference is not yet adapted to the new location. Ah ok, the new location of the subtemplate must be defined in the Velocity parse-instruction. Modify the template body of _Main.tpl_ to:
 ```
-#parse("commonSubTemplates/createClassSpecificInsertStatements.tpl")
+#parse("_commonSubTemplates/createClassSpecificInsertStatements.tpl")
 ```
-Again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. But wait, there is an error: the subtemplate couldn't be found from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ template, because its reference is not yet adapted to the new location. Ah ok, the new folder must be set into Velocity parse-instruction. Do so and our refactoring has been again ok.
+Again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors.
 
-**3** - The subtemplate should also be used in _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_. For this purpose we have to move the directory _commonSubTemplates_ one folder upwards. There (in the input directory), it is accessible for all three main templates. Note, that the reference of the subtemplate remains unchanged, because both the input directory itself and all containing plugin subdirs are known to the Velocity Engine. Now, the subtemplate can be introduced to the third main template, by replacing the same dublicated code. _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ should look like that:
+**3** - With its new location the subtemplate could be used now from other artefacts of the FileMaker. However, we want to use it in the LineInserter's main template. For this purpose we have to move the directory _commonSubTemplates one folder upwards. There (in the input root directory), it is accessible for templates of all generators. Note, that the reference of the subtemplate in the template file remains unchanged this time, because both the input directory itself and all containing plugin subdirs have been registered at the Velocity Engine in the same way. Now, the subtemplate can be introduced to the LineInserter's main template, by replacing the same dublicated code. The body of _.input\VelocityModelBasedLineInserter\SQLInsertScript\Main.tpl_ should look like that:
 ```
-#set( $resultFileName = $model.getMetaInfoValueFor("resultFileName") )
-
-@TargetDir <applicationRootDir>/InsertSQL
-@TargetFileName $resultFileName
-@NameOfValidModel InsertSQL
-@CreateNew true
-
 #set( $classDescriptorList = $model.getClassDescriptorList() )
-
 #foreach( $classDescriptor in $classDescriptorList )
 
-	#parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
-	
-	#set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
-	#set( $classType = $classDescriptor.getMetaInfoValueFor("classType") )
-	
-	#if( $classType.equals("insert") )
-		INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
-	#end
+    #if( ! $classDescriptor.doesHaveAnyMetaInfosWithName("skip") )
 
+		#parse("_commonSubTemplates/createClassSpecificInsertStatements.tpl")
+		
+	#end	
 #end
 ```
 Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been once again ok.
 
-**4** - Template is code is hard to read. To increase the maintainablity, you should keep templates simple. We will now extract a subtask from our subtemplate into a "subsubtemplate". We extract the following lines into a new file called _getColumnValueFromAttribute.tpl_ in the same directory _input/commonSubTemplates_:
+**4** - Template is code is hard to read. To increase the maintainablity, you should keep templates simple. We will now extract a subtask from our subtemplate into a "subsubtemplate". We extract the following lines into a new file called _getColumnValueFromAttribute.tpl_ in the same directory _input/_commonSubTemplates_:
 ```
 #set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
 #set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
@@ -65,12 +54,12 @@ Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check t
 ```
 In the file _buildCommaSeparatedAttributeAndValueList.tpl_ we replace these lines by:
 ```
-#parse("commonSubTemplates/getColumnValueFromAttribute.tpl")
+#parse("_commonSubTemplates/getColumnValueFromAttribute.tpl")
 ```
 Please note, that although the two template are located in the same folder, the parent folder must be provided when the subsubtemplate is referenced. It starts to get boring, but delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
 
-**5** - Ok, now let's focus on the readability of the generated SQL files. If the number of attributes (i.g. number of columns in the database table) increase, the insert statements will become hard to read. To avoid this, we firstly create the new subtemplate _input/commonSubTemplates/addSpacesToMeetStringLength.tpl_ with the following content:
+**5** - Ok, now let's focus on the readability of the generated SQL files. If the number of attributes (i.g. number of columns in the database table) increase, the insert statements will become hard to read. To avoid this, we firstly create the new subtemplate _input/_commonSubTemplates/addSpacesToMeetStringLength.tpl_ with the following content:
 ```
 # This template takes the two String values string1 and string2
 # and adds spaces to the shorter one so that both become equal in length
@@ -119,7 +108,7 @@ To apply this new subtemplate, modify the insert statements of the three main te
 		
         #set( $string1 = $valuesText )
         #set( $string2 = $tableName )
-        #parse("commonSubTemplates/addSpacesToMeetStringLength.tpl")
+        #parse("_commonSubTemplates/addSpacesToMeetStringLength.tpl")
         #set( $valuesText = $string1 )
         #set( $tableName = $string2 )
 		
@@ -137,11 +126,11 @@ Another consideration is, that the two lines of the insert statement are adjuste
 #foreach ($attributeDescriptor in $attributeDescriptorList)
 	
     #set( $columnName = $attributeDescriptor.name)
-    #parse("commonSubTemplates/getColumnValueFromAttribute.tpl")
+    #parse("_commonSubTemplates/getColumnValueFromAttribute.tpl")
 	
     #set( $string1 = $columnName )
     #set( $string2 = $tableValue )
-    #parse("commonSubTemplates/addSpacesToMeetStringLength.tpl")
+    #parse("_commonSubTemplates/addSpacesToMeetStringLength.tpl")
     #set( $columnName = $string1 )
     #set( $tableValue = $string2 )	
 	
