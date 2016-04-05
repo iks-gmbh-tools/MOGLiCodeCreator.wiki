@@ -52,8 +52,29 @@ SQLInsertData.matrix.REMITTER=2#B:3
 SQLInsertData.matrix.ORDER=2#F:3
 ```
 This instructs the ExcelStandardModelProvider to replace the first occurrence of 'type' by 'fieldType'. Of course this is not only possible for 'AttributeMetaInfo' but also for 'AttributeName'. The renaming feature is not related with the rotation mode! Note, that the renaming is not possible for metainfos starting with 'fieldValue' because the exact names of these metainfo vary.
-Save, restart, view and see that the generation is ok. 
+Save, restart, view and see that the generation result is ok. 
 
-**5** - 
+**5** - Now let's add a new column to the ORDER table. We name it DATE_OF_RECEIPT and enter the following values:
+type=date, fieldValue1=20.11.2015, fieldValue2=01.02.2016 and fieldValue3=15.13.2014. Make sure, that these cells are formatted simply as text. Save, restart, view and see that the generated file contains "Unkown columnType (date) used for attribute DATE_OF_RECEIPT of class ORDER". So we have to add a new field type when parsing the model data. This is done in template _fillArraysOfCommaSeparatedLists.tpl_. We add a new _elseif_ branch:
+```
+    #elseif( $columnType.equals("date") )
+        # do nothing
+```
+Save, restart, view and see that the generated result is basically ok. Now, we handle the date validation and the exact date format. Date handling often depends on a special context. The date handling procedure is often implemented as a static Java utility class. MOGLiCC allows to address such code from the template file. For that purpose, the jar file 'MyDateUtils.jar' that contains the class _com.iksgmbh.utils.DateUtil_ is placed in the directory _./lib/dropins_. This class uses the joda DateTime class. Thus, we also have to put _joda-time-1.jar_ in the dropins folder. That way, the DateUtil class can be loaded from MOGLiCC by reflection. Now we can modify the last change to
+```
+    #elseif( $columnType.equals("date") )
+        #set( $tableValue = $dateUtil.validateAndFormatDateStringToSQL($tableValue, "dd.MM.yyyy") )
+```
+This way, the date value read from the Excel file is validated and transformed by an external date utility. Please note, that only static methods like _validateAndFormatDateStringToSQL_ can be executed from a class loaded from a dropin jar file! Save, restart, view and see that the generation result contains invalid validation result for one date value: Invalid date or date format '15.13.2014', expected was 'dd.MM.yyyy'. The month value is invalid. After correcting the date the generation result looks good. 
 
-[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
+**5** Two improvements are still necessary for handling mass data. First, for each date value to validate and format a new utility instance is created. To save resources and to use only one instance it looks good on the first glance to create the instance in the two main templates. Alternatively, we create the instance in _createClassSpecificInsertStatements.tpl_. That way we code the instance once, but at runtime for each class an instance is created. We take the second solution an move the lines
+```
+        #set( $stringInstance = "" )
+        #set( $dateUtil = $stringInstance.getClass().forName("com.iksgmbh.utils.DateUtil").getConstructor().newInstance() )
+```		
+to _createClassSpecificInsertStatements.tpl_. Save, restart, view and see that the generated result is fine.
+
+**6** - The second improvement is an error report which is created in case one or more the date validations have failed. Important for this mechanism is, that the validation error does not terminate the data processing. The full generation must take place and in the end all validation error must be available in the error report. How to make that?
+
+
+[<- Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
