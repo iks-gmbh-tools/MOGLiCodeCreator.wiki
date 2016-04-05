@@ -1,51 +1,10 @@
 ### D) Clean Coding for both template and generation code: using subtemplates and white space
 
-Currently, we have three _Main.tpl_ files which do all contain code that is identical. From the Clean Code point of view we violated the DRY principle: Don't repeat yourself. We did so by copying template code. Now let's see how we can get clean. But was does clean mean? Well, see [Clean Coding Cosmos](http://clean-coding-cosmos.de/en/der-entwicklerkosmos/cleancoding1). In short: Clean Code means code that is simple to understand, quick to change and easy to test. Or even shorter: clean means efficient. By avoiding template code duplication we will achieve more efficiency and also by formatting SQL statements (which can be very long and ugly to read) in a human friendly way. The latter is achieved by setting white space in the right places. This is bit tricky, since Velocity simply cuts all white space.
+Currently, we have two _Main.tpl_ files which contain code that is quite identical. From the Clean Code point of view we violated the DRY principle: Don't repeat yourself. We did so by copying template code. Now let's see how we can get clean. But was does clean mean? Well, see [Clean Coding Cosmos](http://clean-coding-cosmos.de/en/der-entwicklerkosmos/cleancoding1). In short: Clean Code means code that is simple to understand, quick to change and easy to test. Or even shorter: clean means efficient. By avoiding template code duplication we will achieve more efficiency and also by formatting SQL statements (which can be very long and ugly to read) in a human friendly way. The latter is achieved by setting white space in the right places. This is bit tricky, since Velocity simply cuts all white space.
 
-**1** - At first, we will extract code from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ which we like to share with other templates. Create file _VelocityClassBasedFileMaker/BundledSQL/ buildCommaSeparatedAttributeAndValueList.tpl_ with the following content:
+**1** - At first, we will extract code from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ which we like to share with other templates. Create file _.input/VelocityClassBasedFileMaker/BundledInsertSQLScripts/createClassSpecificInsertStatements.tpl_. As content take the body of _.input/VelocityClassBasedFileMaker/BundledInsertSQLScripts/Main.tpl_. Thereafter replace the body of the _Main.tpl_ by
 ```
-#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
-#set( $commaSeparatedListOfAttributes = "" )
-#set( $commaSeparatedListOfTableValues = "" )
-	
-#foreach ($attributeDescriptor in $attributeDescriptorList)
-	
-	#set( $columnName = $attributeDescriptor.name)	
-	#set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
-	#set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
-		
-	#if( $fieldType.equals("alphanumeric") )
-		
-		#set( $tableValue = "'" + $tableValue + "'" )
-			
-	#elseif( $fieldType.equals("number") )
-		
-		# do nothing
-		
-	#else
-		
-		Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
-			
-	#end
-
-	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
-	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
-		
-#end
-
-#set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
-#if( $numberOfChars > 0)
-	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
-#end
-
-#set( $numberOfChars = $commaSeparatedListOfTableValues.length() - 2 )
-#if( $numberOfChars > 0)
-	#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues.substring(0, $numberOfChars) )
-#end
-```
-Then, replace these lines in the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ file by
-```
-#parse("buildCommaSeparatedAttributeAndValueList.tpl")
+#parse("createClassSpecificInsertStatements.tpl")
 ```
 Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
