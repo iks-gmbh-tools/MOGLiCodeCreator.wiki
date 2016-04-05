@@ -33,90 +33,140 @@ Again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that a
 ```
 Once again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been once again ok.
 
-**4** - Template is code is hard to read. To increase the maintainablity, you should keep templates simple. We will now extract a subtask from our subtemplate into a "subsubtemplate". We extract the following lines into a new file called _getColumnValueFromAttribute.tpl_ in the same directory _input/_commonSubTemplates_:
+**4** - Keeping the DRY principle is one reason for using subtemplates. Another one is to make the complex template code more understandable. The code of our subtemplate is really hard to read. To increase the maintainablity, you should keep templates simple. We will now extract a subtask from our subtemplate into a "subsubtemplate". We extract the code of the inner foreach loop into a new file called _fillArrayOfCommaSeparatedListOfTableValues.tpl_. We create this file in the same directory _input/_commonSubTemplates_. The subtemplate _createClassSpecificInsertStatements.tpl_ is now reduced to:
 ```
-#set( $tableValue = $attributeDescriptor.getMetaInfoValueFor("tableValue") )
-#set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
+#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+#set( $commaSeparatedListOfAttributes = "" )
+#set( $arrayOfCommaSeparatedListOfTableValues = [])
+
+#foreach ($attributeDescriptor in $attributeDescriptorList)
+	
+	#set( $columnName = $attributeDescriptor.name)	
+	#set( $fieldType = $attributeDescriptor.getMetaInfoValueFor("fieldType") )
+	#set( $metaInfoList = $attributeDescriptor.getMetaInfosWithNameStartingWith("tableValue") )
+	#set( $indexOfInsertStatements = -1 )
+
+	#parse("_commonSubTemplates/fillArrayOfCommaSeparatedListOfTableValues.tpl")
 		
-#if( $fieldType.equals("alphanumeric") )
+	#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes + $columnName + ", ")
 		
-	#set( $tableValue = "'" + $tableValue + "'")
-			
-#elseif( $fieldType.equals("number") )
-		
-	# do nothing
-		
-#else
-		
-	Problem: Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
-			
+#end
+
+# Cut the last comma from the lists
+#set( $numberOfChars = $commaSeparatedListOfAttributes.length() - 2 )
+#set( $commaSeparatedListOfAttributes = $commaSeparatedListOfAttributes.substring(0, $numberOfChars) )
+
+# loop that generates for each insert statement one output line
+#foreach ($element in $arrayOfCommaSeparatedListOfTableValues)
+	#set( $numberOfChars = $element.length() - 2 )
+	#set( $element = $element.substring(0, $numberOfChars) )
+	INSERT INTO $classDescriptor.name ($commaSeparatedListOfAttributes) VALUES ($element);  
 #end
 ```
-In the file _buildCommaSeparatedAttributeAndValueList.tpl_ we replace these lines by:
-```
-#parse("_commonSubTemplates/getColumnValueFromAttribute.tpl")
-```
-Please note, that although the two template are located in the same folder, the parent folder must be provided when the subsubtemplate is referenced. It starts to get boring, but delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
+Please note, that although the two template are located in the same folder, the parent folder must be provided when the subsubtemplate is referenced! It starts to get boring, but delete the InsertSQL result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
-
-**5** - Ok, now let's focus on the readability of the generated SQL files. If the number of attributes (i.g. number of columns in the database table) increase, the insert statements will become hard to read. To avoid this, we firstly create the new subtemplate _input/_commonSubTemplates/addSpacesToMeetStringLength.tpl_ with the following content:
+Ok, both subtemplate looks passably now. However, subsubtemplate _createClassSpecificInsertStatements.tpl_ is supposed to grow with each new fieldType used in the model data. Hence, we will simplify the template code a bit more. We create the new subsubsubtemplate _input/_commonSubTemplates/addTableValueToInsertStatement.tpl_ with the following content:
 ```
-# This template takes the two String values string1 and string2
+# the following velocity instructions find the insertStatement to which the current tableValue belongs
+#set( $indexOfInsertStatements = $indexOfInsertStatements + 1 )
+#if ( $arrayOfCommaSeparatedListOfTableValues.size() <= $indexOfInsertStatements)
+	# a new element for an additional insert statement has to be added to the array 
+	#set( $forgetThisValue = $arrayOfCommaSeparatedListOfTableValues.add("") )
+#end
+#set( $commaSeparatedListOfTableValues = $arrayOfCommaSeparatedListOfTableValues.get($indexOfInsertStatements) )
+
+# the following velocity instructions add the tableValue to the insertStatement where it belongs to
+#set( $commaSeparatedListOfTableValues = $commaSeparatedListOfTableValues + $tableValue + ", ")
+#set( $forgetThisValue = $arrayOfCommaSeparatedListOfTableValues.set($indexOfInsertStatements, $commaSeparatedListOfTableValues) )
+```
+To apply this new subsubsubtemplate, we modify our subsubtemplate to
+```
+# loop for each insert Statement to build for this class
+#foreach ($metaInfo in $metaInfoList)
+
+	#set( $tableValue = $metaInfo.value )
+	
+	#if( $fieldType.equals("alphanumeric") )
+		#set( $tableValue = "'" + $tableValue + "'" )
+	#elseif( $fieldType.equals("number") )
+		# do nothing
+	#else
+		Unkown fieldtype ($fieldType) used for attribute $attributeDescriptor.name of class $classDescriptor.name !
+	#end
+
+	#parse("_commonSubTemplates/addTableValueToInsertStatement.tpl")
+	
+#end
+```
+Check that this refactoring work. You know what do: delete, restart, read...
+
+**5** - Ok, now let's focus on the readability of the generated SQL files. If the number of attributes (i.g. number of columns in the database table) increases, the insert statements will become hard to read. To avoid this, we firstly create the new subtemplate _./input/commonSubTemplates/addSpacesToMeetStringLength.tpl_ with the following content:
+```
+# This template takes the two String values 'string1' and 'string2'
 # and adds spaces to the shorter one so that both become equal in length
 
 #set( $charCounter = 0 )
 
 #if( $string1.length() > $string2.length() )
 
-	#set( $charList = $string1.toCharArray() )
-	
-	#foreach( $char in $charList )
-	
-		#set( $charCounter = $charCounter + 1 )
-		
-		#if( $charCounter > $string2.length() )
-		
-			#set( $string2 = $string2 + " " )
-			
-		#end
-		
-	#end
+    #set( $charList = $string1.toCharArray() )
+
+    #foreach( $char in $charList )
+
+        #set( $charCounter = $charCounter + 1 )
+
+        #if( $charCounter > $string2.length() )
+
+            #set( $string2 = $string2 + " " )
+
+        #end
+
+    #end
 
 #end
 
 #if( $string1.length() < $string2.length() )
 
-	#set( $charList = $string2.toCharArray() )
-	
-	#foreach( $char in $charList )
-	
-		#set( $charCounter = $charCounter + 1 )
-		
-		#if( $charCounter > $string1.length() )
-		
-			#set( $string1 = $string1 + " " )
-			
-		#end
-		
-	#end
+    #set( $charList = $string2.toCharArray() )
 
-#end	
+    #foreach( $char in $charList )
+
+        #set( $charCounter = $charCounter + 1 )
+
+        #if( $charCounter > $string1.length() )
+
+            #set( $string1 = $string1 + " " )
+
+        #end
+
+    #end
+
+#end    
 ```
-To apply this new subtemplate, modify the insert statements of the three main templates to
+Furthermore, we create the new subtemplate _./input/commonSubTemplates/createInsertStatement.tpl_
 ```
-        #set( $valuesText = "VALUES" )
-		
-        #set( $string1 = $valuesText )
-        #set( $string2 = $tableName )
-        #parse("_commonSubTemplates/addSpacesToMeetStringLength.tpl")
-        #set( $valuesText = $string1 )
-        #set( $tableName = $string2 )
-		
-        INSERT INTO $tableName ($commaSeparatedListOfAttributes) 
-       '            $valuesText ($commaSeparatedListOfTableValues);
+#set( $valuesText = "VALUES" )
+#set( $tableName = $classDescriptor.name )
+
+#set( $string1 = $valuesText )
+#set( $string2 = $tableName )
+#parse("_commonSubTemplates/addSpacesToMeetStringLength.tpl")
+#set( $valuesText = $string1 )
+#set( $tableName = $string2 )
+
+INSERT INTO $tableName ($commaSeparatedListOfAttributes) 
+            $valuesText ($commaSeparatedListOfTableValues);
 ```
-Restart MOGLiCC and considering the generation result: we observe that all leading spaces in the insert line of the template has been removed. This is a feature (like it or not) of Velocity. To allow white space formatting, MOGLiCC comes with the white space marker '. This marker makes Velocity to preserve the trailing spaces, but without entering the generation result itself. Thus, you can use it to move the visible start of a line to the right.
-Another consideration is, that the two lines of the insert statement are adjusted by white space (injected by the new subtemplate) so that column names and values start from the same position.
+Finally, we change in the output generating line to
+```
+#parse("_commonSubTemplates/createInsertStatement.tpl")
+```
+Restart MOGLiCC and considering the generation result: we observe that all leading spaces in the insert line of the template has been removed. This is a feature (like it or not) of Velocity. To allow white space formatting, MOGLiCC comes with the white space marker '. This marker makes Velocity to preserve the trailing spaces, but without entering the generation result itself. Thus, you can use it to move the visible start of a line to the right. We do so by modifing the two template lines of the insert statements to 
+```
+ INSERT INTO $tableName ($commaSeparatedListOfAttributes) 
+'            $valuesText ($commaSeparatedListOfTableValues);
+```
+Restart MOGLiCC and considering the generation result again: the space in the template file before _INSERT INTO_ did not reach the output result as well as the space marker in the following line, but the spaces behing the space marker has been preserved. This results in a more readable form of the generated input statements.
 
 **6** - Considering the template code, we have again code dublication: the last block of template code above. Therefore, we do a refactoring and move this code block into a new subtemplate that we name _createInsertStatement.tpl_. We call this new template from the three main templates by replacing the two insert statement lines by the Velocity parse-instruction. Another time, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been (another time) ok.
 
