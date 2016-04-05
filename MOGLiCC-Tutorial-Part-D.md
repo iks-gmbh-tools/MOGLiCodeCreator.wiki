@@ -322,7 +322,7 @@ PRINT Done with 5 statements for 2 data tables.
 
 Some final notes to this tutorial part. You may see, that using subtemplates has two beneficial effects: 
 1. It does help to make the template code easier to understand (although this needs some experience - doing it wrong makes it worse). Good practice is that each template is such simple that its content is understood easily. When breaking down the complexity, pay much attention to give subtemplates a good name that tells what happens in there.
-2. Reusing template code allows to do changes much effectively because the DRY principle is not violated. For a bigger example how to use subtemplates and for more examples using the MOGLiCC white space marker see the [subtemplates of the MOGLiCC JavaBeans](https://github.com/iks-github/MOGLiCodeCreator/tree/master/filemaker.classbased.velocity/src/main/resources/defaultInputData).
+2. Reusing template code allows to do changes much effectively because the DRY principle is not violated. See the [subtemplates of the MOGLiCC JavaBeans](https://github.com/iks-github/MOGLiCodeCreator/tree/master/filemaker.classbased.velocity/src/main/resources/defaultInputData) for a bigger example how to use subtemplates and for more examples using the MOGLiCC white space marker .
 
 [Next tutorial part ->](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-E)
 
