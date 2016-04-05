@@ -2,40 +2,58 @@
 
 Following the tutorial parts A to D we have now a nice generation mechanism to convert data stored in the MOGLiCC model file into SQL scripts. For a small amount of data, this is completely sufficient. But if we imagine a requirements engineer coming again and again with an increasing amount of data which is needed in the database (e.g. for test purpose), this generation mechanism becomes ineffective because the data must be transferred manually into the model file. For mass data, this costs a great deal of time and is error-prone. Hence, we need to automate this step. We can do so, by using the ExcelStandardModelProvider. We reach an agreement with the requirements engineer: the data is maintained in an Excel sheet which is comfortable for the requirements engineer and helpful for importing into a MOGLiCC model. Let's see how this works.
 
-**1** - At first we need an Excel file that contains the data that is currently contained in the model file of the StandardModelProvider. You find such an Excel file named _TutorialData.xlsx_ [here](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/documentation/tutorial). Copy it to your _input/ExcelStandardModelProvider_ folder. Then, we have to tell the ExcelStandardModelProvider that this is our data file and where in this file our data is exactly located. We do so by replacing the content of _input/ExcelStandardModelProvider/excel.properties_ writting by the following lines: 
+**1** - At first we need an Excel file that contains the data that is currently contained in the model file of the StandardModelProvider. You find such an Excel file named _TutorialData.xlsx_ [here](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/documentation/tutorial). Copy it to your _./input/ExcelStandardModelProvider_ folder. Then, we have to tell the ExcelStandardModelProvider that this is our data file and where in this file our data is exactly located. We do so by replacing the content of _input/ExcelStandardModelProvider/excel.properties_ by the following lines: 
 ```
-InserSQL.filename=TutorialData.xlsx
+SQLInserData.filename=TutoriaData.xlsx
 
-InsertSQL.matrix.InsertStatement.1=1#D:2
-InsertSQL.matrix.InsertStatement.2=1#D:2
-InsertSQL.matrix.InsertStatement.3=1#H:2
-InsertSQL.matrix.InsertStatement.4=1#H:2
-InsertSQL.matrix.InsertStatement.5=1#H:2
+SQLInsertData.matrix.REMITTER=1#B:3
+SQLInsertData.matrix.ORDER=1#F:3
 ```
-This defines for each of the five classes (supposed to be already defined in the standard model file _input/StandardModelProvider/SQLModelFile.txt_) the location of attribute data. "1#D:2" refers to cell D2 on sheet 1, the upper left cell of a data matrix, where attribute data is supposed to be found for class _InsertStatement.1_. Finally, we have to tell the StandardModelProvider to use its Excel-extension. We achieve this by adding _metainfo useExtensionPlugin ExcelStandardModelProvider_ to the model in the file _input/StandardModelProvider/SQLModelFile.txt_. Currently, the the same attribute data is located both in the standard model file and the Excel file. This would cause an error, since attribute must be unique for a single class. Hence, please, delete all attributes and their metadata from the standard model file. Now execute MOGLiCC.
+This defines our data source: the file, the sheet and the cells. For each class (or database table) a data location within the Excel file must be provided. The property keys consist of the model name that refers to the model file of the StandardModelProvider and a key word 'filename' or matrix. A matric always refer to a class which must represent the last part of the property key. The value "1#B:3" represents cell B3 on sheet 1. This is the upper left cell of a data matrix, where attribute data is supposed to be found for the class REMITTER. 
+In addition, we have to tell the StandardModelProvider to use its Excel-extension. We achieve this by adding ```metainfo useExtensionPlugin ExcelStandardModelProvider``` to the model in the file _./input/StandardModelProvider/SQLModelFile.txt_. Now execute MOGLiCC.
 
-**2** - Arrrrgggh, there is an error message. The excel file is not found. But why? Ah - we misspelled the model name: in the first line of the _excel.properties_ file the final t is missing. Since the model file is contained in each configuration file and compared to the corresponding model of the StandardModelProvider, the model names must match exactly. Now restart MOGLiCC. OOOOOh no - an error again! But this time it says the the attribute <ID> must be unique. Well, ok, all data matrices contain non-unique attribute names. Of course, each class refers only to a subset of the matrix. Let's specify the attributes of each class individually and precisely:
+**2** - Oh no, there is an error message. The error report says "No ExcelFilename defined in '_excel.properties'". But why? Ah - we misspelled the model name in the first line of the _excel.properties_ file the 't' of 'SQLInsertData' is missing. We add it restart and - ARRRGGH - another error. This time the defined excel file was not found. Oh Man, a misspelling again: the l is missing in the Excel file name. 
+Ok, we correct and restart, and what the f*** is that: The error report says "No matrix data found for matrix <1#B:2>" and this is true. B3 is valid for the second sheet. But we use the first sheet of the file and the upper left cell of the remitter matrix there is D2 and D9 for the order matrix. Well, we correct the cells and restart again, and SUCCESS! 
+But why, actually? When comparing the excel model data source and the standard model data we see that all attributes are defined in both files and each attributes must be unique in its class. Well, if a class or attribute is already defined in the standard model data, the excel data is simply added to it. Because all table values and table types are located both in the standard model file and the Excel file, we delete all attributes and their metadata from the standard model file _SQLModelFile.txt_ which looks that way afterwards:
 ```
-InsertSQL.matrix.InsertStatement.1=1#D:2>1-2
-InsertSQL.matrix.InsertStatement.2=1#D:2>3-4
-InsertSQL.matrix.InsertStatement.3=1#H:2>1-2
-InsertSQL.matrix.InsertStatement.4=1#H:2>3-4
-InsertSQL.matrix.InsertStatement.5=1#H:2>5-6
-```
-This tells the ExcelStandardModelProvider to assign only a specific part of the whole matrix (namely the lines defined by line number range starting with 1) to the named classes. Fine - but - look in the big result file. It contains several times "!MetaInfo FOR 'tableValue' NOT FOUND!". A close look onto the excel tables shows, that the metainfo name 'tableValue' does not exist. Instead there is a 'fieldValue' metainfo. Two solutions exist: first renaming the metainfo names in the Excel sheet, second configuring the ExcelStandardModelProvider to rename the metainfo. This is easily done by adding the following line to the excel.properties:
-```
-InsertSQL.rename.AttributeMetaInfo.Occurrence.fieldValue.1=tableValue
-```
-This configuration makes the ExcelStandardModelProvider to replace in all matrices the first occurrence of 'fieldValue' in each matrix  by 'tableValue'. This is very handy, if the requirement management uses different terms than the development. Restart MOGLiCC and see that our refactoring towards the ExcelStandardModelProvider was successful: the old generation result has been reached again. 
+model SQLInsertData
+  metainfo resultFileName insert.sql
+  metainfo resultDirectory <applicationRootDir>/InsertSQLScripts
+  metainfo useExtensionPlugin ExcelStandardModelProvider  
+  
+    class REMITTER
+	  # metainfo skip true # ATTENTION: setting skip to false won't do, instead remove this metainfo or comment it out
 
-**3** - Two details of the current solution are disadvantageous for handling mass data: 1. Adding a new data set for one of the database tables require more than one line of new data in the excel sheet, 2. the data matrices contain redundant information (the fieldTypes of table columns are all the same within a matrix). We, firstly, care for first detail. We can change this problem by rotating the data matrix. Sheet 2 of the Excel file contains the same data matrices in rotated form. This data representation would allow to store one data set for the database table in one line of Excel data matrix if we could get rid of the redundant information of the fieldType. 
+    class ORDER
 ```
-InsertSQL.rename.AttributeMetaInfo.Occurrence.fieldValue.1=tableValue
+**3** - After clearing the standard model file, we restart again and have a look onto the result. It says in the last line "Done with 0 statements for 2 data tables". What??? This looks very strange. You may find the problem with a sharp eye. If not, debugging would be necassary. To debug template code we simply run MOGLiCC but define additional output for intermediary results and internal variables. For that purpose, we open the template _createClassSpecificInsertStatements.tpl_ and write in line 7 simply _$attributeDescriptor_. Save, start and view the outputfile to see outputs like ```BuildUpAttributeDescriptor [name=ID, metaInfoList=fieldType, fieldValue1, fieldValue2]```. This looks good, so we have to search further. Add in line 12 _$metaInfoList_, save, start and view. Now you see [] for all metainfos. This knowledge leads us to the problem: the template code searches metainfos that are named _tableValue_, but in the Excel data they are called _fieldValue_. Well, we remove our "debug output lines" and adapt our template code by replacing _$attributeDescriptor.getMetaInfosWithNameStartingWith("tableValue")_ by _$attributeDescriptor.getMetaInfosWithNameStartingWith("fieldValue")_ both in the LineInserter's main template and in _createClassSpecificInsertStatements.tpl_. Save, restart and view the output. Now it's fine.
 
-InsertSQL.ROTATION.MODE=Attribute Names In First Row
-
-InsertSQL.AllowMetaInfoDoubles=true 
+**4** - Now let's add a new dataset to our Excel data: e.g. in table order by adding fieldValue4 with values ORDERNUMBER=123456 and REMITTERID=123. Save, restart and view the output. Great, it worked as supposed. Now let's consider the processing of mass data. A column must be added for each dataset which would lead to an intensive horizontal scrolling. This is not a good idea. If the matrix would have a structure that the column must be added for a new dataset, vertically scrolling would be much more convenient. For that purpose look on sheet 2. The matrices are rotated, i.e. columns and rows are exchanged. The ExcelStandardModelProvider can read this structure as well, but we have to configure it. Thus, we add the following new line to _./input/ExcelStandardModelProvider/_excel.properties_
 ```
-Because the attribute number and the metainfo number is equal, the line number ranges need no changes! If you start MOGLiCC now, you will get the !MetaInfo FOR 'tableValue' NOT FOUND! messages again, 
+SQLInsertData.ROTATION.MODE=Attribute Names In First Row   # Default is: Attribute Names In First Column
+```
+In addition we have to adapt the matrix definitions, because the upper left cells of the two matrices in sheet 2 are different.
+```
+SQLInsertData.matrix.REMITTER=2#B:3
+SQLInsertData.matrix.ORDER=2#F:3
+```
+Save, restart, view and see that the generation is ok. The rotated matrix has been processed correctly.
+
+**5** - Now let's imagine, that the requirements engineer produces excel sheets that from time to time contain the attribute name _type_ instead of _fieldType_. What will happen with modification. Well, try it and write 'type' in Excel file sheet 2 cell F4. Save, restart, view the output and see some messages "Unkown columnType (!MetaInfo FOR 'fieldType' NOT FOUND!)". Instead of correcting this value manually in the excel sheet all times this problem occurs, we can define a mapping that (in case of need) does the replacement automatically. We add a line to _./input/ExcelStandardModelProvider/_excel.properties_ resulting in: 
+```
+SQLInsertData.filename=TutorialData.xlsx
+
+# Default ROTATION.MODE is: Attribute Names In First Column
+SQLInsertData.ROTATION.MODE=Attribute Names In First Row   
+
+SQLInsertData.rename.AttributeMetaInfo.Occurrence.type.1=fieldType
+
+SQLInsertData.matrix.REMITTER=2#B:3
+SQLInsertData.matrix.ORDER=2#F:3
+```
+This instructs the ExcelStandardModelProvider to replace the first occurrence of 'type' by 'fieldType'. Of course this is not only possible for 'AttributeMetaInfo' but also for 'AttributeName'. The renaming feature is not related with the rotation mode! Note, that the renaming is not possible for metainfos starting with 'fieldValue' because the exact names of these metainfo vary.
+Save, restart, view and see that the generation is ok. 
+
+**5** - 
 
 [Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
