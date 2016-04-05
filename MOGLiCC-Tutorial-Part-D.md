@@ -259,43 +259,71 @@ Finally, we adapt our subsubsubtemplate, now named _addAttributeNameAndTableValu
 
 You already know what has to be done: restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok and the generated insert statements look very readable.
 
-**8** - The last step to go in this tutorial part is to use empty lines, in order to separate blocks of code in the big _insert.sql_ file. This is simply done, by setting the space marker in the _VelocityModelBasedLineInserter\InsertSQL\Main.tpl_ into a separate line, but only if the tableName changes. How this can be achieved shows this snippet:
+**8** - The last step to go in this tutorial part is to use empty lines, in order to separate blocks of code in the big _insert.sql_ file. This is simply done, by setting the space marker in the _.input\VelocityModelBasedLineInserter\SQLInsertScript\Main.tpl_ into a separate line. Modify the body of this template to
 ```
-        #if( $classType.equals("insert") )
- 
-               #if( ! $tableName.equals($tablenameOfLastClass) )
-		
-                         ' 
-                         ' # two empty lines are more visible
-                         #set( $tablenameOfLastClass = $tableName )
+#set( $classDescriptorList = $model.getClassDescriptorList() )
+#set( $isFirstClass = true )
+#set( $classCounter = 0 )
+#set( $statementCounter = 0 )
+#foreach( $classDescriptor in $classDescriptorList )
+
+    #if( ! $classDescriptor.doesHaveAnyMetaInfosWithName("skip") )
+
+        #set( $classCounter = $classCounter + 1 )
+	
+        #if( isFirstClass == true )
+
+            #set( $isFirstClass = false )
+            
+        #else
+
+	        # add two empty lines as block separator
+            ' 
+            '
 			
-               #end
+		#end
+		
+		#set( $attributeDescriptorList = $classDescriptor.getAttributeDescriptorList() )
+		#set( $attributeDescriptor = $attributeDescriptorList.get(0) )
+		#set( $metaInfoList = $attributeDescriptor.getMetaInfosWithNameStartingWith("tableValue") )
+		#set( $numberInsertStatementsForTable = $metaInfoList.size())
+		#set( $statementCounter = $statementCounter + $numberInsertStatementsForTable )
+		
+		PRINT Inserting $numberInsertStatementsForTable datasets for table $classDescriptor.name...		
+		#parse("_commonSubTemplates/createClassSpecificInsertStatements.tpl")
+		
+	#end	
+#end
 
-                ...
-
-                INSERT INTO $tableName ($commaSeparatedListOfAttributes) 
-               '            $valuesText ($commaSeparatedListOfTableValues);
-         #end
+'
+'
+PRINT Done with $statementCounter statements for $classCounter data tables.
 ```
-Restart MOGLiCC and you will see:
+Restart MOGLiCC and you find - an error, ARRG. What the hell is wrong now? Can you see it. No? Then read the error report that points to "isFirstClass" at Main.tpl[line 18, column 14]. Well, the $ symbol of Velocity that indicates a variable is missing. Add it, restart and find the following result:
 ```
+PRINT Inserting 2 datasets for table REMITTER...
 INSERT INTO REMITTER (ID , NAME          )
             VALUES   (123, 'Peter Pepper');
 INSERT INTO REMITTER (ID  , NAME          )
-            VALUES   (2345, 'Peggy Peeper');
+            VALUES   (2345, 'Sally Salt'  );
 
 
+PRINT Inserting 3 datasets for table ORDER...
 INSERT INTO ORDER  (ORDERNUMBER, REMITTERID)
-            VALUES (55443322   , 123       );
+            VALUES (667788     , 123       );
 INSERT INTO ORDER  (ORDERNUMBER, REMITTERID)
-            VALUES (99118822   , 2345      );
+            VALUES (991166     , 2345      );
 INSERT INTO ORDER  (ORDERNUMBER, REMITTERID)
-            VALUES (66336633   , 2345      );
+            VALUES (229911     , 123       );
+
+
+PRINT Done with 5 statements for 2 data tables.
 ```
 
-You may see, that using subtemplates has two beneficial effects: 1. it does help to make the template code easier to understand (although this needs some experience - doing it wrong makes it worse), 2. reusing template code allows to do changes much effectively because the DRY principle is not violated. For a bigger example how to use subtemplates and for more examples using the MOGLiCC white space marker see the [subtemplates of the MOGLiCC JavaBeans](https://github.com/iks-github/MOGLiCodeCreator/tree/master/filemaker.classbased.velocity/src/main/resources/defaultInputData).
+Some final notes to this tutorial part. You may see, that using subtemplates has two beneficial effects: 
+1. It does help to make the template code easier to understand (although this needs some experience - doing it wrong makes it worse). Good practice is that each template is such simple that its content is understood easily. When breaking down the complexity, pay much attention to give subtemplates a good name that tells what happens in there.
+2. Reusing template code allows to do changes much effectively because the DRY principle is not violated. For a bigger example how to use subtemplates and for more examples using the MOGLiCC white space marker see the [subtemplates of the MOGLiCC JavaBeans](https://github.com/iks-github/MOGLiCodeCreator/tree/master/filemaker.classbased.velocity/src/main/resources/defaultInputData).
 
+[Next tutorial part ->](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-E)
 
-[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
-
-[Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-E)
+[<- Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
