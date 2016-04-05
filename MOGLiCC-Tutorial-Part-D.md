@@ -299,7 +299,7 @@ You already know what has to be done: restart MOGLiCC and check that all result 
 '
 PRINT Done with $statementCounter statements for $classCounter data tables.
 ```
-Restart MOGLiCC and you find - an error, ARRG. What the hell is wrong now? Can you see it. No? Then read the error report that points to "isFirstClass" at Main.tpl[line 18, column 14]. Well, the $ symbol of Velocity that indicates a variable is missing. Add it, restart and find the following result:
+Restart MOGLiCC and you find - an error, ARRG. What the hell is wrong now? Can you see it? No? Then study the error report. It points to "isFirstClass" at Main.tpl[line 18, column 14]. Well, the Velocity symbol $ that indicates a variable is missing. Add it, restart and find the following result:
 ```
 PRINT Inserting 2 datasets for table REMITTER...
 INSERT INTO REMITTER (ID , NAME          )
