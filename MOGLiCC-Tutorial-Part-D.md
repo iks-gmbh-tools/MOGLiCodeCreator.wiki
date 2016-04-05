@@ -2,22 +2,19 @@
 
 Currently, we have two _Main.tpl_ files which contain code that is quite identical. From the Clean Code point of view we violated the DRY principle: Don't repeat yourself. We did so by copying template code. Now let's see how we can get clean. But was does clean mean? Well, see [Clean Coding Cosmos](http://clean-coding-cosmos.de/en/der-entwicklerkosmos/cleancoding1). In short: Clean Code means code that is simple to understand, quick to change and easy to test. Or even shorter: clean means efficient. By avoiding template code duplication we will achieve more efficiency and also by formatting SQL statements (which can be very long and ugly to read) in a human friendly way. The latter is achieved by setting white space in the right places. This is bit tricky, since Velocity simply cuts all white space.
 
-**1** - At first, we will extract code from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ which we like to share with other templates. Create file _.input/VelocityClassBasedFileMaker/BundledInsertSQLScripts/createClassSpecificInsertStatements.tpl_. As content take the body of _.input/VelocityClassBasedFileMaker/BundledInsertSQLScripts/Main.tpl_. Thereafter replace the body of the _Main.tpl_ by
+**1** - At first, we will extract code from the FileMaker's main template which we like to use for the LineInserter. We create the file _.input/VelocityClassBasedFileMaker/BundledInsertSQLScripts/createClassSpecificInsertStatements.tpl_. As content we take the whole body of _.input/VelocityClassBasedFileMaker/BundledInsertSQLScripts/Main.tpl_. Thereafter replace the body of the _Main.tpl_ by
 ```
 #parse("createClassSpecificInsertStatements.tpl")
 ```
 Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
-**2** - This subtemplate should also be used in _VelocityClassBasedFileMaker\InsertSQL\Main.tpl_. For this purpose we have to move the subtemplate to where it is accessible for both main templates. Create the folder _input\VelocityClassBasedFileMaker\commonSubTemplates_. If you like to start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates_. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that _input\VelocityClassBasedFileMaker\ generator.properties_ contains the following line (case sensitive!):
+**2** - Now, we create the folder _.\input\VelocityClassBasedFileMaker\commonSubTemplates_. If you start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates_. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that the file _./input\VelocityClassBasedFileMaker\generator.properties_ exists containing the following line (case sensitive!):
 ```
 commonSubTemplates=ignore
 ```
-Move _buildCommaSeparatedAttributeAndValueList.tpl_ into the new folder and replace the template body of _InsertSQL/Main.tpl_ by:
+Move _createClassSpecificInsertStatements.tpl_ into the new folder and modify the template body of _InsertSQL/Main.tpl_ to:
 ```
-#parse("commonSubTemplates/buildCommaSeparatedAttributeAndValueList.tpl")
-
-#set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
-INSERT INTO $tableName ($commaSeparatedListOfAttributes) VALUES ($commaSeparatedListOfTableValues);
+#parse("commonSubTemplates/createClassSpecificInsertStatements.tpl")
 ```
 Again, delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. But wait, there is an error: the subtemplate couldn't be found from the _VelocityClassBasedFileMaker/BundledSQL/Main.tpl_ template, because its reference is not yet adapted to the new location. Ah ok, the new folder must be set into Velocity parse-instruction. Do so and our refactoring has been again ok.
 
