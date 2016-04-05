@@ -102,6 +102,6 @@ metainfo resultDirectory <applicationRootDir>/InsertSQLScripts
 ```
 to the model in the model file and replace ```<applicationRootDir>/InsertSQLScripts``` in both template headers by _$model.getMetaInfoValueFor("resultDirectory")_. Finally, delete the existing InsertSQLScripts folder, restart MOGLiCC and check the result files. We have it!
 
-[Next tutorial part](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
+[Next tutorial part ->](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial-Part-D)
 
-[Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
+[<- Back to the tutorial main page](https://github.com/iks-github/MOGLiCodeCreator/wiki/MOGLiCC-Tutorial)
