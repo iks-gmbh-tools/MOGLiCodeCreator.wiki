@@ -1,6 +1,6 @@
 **First**, because it is an open source project under Apache License 2.0. 
 
-**Second**, because you are able to extend the [Default functionality](https://github.com/iks-github/MOGLiCodeCreator/wiki/What-is-the-MOGLiCC-JavaBean-Group-and-how-to-use-it%3F) of MOGLiCC by further templates.
+**Second**, because you are able to extend the [default functionality](https://github.com/iks-github/MOGLiCodeCreator/wiki/What-is-the-MOGLiCC-JavaBean-Group-and-how-to-use-it%3F) of MOGLiCC by further templates.
 
 **Third**, because a [dropin mechanism]() allows you to inject your own utilities so that you can call them in your template code.
 
