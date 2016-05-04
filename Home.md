@@ -1,6 +1,8 @@
 # The MOGLi Code Creator
 ***
-Just another code generator? – NO! – It’s **THE Lightweight autogeneration tool**!
+Just another code generator? – NO! – It’s **THE Lightweight code generation tool**!
+
+**It's** able to generate all sorts of plain text files.
 
 **It's** possible to insert into existing files, to make complete new files and to build trees of files within the file system.
 
