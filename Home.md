@@ -12,7 +12,7 @@ Just another code generator? – NO! – It’s **THE Lightweight code generatio
 
 **It's** quick in execution.
 
-**It's** failsafe because it supports Reverse Engineering: re-generate your artefacts as your wish.
+**It's** failsafe: your may re-generate your generation results as often as you wish without any MOGLiCC dependency in your source code.
 
 **It's** written in Java but made to generate all kinds of text documents (see [Console Comic Strips] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Console-Comic-Strips) and [Suggested MOGLiCC applications](https://github.com/iks-github/MOGLiCodeCreator/wiki/Suggested-MOGLiCC-applications)).
 
