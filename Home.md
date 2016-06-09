@@ -39,7 +39,7 @@ Try it yourself and follow the [first steps] (https://github.com/iks-github/MOGL
 
 ***
 
-Current version: **1.6.1**
+Current version: **1.6.2**
 
 Copyright by [IKS GmbH](https://www.iks-gmbh.com)
 
