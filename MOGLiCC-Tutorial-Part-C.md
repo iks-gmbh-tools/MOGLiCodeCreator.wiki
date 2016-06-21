@@ -5,7 +5,7 @@ Let's assume that the requirements exist, that 1. not only one big sql statement
 **1** - The very first thing to do now is to create a new template file for the ClassBasedFileMaker. For this purpose create the file _./input/VelocityClassBasedFileMaker/BundledInsertSQLScripts/Main.tpl_ with the following content:
 ```
 @TargetFileName $classDescriptor.name.sql
-@NameOfValidModel InsertSQL
+@NameOfValidModel SQLInsertData
 @CreateNew true
 
 #set( $tableName = $classDescriptor.getMetaInfoValueFor("tableName") )
