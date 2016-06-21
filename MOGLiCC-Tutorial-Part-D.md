@@ -8,7 +8,7 @@ Currently, we have two _Main.tpl_ files which contain code that is quite identic
 ```
 Delete the _InsertSQL_ result directory, restart MOGLiCC and check that all result files are generated without errors. If so, our refactoring has been ok.
 
-**2** - Now, we create the folder _.\input\VelocityClassBasedFileMaker\_commonSubTemplates_. If you start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that the file _./input/VelocityClassBasedFileMaker/generator.properties_ exists containing the following case sensitive line:
+**2** - Now, we create the folder _./input/VelocityClassBasedFileMaker/_commonSubTemplates_. If you start MOGLiCC now, you will get an error report, that no main template is found in _commonSubTemplates. MOGLiCC interprets this folder as input artefact and we have to configure the FileMaker that this is not the case. Do so by assuring that the file _./input/VelocityClassBasedFileMaker/generator.properties_ exists containing the following case sensitive line:
 ```
 _commonSubTemplates=ignore
 ```
