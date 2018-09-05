@@ -21,7 +21,7 @@ Just another code generator? – NO! – It’s **THE Lightweight code generatio
 
 Using MOGLiCC feels like using markdown: with little initial knowledge your are able to achieve a nice result. But unlike markdown, you can customize existing behaviour and add new features easily. In the end, you are capable of generating an amount of sophisticated code.
 
-Have a look on an [example](https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello World Simple Example).
+Have a look on an [example](https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello%20World%20Simple%20Example).
 
 Try it yourself and follow the [first steps](https://github.com/iks-github/MOGLiCodeCreator/wiki/First%20Steps).
 
@@ -59,7 +59,7 @@ Supported JVMs: 1.6, 1.7, 1.8
 
 [Existing Releases](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds)
 
-[Instructions to setup a development environment](https://github.com/iks-github/MOGLiCodeCreator/wiki/How to setup an Eclipse workspace%3F)
+[Instructions to setup a development environment](https://github.com/iks-github/MOGLiCodeCreator/wiki/How%20to%20setup%20an%20Eclipse%20workspace%3F)
 
 [Architectural documentation (arc42)](https://github.com/iks-github/MOGLiCodeCreator/wiki/Architectural-Documentation)
  
