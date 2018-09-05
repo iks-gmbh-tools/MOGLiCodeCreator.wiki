@@ -23,7 +23,7 @@ Using MOGLiCC feels like using markdown: with little initial knowledge your are 
 
 Have a look on an [example](https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello World Simple Example).
 
-Try it yourself and follow the [first steps](https://github.com/iks-github/MOGLiCodeCreator/wiki/First Steps).
+Try it yourself and follow the [first steps](https://github.com/iks-github/MOGLiCodeCreator/wiki/First%20Steps).
 
 ***
 
