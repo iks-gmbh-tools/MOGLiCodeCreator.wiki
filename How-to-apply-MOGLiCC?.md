@@ -3,7 +3,7 @@
 ---
 
 ### The release zip
-The MOGLi Code Creator is released as a zip-file. The last version is found [here] (https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds). After unzipping its content, a lib directory containing the MOGLiCC jar files and a start batch file is present. 
+The MOGLi Code Creator is released as a zip-file. The last version is found [here](https://github.com/iks-github/MOGLiCodeCreator/tree/master/application/releasedBuilds). After unzipping its content, a lib directory containing the MOGLiCC jar files and a start batch file is present. 
 
 ### Starting MOGLiCC
 Having set the environment variable JAVA_HOME pointing on a 1.6 JRE, the Code Creator will do its job when calling the start batch. When called the first time, some directories are created and a number of default files are extracted from the jar source files. 
