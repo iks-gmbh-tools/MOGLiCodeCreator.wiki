@@ -34,9 +34,9 @@ H) [[Using the ExcelStandardModelProvider]]
 
 I) [[Injecting static utilities by the dropin mechanism]]
 
-To study a detailed examples without an IDE have a look on these [Hello World Examples] (https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello%20World%20Simple%20Example).
+To study a detailed examples without an IDE have a look on these [Hello World Examples](https://github.com/iks-github/MOGLiCodeCreator/wiki/Hello%20World%20Simple%20Example).
 
 ---
 
-[Back to the User Guide overview] (https://github.com/iks-github/MOGLiCodeCreator/wiki/User-Guide)
+[Back to the User Guide overview](https://github.com/iks-github/MOGLiCodeCreator/wiki/User-Guide)
 
